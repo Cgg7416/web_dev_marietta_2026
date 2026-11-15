@@ -1,5 +1,5 @@
 import React, { StrictMode, useState } from "react";
-import { createRoot } from "react-dom/client";
+import { createRoot , hydrateRoot} from "react-dom/client";
 import "./index.css";
 
 import {
@@ -99,7 +99,7 @@ const navigationLinks = [
 ];
 
 // Main Application
-function App() {
+export function Main() {
   const [menuAnchor, setMenuAnchor] =
     useState<null | HTMLElement>(null);
 
@@ -327,6 +327,23 @@ function App() {
   );
 }
 
+export function App() {
+  var activeTheme;
+  //var darkModeOn = window.matchMedia("(prefers-color-scheme: dark)");
+  //var lightModeOn = window.matchMedia("(prefers-color-scheme: light)")
+  activeTheme = DarkMode;
+  return (
+    <StrictMode>
+      <ThemeProvider theme={activeTheme}>
+        <CssBaseline />
+        <BrowserRouter>
+          <Main/>
+        </BrowserRouter>
+      </ThemeProvider>
+    </StrictMode>
+  )
+}
+
 function Header() {
   return (
     <>
@@ -335,30 +352,4 @@ function Header() {
   )
 }
 
-// Render Application
-const rootElement = document.getElementById("root");
 
-if (rootElement) {
-  var activeTheme;
-  var darkModeOn = window.matchMedia("(prefers-color-scheme: dark)");
-  var lightModeOn = window.matchMedia("(prefers-color-scheme: light)")
-  if (darkModeOn) {
-    activeTheme = DarkMode;
-  } else {
-    activeTheme = LightMode;
-  }
-  createRoot(rootElement).render(
-  <StrictMode>
-    <ThemeProvider theme={activeTheme}>
-      <CssBaseline />
-      <BrowserRouter>
-        <App/>
-      </BrowserRouter>
-    </ThemeProvider>
-  </StrictMode>
-); }
-else {
-  throw new Error(
-    "Root element not found. Check index.html."
-  );
-}

@@ -27,7 +27,8 @@ import type { SelectChangeEvent } from "@mui/material/Select";
 
 import { validateCourseForm } from "./AddCourseValidation";
 
-import dayjs, { Dayjs } from 'dayjs';
+import pkg from 'dayjs';
+const {Dayjs} = pkg;
 import { DemoContainer } from '@mui/x-date-pickers/internals/demo';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
@@ -35,8 +36,10 @@ import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 
 function AddCourse() {
 
-  const rollingMinDate = dayjs().add(0, 'month');
-  const rollingMaxDate = dayjs().add(6, 'year');
+  const dayjs = new Dayjs();
+
+  const rollingMinDate = dayjs.add(0, 'month');
+  const rollingMaxDate = dayjs.add(6, 'year');
 
   function MakeHelpButton() {
       return(
@@ -122,7 +125,7 @@ function AddCourse() {
   const [semester, setSemester] = React.useState("");
   const [daysOffered, setDaysOffered] = React.useState("");
   const [classTime, setClassTime] = React.useState("");
-  const [courseYear, setCourseYear] = React.useState<Dayjs | null>(dayjs('2027'));
+  const [courseYear, setCourseYear] = React.useState<typeof dayjs | null>(dayjs.year(2027));
 
   // Semester dropdown
   const handleSemesterChange = (event: SelectChangeEvent) => {

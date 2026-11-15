@@ -20,7 +20,8 @@ import { validateRegisterCourseForm } from "./RegisterCourseValidation";
 import * as React from 'react';
 import QuestionMarkIcon from '@mui/icons-material/QuestionMark';
 
-import dayjs, { Dayjs } from 'dayjs';
+import pkg from 'dayjs';
+const {Dayjs} = pkg;
 import { DemoContainer } from '@mui/x-date-pickers/internals/demo';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
@@ -28,9 +29,11 @@ import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 
 function RegisterCourse() {
 
-  const rollingMinDate = dayjs().add(0, 'month');
-  const rollingMaxDate = dayjs().add(6, 'year');
-  const [courseYear, setCourseYear] = React.useState<Dayjs | null>(dayjs('2027'));
+  const dayjs = new Dayjs();
+
+  const rollingMinDate = dayjs.add(0, 'month');
+  const rollingMaxDate = dayjs.add(6, 'year');
+  const [courseYear, setCourseYear] = React.useState<typeof dayjs|null>(dayjs.year(2027));
 
   function MakeHelpButton() {
       return(
