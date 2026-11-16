@@ -17,27 +17,594 @@ const vite = await createServer({
 app.use(vite.middlewares);
 
 // Calls
-export function insertIntoStudent(student : Student) {
-      app.get(/\/api\/insertStudent/, (req, res) => {
-            if (student.major != " ") {
-                  db.all(
-                        `INSERT INTO Student (StudentID, StudentFirstName, StudentLastName, ClassYear, StudentEmail, StudentMajor) VALUES(?,?,?,?,?)`,
-                        [student.firstName,student.lastName,student.classYear,student.email,student.major],
-                        (err, rows) => {
-                        res.json(rows);
-                        }
-                  )
-            } else {
-                  db.all(
-                  `INSERT INTO Student (StudentID, StudentFirstName, StudentLastName, ClassYear, StudentEmail) VALUES(?,?,?,?)`,
-                  [student.firstName,student.lastName,student.classYear,student.email],
+
+//// Start of Student
+
+app.post(/\/apis\/insertStudentwMajor/, (req, res) => {
+  db.all(
+        `INSERT INTO Student 
+        (StudentFirstName, StudentLastName, ClassYear, StudentEmail, StudentMajor) 
+        VALUES(?,?,?,?,?)`,
+        [req.body.studentFirstName,req.body.studentLastName,req.body.classYear,req.body.studentEmail,req.body.studentMajor],
+        (err, rows) => {
+        res.json(rows);
+        }
+  )});
+
+app.post(/\/apis\/insertStudentwoMajor/, (req, res) => {
+    db.all(
+    `INSERT INTO Student 
+    (StudentFirstName, StudentLastName, ClassYear, StudentEmail) 
+    VALUES(?,?,?,?)`,
+    [req.body.studentFirstName,req.body.studentLastName,req.body.classYear,req.body.studentEmail],
+    (err, rows) => {
+    res.json(rows);
+    }
+    )
+}
+);
+
+app.get(/\/apis\/selectStudentIDByDetails/, (req,res) => {
+    db.all(
+    `SELECT StudentID from Student WHERE
+    StudentFirstName = ? AND 
+    StudentLastName = ? AND 
+    ClassYear = ? AND 
+    StudentEmail = ? AND 
+    StudentMajor = ?`,
+    [req.body.studentFirstName,req.body.studentLastName,req.body.classYear,req.body.studentEmail,req.body.studentMajor],
+    (err, rows) => {
+    res.json(rows);
+    }
+)});
+
+app.get(/\/apis\/selectStudentIDByDetails/, (req,res) => {
+  db.all(
+  `SELECT StudentID from Student WHERE
+  StudentFirstName = ? AND 
+  StudentLastName = ? AND 
+  ClassYear = ? AND 
+  StudentEmail = ?`,
+  [req.body.studentFirstName,req.body.studentLastName,req.body.classYear,req.body.studentEmail],
+  (err, rows) => {
+  res.json(rows);
+  }
+  );
+});
+
+app.post(/\/apis\/deleteFromStudentByDetails/, (req, res) => {
+  db.all(
+    `DELETE FROM Student
+    WHERE StudentFirstName = ?
+    AND StudentLastName = ?
+    AND ClassYear = ?
+    AND StudentEmail = ?
+    AND StudentMajor = ?`,
+    [req.body.studentFirstName,req.body.studentLastName,req.body.classYear,req.body.studentEmail,req.body.studentMajor],
+    (err, rows) => {
+    res.json(rows);
+    }
+  )
+});
+
+app.post(/\/apis\/deleteFromStudentbyStudentID/, (req, res) => {
+  db.all(
+    `DELETE FROM Student
+    WHERE StudentID = ?`,
+    [req.body.studentID],
+    (err, rows) => {
+      res.json(rows);
+      }
+  )});
+
+app.get(/\/apis\/selectFromStudentByDetailswMajor/, (req, res) => {
+    db.all(
+      `SELECT * FROM Student
+      WHERE StudentFirstName = ?
+      AND StudentLastName = ?
+      AND ClassYear = ?
+      AND StudentEmail = ?
+      AND StudentMajor = ?`,
+      [req.body.studentFirstName,req.body.studentLastName,req.body.classYear,req.body.studentEmail,req.body.studentMajor],
+      (err, rows) => {
+        res.json(rows);
+      }
+    );})
+
+  app.get(/\/apis\/selectFromStudentByDetails/, (req, res) => {
+    db.all(
+      `SELECT * FROM Student
+      WHERE StudentFirstName = ?
+      AND StudentLastName = ?
+      AND ClassYear = ?
+      AND StudentEmail = ?`,
+      [req.body.studentFirstName,req.body.studentLastName,req.body.classYear,req.body.studentEmail],
+      (err, rows) => {
+        res.json(rows);
+      }
+    );
+  }
+)
+
+app.get(/\/apis\/selectFromStudentByFirstName/, (req,res) => {
+  db.all(
+    `SELECT * FROM Student WHERE StudentFirstName = ?`,
+    [req.body.studentFirstName],
+    (err,rows) => {
+      res.json(rows);
+    }
+  )
+}
+);
+
+app.get(/\/apis\/selectFromStudentByLastName/, (req,res) => {
+  db.all(
+    `SELECT * FROM Student WHERE StudentLastName = ?`,
+    [req.body.studentLastName],
+    (err,rows) => {
+      res.json(rows);
+    }
+  )
+}
+);
+
+app.get(/\/apis\/selectStudentByName/, (req,res) => {
+  db.all(
+    `SELECT * FROM Student WHERE StudentFirstName = ? AND StudentLastName = ?`,
+    [req.body.studentFirstName,req.body.studentLastName],
+    (err,rows) => {
+      res.json(rows);
+    }
+  )
+})
+
+app.get(/\/apis\/selectFromStudentByClassYear/, (req,res) => {
+  db.all(
+    `SELECT * FROM Student WHERE ClassYear = ?`,
+    [req.body.studentClassYear],
+    (err,rows) => {
+      res.json(rows);
+    }
+  )
+}
+);
+
+app.get(/\/apis\/selectFromStudentByEmail/, (req,res) => {
+  db.all(
+    `SELECT * FROM Student WHERE StudentEmail = ?`,
+    [req.body.studentEmail],
+    (err,rows) => {
+      res.json(rows);
+    }
+  )
+}
+);
+
+app.get(/\/apis\/selectFromStudentByMajor/, (req,res) => {
+  db.all(
+    `SELECT * FROM Student WHERE StudentMajor = ?`,
+    [req.body.studentMajor],
+    (err,rows) => {
+      res.json(rows);
+    }
+  )
+}
+);
+
+
+app.get(/\/apis\/selectFromStudentByID/, (req,res) => {
+  db.all(
+    `SELECT * FROM Student WHERE StudentID = ?`,
+    [req.body.studentID],
+    (err,rows) => {
+      res.json(rows);
+    }
+  )
+}
+);
+
+
+//// End of Student
+
+//// Start of Instructor
+
+app.post(/\/apis\/insertIntoInstructorwDepartment/, (req, res) => {
+            db.all(
+                  `INSERT INTO Instructor 
+                  (InstructorFirstName, InstructorLastName, InstructorRank, InstructorEmail, InstructorDepartment) 
+                  VALUES(?,?,?,?,?)`,
+                  [req.body.instructorFirstName,req.body.instructorLastName,req.body.instructorRank,req.body.instructorEmail,req.body.instructorDepartment],
                   (err, rows) => {
                   res.json(rows);
                   }
-                  )
+            )})
+  app.post(/\/apis\/insertIntoInstructorwoDepartment/, (req, res) => {
+            db.all(
+            `INSERT INTO Instructor 
+            (InstructorFirstName, InstructorLastName, InstructorRank, InstructorEmail) 
+            VALUES(?,?,?,?)`,
+            [req.body.instructorFirstName,req.body.instructorLastName,req.body.instructorRank,req.body.instructorEmail],
+            (err, rows) => {
+            res.json(rows);
             }
-      })
-}
+            )
+      }
+);
+
+app.post(/\/apis\/deleteFromInstructorByDetails/, (req, res) => {
+  db.all(
+    `DELETE FROM Instructor
+    WHERE InstructorFirstName = ?
+    AND InstructorLastName = ?
+    AND InstructorRank = ?
+    AND InstructorEmail = ?
+    AND InstructorDepartment = ?`,
+    [req.body.instructorFirstName,req.body.instructorLastName,req.body.instructorRank,req.body.instructorEmail,req.body.instructorDepartment],
+    (err, rows) => {
+    res.json(rows);
+    }
+  )
+});
+
+app.post(/\/apis\/deleteFromInstructorByInstructorID/, (req, res) => {
+  db.all(
+    `DELETE FROM Instructor
+    WHERE InstructorID = ?`,
+    [req.body.instructorID],
+    (err, rows) => {
+      res.json(rows);
+      }
+  )});
+
+app.get(/\/apis\/selectFromInstructorByDetailswDepartment/, (req, res) => {
+    db.all(
+      `SELECT * FROM Instructor
+      WHERE InstructorFirstName = ?
+      AND InstructorLastName = ?
+      AND InstructorRank = ?
+      AND InstructorEmail = ?
+      AND InstructorDepartment = ?`,
+      [req.body.instructorFirstName,req.body.instructorLastName,req.body.instructorRank,req.body.instructorEmail,req.body.instructorDepartment],
+      (err, rows) => {
+        res.json(rows);
+      }
+    );});
+
+  app.get(/\/apis\/selectFromInstructorByDetailswoDepartment/, (req, res) => {
+    db.all(
+      `SELECT * FROM Instructor
+      WHERE InstructorFirstName = ?
+      AND InstructorLastName = ?
+      AND InstructorRank = ?
+      AND InstructorEmail = ?`,
+      [req.body.instructorFirstName,req.body.instructorLastName,req.body.instructorRank,req.body.instructorEmail],
+      (err, rows) => {
+        res.json(rows);
+      }
+    );
+  }
+)
+  
+app.get(/\/apis\/selectInstructorIDByDetailswDepartment/, (req, res) => {
+  db.all(
+    `SELECT InstructorID FROM Instructor
+    WHERE InstructorFirstName = ?
+    AND InstructorLastName = ?
+    AND InstructorRank = ?
+    AND InstructorEmail = ?
+    AND InstructorDepartment = ?`,
+    [req.body.instructorFirstName,req.body.instructorLastName,req.body.instructorRank,req.body.instructorEmail,req.body.instructorDepartment],
+    (err, rows) => {
+      res.json(rows);
+    }
+  );});
+app.get(/\/apis\/selectInstructorIDByDetailswoDepartment/, (req, res) => {
+      db.all(
+        `SELECT InstructorID FROM Instructor
+        WHERE InstructorFirstName = ?
+        AND InstructorLastName = ?
+        AND InstructorRank = ?
+        AND InstructorEmail = ?`,
+        [req.body.instructorFirstName,req.body.instructorLastName,req.body.instructorRank,req.body.instructorEmail],
+        (err, rows) => {
+          res.json(rows);
+        }
+      );
+    });
+
+  app.get(/\/apis\/selectFromInstructorByFirstName/, (req,res) => {
+    db.all(
+      `SELECT * FROM Instructor WHERE InstructorFirstName = ?`,
+      [req.body.instructorFirstName],
+      (err,rows) => {
+        res.json(rows);
+      }
+    )
+  }
+  );
+
+  app.get(/\/apis\/selectFromInstructorByLastName/, (req,res) => {
+    db.all(
+      `SELECT * FROM Instructor WHERE InstructorLastName = ?`,
+      [req.body.instructorLastName],
+      (err,rows) => {
+        res.json(rows);
+      }
+    )
+  }
+  );
+
+  app.get(/\/apis\/selectInstructorByName/,(req,res) => {
+    db.all(
+      `select * FROM Instructor WHERE InstructorFirstName = ? AND InstructorLastName = ?`,
+      [req.body.instructorFirstName,req.body.instructorLastName],
+      (err,rows) => {
+        res.json(rows);
+      }
+    )
+  })
+
+  app.get(/\/apis\/selectFromInstructorByInstructorRank/, (req,res) => {
+    db.all(
+      `SELECT * FROM Instructor WHERE InstructorRank = ?`,
+      [req.body.instructorRank],
+      (err,rows) => {
+        res.json(rows);
+      }
+    )
+  }
+  );
+
+  app.get(/\/apis\/selectInstructorByEmail/, (req,res) => {
+    db.all(
+      `SELECT * FROM Instructor WHERE InstructorEmail = ?`,
+      [req.body.instructorEmail],
+      (err,rows) => {
+        res.json(rows);
+      }
+    )
+  }
+  );
+
+  app.get(/\/apis\/selectInstructorByDepartment/, (req,res) => {
+    db.all(
+      `SELECT * FROM Instructor WHERE InstructorDepartment = ?`,
+      [req.body.instructorDepartment],
+      (err,rows) => {
+        res.json(rows);
+      }
+    )
+  }
+  );
+
+  app.get(/\/apis\/selectFromInstructorByID/, (req,res) => {
+    db.all(
+      `SELECT * FROM Instructor WHERE InstructorID = ?`,
+      [req.body.instructorID],
+      (err,rows) => {
+        res.json(rows);
+      }
+    )
+  }
+  );
+
+
+//// End of Instructor
+
+//// Start of Course
+
+  app.post(/\/apis\/insertIntoCoursewRoom&Name/, (req,res) => {
+      db.all(
+        `INSERT INTO Course ( 
+        Year, 
+        CoursePrefix, 
+        CourseNumber, 
+        CourseSection, 
+        DaysOffered, 
+        TimeOffered, 
+        CreditHours, 
+        InstructorID, 
+        EnrollmentCap, 
+        CourseName, 
+        Room) VALUES (?,?,?,?,?,?,?,?,?,?,?)`,
+        [req.body.courseYear,req.body.coursePrefix,req.body.courseNumber,req.body.courseSection,req.body.daysOffered,req.body.timeOffered,req.body.creditHours,
+          req.body.instructorID,
+          req.body.enrollmentCap, req.body.courseName,req.body.courseRoom
+        ],
+        (err,rows) => {
+          res.json(rows);
+        }
+      )});
+  app.post(/\/apis\/insertIntoCoursewName/, (req,res) => {
+    db.all(
+        `INSERT INTO Course (
+        Year, 
+        CoursePrefix, 
+        CourseNumber, 
+        CourseSection, 
+        DaysOffered, 
+        TimeOffered, 
+        CreditHours, 
+        InstructorID, 
+        EnrollmentCap, 
+        CourseName)`,
+        [req.body.courseYear,req.body.coursePrefix,req.body.courseNumber,req.body.courseSection,req.body.daysOffered,req.body.timeOffered,req.body.creditHours,
+          req.body.instructorID,
+          req.body.enrollmentCap, req.body.courseName
+        ],
+        (err,rows) => {
+          res.json(rows);
+        }
+      )});
+
+  app.post(/\/apis\/insertIntoCoursewRoom/, (req,res) => {
+    db.all(
+        `INSERT INTO Course ( 
+        Year, 
+        CoursePrefix, 
+        CourseNumber, 
+        CourseSection, 
+        DaysOffered, 
+        TimeOffered, 
+        CreditHours, 
+        InstructorID, 
+        EnrollmentCap, 
+        Room)`,
+        [req.body.courseYear,req.body.coursePrefix,req.body.courseNumber,req.body.courseSection,req.body.daysOffered,req.body.timeOffered,req.body.creditHours,
+          req.body.instructorID,
+          req.body.enrollmentCap,req.body.courseRoom
+        ],
+        (err,rows) => {
+          res.json(rows);
+        }
+      )});
+
+  app.post(/\/apis\/insertIntoCoursewoRoom&Name/, (req,res) => {
+    db.all(
+        `INSERT INTO Course (
+        Year, 
+        CoursePrefix, 
+        CourseNumber, 
+        CourseSection, 
+        DaysOffered, 
+        TimeOffered, 
+        CreditHours, 
+        InstructorID, 
+        EnrollmentCap)`,
+        [req.body.courseYear,req.body.coursePrefix,req.body.courseNumber,req.body.courseSection,req.body.daysOffered,req.body.timeOffered,req.body.creditHours,
+          req.body.instructorID,
+          req.body.enrollmentCap
+        ],
+        (err,rows) => {
+          res.json(rows);
+        }
+      )});
+
+  app.get(/\/apis\/selectCourseIDByDetails/, (req,res) => {
+    db.all(
+        `SELECT CourseID FROM Course WHERE
+        Year = ? AND 
+        CoursePrefix = ? AND
+        CourseNumber = ? AND 
+        CourseSection = ? AND
+        DaysOffered = ? AND
+        TimeOffered = ? AND
+        CreditHours = ? AND
+        InstructorID = ? AND
+        EnrollmentCap = ?`,
+        [req.body.courseYear,req.body.coursePrefix,req.body.courseNumber,req.body.courseSection,req.body.daysOffered,req.body.timeOffered,req.body.creditHours,
+          req.body.instructorID,
+          req.body.enrollmentCap],
+        (err,rows) => {
+          res.json(rows);
+        }
+    )
+  })
+
+  app.get(/\/apis\/deleteCourseByID/, (req,res) => {
+    db.all(
+      `DELETE FROM Course WHERE CourseID = ?`,
+      [req.body.courseID],
+      (err,rows) => {
+        res.json(rows);
+      }
+    )
+  })
+
+  app.get(/\/apis\/selectCourseByID/, (req,res) => {
+    db.all(
+      `SELECT * FROM Course WHERE CourseID = ?`,
+      [req.body.courseID],
+      (err,rows) => {
+        res.json(rows);
+      }
+    )
+  })
+
+  app.get(/\/apis\/selectCourseByYear/, (req,res) => {
+    db.all(
+      `SELECT * FROM Course WHERE Semester = ? AND Year = ?`,
+      [req.body.courseSemester,req.body.courseYear],
+      (err,rows) => {
+        res.json(rows);
+      }
+    )
+  })
+
+  app.get(/\/apis\/selectCourseByPrefix/, (req,res) => {
+    db.all(
+      `SELECT * FROM Course WHERE CoursePrefix = ?`,
+      [req.body.coursePrefix],
+      (err,rows) => {
+        res.json(rows);
+      }
+    )
+  })
+
+  app.get(/\/apis\/selectCourseByNumber/, (req,res) => {
+    db.all(
+      `SELECT * FROM Course WHERE CourseNumber = ? AND CourseSection = ?`,
+      [req.body.courseNumber, req.body.courseSection],
+      (err,rows) => {
+        res.json(rows);
+      }
+    )
+  })
+
+  app.get(/\/apis\/selectCourseByTime/, (req,res) => {
+    db.all(
+      `SELECT * FROM Course WHERE DaysOffered = ? AND TimeOffered = ?`,
+      [req.body.daysOffered,req.body.timeOffered],
+      (err,rows) => {
+        res.json(rows);
+      }
+    )
+  })
+
+  app.get(/\/apis\/selectCourseByInstructor/, (req,res) => {
+    db.all(
+      `SELECT * FROM Course WHERE InstructorID = ?`,
+      [req.body.instructorID],
+      (err,rows) => {
+        res.json(rows);
+      }
+    )
+  })
+
+  app.get(/\/apis\/selectCourseByName/, (req,res) => {
+    db.all(
+      `SELECT * FROM Course WHERE CourseName = ?`,
+      [req.body.courseName],
+      (err,rows) => {
+        res.json(rows);
+      }
+    )
+  })
+
+
+//// Enrollments
+
+  app.post(/\/apis\/enrollStudent/, (req,res) => {
+    db.all(
+      `INSERT INTO Enrollment (CourseID, StudentID)
+      VALUES (?, ?)`,
+      [req.body.courseID, req.body.studentID],
+      (err, rows) => {
+        res.json(rows);
+      }
+    )
+  })
+
+  app.post(/\/apis\/dropCourse/, (req, res) => {
+    db.all(
+      `DELETE FROM Enrollment WHERE CourseNumber = ? AND StudentID = ?`,
+      [req.body.courseID,req.body.studentID],
+      (err, rows) => {
+        res.json(rows);
+      }
+    )
+  })
+
 
 // Call Build
 

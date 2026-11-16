@@ -25,9 +25,10 @@ db.exec(`CREATE TABLE IF NOT EXISTS Instructor (
 
 db.exec(`CREATE TABLE IF NOT EXISTS Course (
       CourseID int AUTO_INCREMENT PRIMARY KEY UNIQUE NOT NULL, 
+      Semester TEXT NOT NULL,
       Year int NOT NULL, 
       CoursePrefix TEXT NOT NULL, 
-      CourseNumber TEXT NOT NULL, 
+      CourseNumber INT NOT NULL, 
       CourseSection int NOT NULL, 
       DaysOffered TEXT NOT NULL, 
       TimeOffered TEXT NOT NULL, 
