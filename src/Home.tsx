@@ -3,6 +3,8 @@ import { Card, Box, Button, Dialog,DialogTitle, DialogContent,DialogContentText,
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import QuestionMarkIcon from '@mui/icons-material/QuestionMark';
 import './index.css';
+import * as API from "../api";
+import { makeInstructor, type Student } from '../types';
 
 export default function Home() {
 
@@ -45,6 +47,16 @@ export default function Home() {
       setOpen(false);
       };
 
+      async function runTests() {
+            const testStudent1: Student = {firstName: "John",lastName:"Doe",classYear:"Freshman",email:"jd001@marietta.edu",major:"Computer Science"}
+            const testStudent2: Student = {firstName: "Jane",lastName:"Doe",classYear:"Freshman",email:"jd002@marietta.edu"}
+            API.addStudent(testStudent1.firstName,testStudent1.lastName,testStudent1.classYear,testStudent1.email,testStudent1.major);
+            API.addStudent(testStudent2.firstName,testStudent2.lastName,testStudent2.classYear,testStudent2.email);
+            API.addInstructor("Jane","Doe","Instructor","jd002@marietta.edu","Computer Science & Mathematics");
+            API.addCourse("Spring",2027,"CSCI",125,0,"MWF","9:00AM",3,1,undefined,"Jane","Doe","Instructor","jd002@marietta.edu",undefined,undefined,undefined);
+            API.enrollStudent(await API.selectStudentID(testStudent1),1);
+      }
+
       return (
             <Box sx={{bgcolor:"background.primary"}}>
                   <Box sx={{display:"inline-flex"}}>
@@ -82,6 +94,8 @@ export default function Home() {
                               </List>
                         </AccordionDetails>
                   </Accordion>
+
+                  <Button onClick={runTests}>Run Tests</Button>
             </Box>
       )
 }

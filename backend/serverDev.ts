@@ -25,7 +25,7 @@ app.post(/\/apis\/insertStudentwMajor/, (req, res) => {
         `INSERT INTO Student 
         (StudentFirstName, StudentLastName, ClassYear, StudentEmail, StudentMajor) 
         VALUES(?,?,?,?,?)`,
-        [req.body.studentFirstName,req.body.studentLastName,req.body.classYear,req.body.studentEmail,req.body.studentMajor],
+        [req.body.StudentFirstName,req.body.StudentLastName,req.body.ClassYear,req.body.StudentEmail,req.body.StudentMajor],
         (err, rows) => {
         res.json(rows);
         }
@@ -36,7 +36,7 @@ app.post(/\/apis\/insertStudentwoMajor/, (req, res) => {
     `INSERT INTO Student 
     (StudentFirstName, StudentLastName, ClassYear, StudentEmail) 
     VALUES(?,?,?,?)`,
-    [req.body.studentFirstName,req.body.studentLastName,req.body.classYear,req.body.studentEmail],
+    [req.body.StudentFirstName,req.body.StudentLastName,req.body.ClassYear,req.body.StudentEmail],
     (err, rows) => {
     res.json(rows);
     }
@@ -52,7 +52,7 @@ app.get(/\/apis\/selectStudentIDByDetails/, (req,res) => {
     ClassYear = ? AND 
     StudentEmail = ? AND 
     StudentMajor = ?`,
-    [req.body.studentFirstName,req.body.studentLastName,req.body.classYear,req.body.studentEmail,req.body.studentMajor],
+    [req.body.StudentFirstName,req.body.StudentLastName,req.body.ClassYear,req.body.StudentEmail,req.body.StudentMajor],
     (err, rows) => {
     res.json(rows);
     }
@@ -65,7 +65,7 @@ app.get(/\/apis\/selectStudentIDByDetails/, (req,res) => {
   StudentLastName = ? AND 
   ClassYear = ? AND 
   StudentEmail = ?`,
-  [req.body.studentFirstName,req.body.studentLastName,req.body.classYear,req.body.studentEmail],
+  [req.body.StudentFirstName,req.body.StudentLastName,req.body.ClassYear,req.body.StudentEmail],
   (err, rows) => {
   res.json(rows);
   }
@@ -80,7 +80,7 @@ app.post(/\/apis\/deleteFromStudentByDetails/, (req, res) => {
     AND ClassYear = ?
     AND StudentEmail = ?
     AND StudentMajor = ?`,
-    [req.body.studentFirstName,req.body.studentLastName,req.body.classYear,req.body.studentEmail,req.body.studentMajor],
+    [req.body.StudentFirstName,req.body.StudentLastName,req.body.ClassYear,req.body.StudentEmail,req.body.StudentMajor],
     (err, rows) => {
     res.json(rows);
     }
@@ -105,7 +105,7 @@ app.get(/\/apis\/selectFromStudentByDetailswMajor/, (req, res) => {
       AND ClassYear = ?
       AND StudentEmail = ?
       AND StudentMajor = ?`,
-      [req.body.studentFirstName,req.body.studentLastName,req.body.classYear,req.body.studentEmail,req.body.studentMajor],
+      [req.body.StudentFirstName,req.body.StudentLastName,req.body.ClassYear,req.body.StudentEmail,req.body.StudentMajor],
       (err, rows) => {
         res.json(rows);
       }
@@ -118,7 +118,7 @@ app.get(/\/apis\/selectFromStudentByDetailswMajor/, (req, res) => {
       AND StudentLastName = ?
       AND ClassYear = ?
       AND StudentEmail = ?`,
-      [req.body.studentFirstName,req.body.studentLastName,req.body.classYear,req.body.studentEmail],
+      [req.body.StudentFirstName,req.body.StudentLastName,req.body.ClassYear,req.body.StudentEmail],
       (err, rows) => {
         res.json(rows);
       }
@@ -129,7 +129,7 @@ app.get(/\/apis\/selectFromStudentByDetailswMajor/, (req, res) => {
 app.get(/\/apis\/selectFromStudentByFirstName/, (req,res) => {
   db.all(
     `SELECT * FROM Student WHERE StudentFirstName = ?`,
-    [req.body.studentFirstName],
+    [req.body.StudentFirstName],
     (err,rows) => {
       res.json(rows);
     }
@@ -140,7 +140,7 @@ app.get(/\/apis\/selectFromStudentByFirstName/, (req,res) => {
 app.get(/\/apis\/selectFromStudentByLastName/, (req,res) => {
   db.all(
     `SELECT * FROM Student WHERE StudentLastName = ?`,
-    [req.body.studentLastName],
+    [req.body.StudentLastName],
     (err,rows) => {
       res.json(rows);
     }
@@ -151,7 +151,7 @@ app.get(/\/apis\/selectFromStudentByLastName/, (req,res) => {
 app.get(/\/apis\/selectStudentByName/, (req,res) => {
   db.all(
     `SELECT * FROM Student WHERE StudentFirstName = ? AND StudentLastName = ?`,
-    [req.body.studentFirstName,req.body.studentLastName],
+    [req.body.StudentFirstName,req.body.StudentLastName],
     (err,rows) => {
       res.json(rows);
     }
@@ -172,7 +172,7 @@ app.get(/\/apis\/selectFromStudentByClassYear/, (req,res) => {
 app.get(/\/apis\/selectFromStudentByEmail/, (req,res) => {
   db.all(
     `SELECT * FROM Student WHERE StudentEmail = ?`,
-    [req.body.studentEmail],
+    [req.body.StudentEmail],
     (err,rows) => {
       res.json(rows);
     }
@@ -183,7 +183,7 @@ app.get(/\/apis\/selectFromStudentByEmail/, (req,res) => {
 app.get(/\/apis\/selectFromStudentByMajor/, (req,res) => {
   db.all(
     `SELECT * FROM Student WHERE StudentMajor = ?`,
-    [req.body.studentMajor],
+    [req.body.StudentMajor],
     (err,rows) => {
       res.json(rows);
     }
@@ -407,7 +407,7 @@ app.get(/\/apis\/selectInstructorIDByDetailswoDepartment/, (req, res) => {
         EnrollmentCap, 
         CourseName, 
         Room) VALUES (?,?,?,?,?,?,?,?,?,?,?)`,
-        [req.body.courseYear,req.body.coursePrefix,req.body.courseNumber,req.body.courseSection,req.body.daysOffered,req.body.timeOffered,req.body.creditHours,
+        [req.body.Year,req.body.coursePrefix,req.body.courseNumber,req.body.courseSection,req.body.daysOffered,req.body.timeOffered,req.body.creditHours,
           req.body.instructorID,
           req.body.enrollmentCap, req.body.courseName,req.body.courseRoom
         ],
@@ -588,7 +588,7 @@ app.get(/\/apis\/selectInstructorIDByDetailswoDepartment/, (req, res) => {
     db.all(
       `INSERT INTO Enrollment (CourseID, StudentID)
       VALUES (?, ?)`,
-      [req.body.courseID, req.body.studentID],
+      [req.body.CourseID, req.body.StudentID],
       (err, rows) => {
         res.json(rows);
       }

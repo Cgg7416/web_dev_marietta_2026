@@ -1,11 +1,16 @@
-import {Student, makeStudent, makeInstructor, Instructor, makeCourse, Course, Enrollment} from "./types.ts";
+import { makeStudent, makeInstructor,  makeCourse} from "./types.ts";
+import type {Student, Instructor, Course, Enrollment} from "./types.ts";
 
 export async function addStudent(firstName: string, lastName: string, classRank: string, email: string, major?:string) {
       const student = makeStudent(firstName,lastName,classRank,email,major);
       try {
             const send = await fetch("apis/selectCourseIDByDetails", {method:"POST",body:JSON.stringify(student)});
             console.log("Success");
-            return send.status == 200?true:false;
+            if (send.status == 200) {
+                        return await send.json();
+                  } else {
+                        return null;
+                  }
       } catch (error) {
             console.log(error);
             return false;
@@ -21,7 +26,11 @@ export async function removeStudent(studentId?: number, student? : Student, firs
             try {
                   const send = await fetch("apis/deleteFromStudentByStudentID", {method:"POST",body:JSON.stringify(studentId)});
                   console.log("Success");
-                  return send.status == 200?true:false;
+                  if (send.status == 200) {
+                        return await send.json();
+                  } else {
+                        return null;
+                  }
             } catch (error) {
                   console.log(error);
                   return false;
@@ -30,7 +39,11 @@ export async function removeStudent(studentId?: number, student? : Student, firs
             try {
                   const send = await fetch("apis/deleteFromStudentByDetails", {method:"POST",body:JSON.stringify(studentId)});
                   console.log("Success");
-                  return send.status == 200?true:false;
+                  if (send.status == 200) {
+                        return await send.json();
+                  } else {
+                        return null;
+                  }
             } catch (error) {
                   console.log(error);
                   return false;
@@ -49,7 +62,11 @@ export async function selectStudent(firstName? : string, lastName? : string, maj
             try {
                   const send = await fetch(`apis/selectFromStudentByID?${params}`);
                   console.log("Success");
-                  return send.status == 200?true:false;
+                  if (send.status == 200) {
+                        return await send.json();
+                  } else {
+                        return null;
+                  }
             } catch (error) {
                   console.log(error);
                   return false;
@@ -65,7 +82,11 @@ export async function selectStudent(firstName? : string, lastName? : string, maj
             try {
                   const send = await fetch(`apis/selectFromStudentByDetailswMajor?${params}`);
                   console.log("Success");
-                  return send.status == 200?true:false;
+                  if (send.status == 200) {
+                        return await send.json();
+                  } else {
+                        return null;
+                  }
             } catch (error) {
                   console.log(error);
                   return false;
@@ -78,7 +99,11 @@ export async function selectStudent(firstName? : string, lastName? : string, maj
             try {
                   const send = await fetch(`apis/selectStudentByName?${params}`);
                   console.log("Success");
-                  return send.status == 200?true:false;
+                  if (send.status == 200) {
+                        return await send.json();
+                  } else {
+                        return null;
+                  }
             } catch (error) {
                   console.log(error);
                   return false;
@@ -90,7 +115,11 @@ export async function selectStudent(firstName? : string, lastName? : string, maj
             try {
                   const send = await fetch(`apis/selectFromStudentByFirstName?${params}`);
                   console.log("Success");
-                  return send.status == 200?true:false;
+                  if (send.status == 200) {
+                        return await send.json();
+                  } else {
+                        return null;
+                  }
             } catch (error) {
                   console.log(error);
                   return false;
@@ -102,7 +131,11 @@ export async function selectStudent(firstName? : string, lastName? : string, maj
             try {
                   const send = await fetch(`apis/selectFromStudentByLastName?${params}`);
                   console.log("Success");
-                  return send.status == 200?true:false;
+                  if (send.status == 200) {
+                        return await send.json();
+                  } else {
+                        return null;
+                  }
             } catch (error) {
                   console.log(error);
                   return false;
@@ -114,7 +147,11 @@ export async function selectStudent(firstName? : string, lastName? : string, maj
             try {
                   const send = await fetch(`apis/selectFromStudentByClassYear?${params}`);
                   console.log("Success");
-                  return send.status == 200?true:false;
+                  if (send.status == 200) {
+                        return await send.json();
+                  } else {
+                        return null;
+                  }
             } catch (error) {
                   console.log(error);
                   return false;
@@ -126,7 +163,11 @@ export async function selectStudent(firstName? : string, lastName? : string, maj
             try {
                   const send = await fetch(`apis/selectFromStudentByEmail?${params}`);
                   console.log("Success");
-                  return send.status == 200?true:false;
+                  if (send.status == 200) {
+                        return await send.json();
+                  } else {
+                        return null;
+                  }
             } catch (error) {
                   console.log(error);
                   return false;
@@ -138,7 +179,11 @@ export async function selectStudent(firstName? : string, lastName? : string, maj
             try {
                   const send = await fetch(`apis/selectFromStudentByMajor?${params}`);
                   console.log("Success");
-                  return send.status == 200?true:false;
+                  if (send.status == 200) {
+                        return await send.json();
+                  } else {
+                        return null;
+                  }
             } catch (error) {
                   console.log(error);
                   return false;
@@ -155,7 +200,11 @@ export async function addInstructor(firstName: string, lastName: string, rank: s
       try {
             const send = await fetch("apis/insertIntoInstructor", {method:"POST",body:JSON.stringify(instructor)});
                   console.log("Success");
-                  return send.status == 200?true:false;
+                  if (send.status == 200) {
+                        return await send.json();
+                  } else {
+                        return null;
+                  }
             } catch (error) {
                   console.log(error);
                   return false;
@@ -171,7 +220,11 @@ export async function deleteInstructor(instructor? : Instructor, firstName? : st
             try {
             const send = await fetch("apis/deleteFromInstructorByInstructorID", {method:"POST",body:JSON.stringify(instructorID)});
                   console.log("Success");
-                  return send.status == 200?true:false;
+                  if (send.status == 200) {
+                        return await send.json();
+                  } else {
+                        return null;
+                  }
             } catch (error) {
                   console.log(error);
                   return false;
@@ -181,7 +234,11 @@ export async function deleteInstructor(instructor? : Instructor, firstName? : st
             try {
             const send = await fetch("apis/deleteFromInstructorByDetails", {method:"POST",body:JSON.stringify(instructor)});
                   console.log("Success");
-                  return send.status == 200?true:false;
+                  if (send.status == 200) {
+                        return await send.json();
+                  } else {
+                        return null;
+                  }
             } catch (error) {
                   console.log(error);
                   return false;
@@ -200,7 +257,11 @@ export async function selectInstructor(instructor? : Instructor, firstName? : st
             try {
                   const send = await fetch(`apis/selectFromInstructorByID?${params}`);
                   console.log("Success");
-                  return send.status == 200?true:false;
+                  if (send.status == 200) {
+                        return await send.json();
+                  } else {
+                        return null;
+                  }
             } catch (error) {
                   console.log(error);
                   return false;
@@ -215,8 +276,12 @@ export async function selectInstructor(instructor? : Instructor, firstName? : st
             params.append("instructorDepartment", department);
             try {
                   const send = await fetch(`apis/insertIntoInstructorwDepartment?${params}`);
-                  console.log("Success");
-                  return send.status == 200?true:false;
+                  console.log("Success"); 
+                  if (send.status == 200) {
+                        return await send.json();
+                  } else {
+                        return null;
+                  }
             } catch (error) {
                   console.log(error);
                   return false;
@@ -229,7 +294,11 @@ export async function selectInstructor(instructor? : Instructor, firstName? : st
             try {
                   const send = await fetch(`apis/selectInstructorByName?${params}`);
                   console.log("Success");
-                  return send.status == 200?true:false;
+                  if (send.status == 200) {
+                        return await send.json();
+                  } else {
+                        return null;
+                  }
             } catch (error) {
                   console.log(error);
                   return false;
@@ -241,7 +310,11 @@ export async function selectInstructor(instructor? : Instructor, firstName? : st
             try {
                   const send = await fetch(`apis/selectInstructorByFirstName?${params}`);
                   console.log("Success");
-                  return send.status == 200?true:false;
+                  if (send.status == 200) {
+                        return await send.json();
+                  } else {
+                        return null;
+                  }
             } catch (error) {
                   console.log(error);
                   return false;
@@ -253,7 +326,11 @@ export async function selectInstructor(instructor? : Instructor, firstName? : st
             try {
                   const send = await fetch(`apis/selectInstructorByLastName?${params}`);
                   console.log("Success");
-                  return send.status == 200?true:false;
+                  if (send.status == 200) {
+                        return await send.json();
+                  } else {
+                        return null;
+                  }
             } catch (error) {
                   console.log(error);
                   return false;
@@ -265,7 +342,11 @@ export async function selectInstructor(instructor? : Instructor, firstName? : st
             try {
                   const send = await fetch(`apis/selectFromInstructorByInstructorRank?${params}`);
                   console.log("Success");
-                  return send.status == 200?true:false;
+                  if (send.status == 200) {
+                        return await send.json();
+                  } else {
+                        return null;
+                  }
             } catch (error) {
                   console.log(error);
                   return false;
@@ -277,7 +358,11 @@ export async function selectInstructor(instructor? : Instructor, firstName? : st
             try {
                   const send = await fetch(`apis/selectInstructorByEmail?${params}`);
                   console.log("Success");
-                  return send.status == 200?true:false;
+                  if (send.status == 200) {
+                        return await send.json();
+                  } else {
+                        return null;
+                  }
             } catch (error) {
                   console.log(error);
                   return false;
@@ -289,7 +374,11 @@ export async function selectInstructor(instructor? : Instructor, firstName? : st
             try {
                   const send = await fetch(`apis/selectInstructorByDepartment?${params}`);
                   console.log("Success");
-                  return send.status == 200?true:false;
+                  if (send.status == 200) {
+                        return await send.json();
+                  } else {
+                        return null;
+                  }
             } catch (error) {
                   console.log(error);
                   return false;
@@ -331,7 +420,11 @@ room?: string) {
             try {
             const send = await fetch("apis/insertIntoCoursewRoom&Name", {method:"POST",body:JSON.stringify(course)});
                   console.log("Success");
-                  return send.status == 200?true:false;
+                  if (send.status == 200) {
+                        return await send.json();
+                  } else {
+                        return null;
+                  }
             } catch (error) {
                   console.log(error);
                   return false;
@@ -346,7 +439,11 @@ export async function removeCourse(courseID: number) {
       try {
             const send = await fetch("apis/deleteCourseByID&Name", {method:"POST",body:JSON.stringify(courseID)});
                   console.log("Success");
-                  return send.status == 200?true:false;
+                  if (send.status == 200) {
+                        return await send.json();
+                  } else {
+                        return null;
+                  }
             } catch (error) {
                   console.log(error);
                   return false;
@@ -377,7 +474,11 @@ room?: string) {
             try {
                   const send = await fetch(`apis/selectCourseByID?${params}`);
                   console.log("Success");
-                  return send.status == 200?true:false;
+                  if (send.status == 200) {
+                        return await send.json();
+                  } else {
+                        return null;
+                  }
             } catch (error) {
                   console.log(error);
                   return false;
@@ -390,7 +491,11 @@ room?: string) {
             try {
                   const send = await fetch(`apis/selectCourseByYear?${params}`);
                   console.log("Success");
-                  return send.status == 200?true:false;
+                  if (send.status == 200) {
+                        return await send.json();
+                  } else {
+                        return null;
+                  }
             } catch (error) {
                   console.log(error);
                   return false;
@@ -402,7 +507,11 @@ room?: string) {
             try {
                   const send = await fetch(`apis/selectCourseByPrefix?${params}`);
                   console.log("Success");
-                  return send.status == 200?true:false;
+                  if (send.status == 200) {
+                        return await send.json();
+                  } else {
+                        return null;
+                  }
             } catch (error) {
                   console.log(error);
                   return false;
@@ -415,7 +524,11 @@ room?: string) {
             try {
                   const send = await fetch(`apis/selectCourseByNumber?${params}`);
                   console.log("Success");
-                  return send.status == 200?true:false;
+                  if (send.status == 200) {
+                        return await send.json();
+                  } else {
+                        return null;
+                  }
             } catch (error) {
                   console.log(error);
                   return false;
@@ -428,7 +541,11 @@ room?: string) {
             try {
                   const send = await fetch(`apis/selectCourseByTime?${params}`);
                   console.log("Success");
-                  return send.status == 200?true:false;
+                  if (send.status == 200) {
+                        return await send.json();
+                  } else {
+                        return null;
+                  }
             } catch (error) {
                   console.log(error);
                   return false;
@@ -440,7 +557,11 @@ room?: string) {
             try {
                   const send = await fetch(`apis/selectCourseByInstructor?${params}`);
                   console.log("Success");
-                  return send.status == 200?true:false;
+                  if (send.status == 200) {
+                        return await send.json();
+                  } else {
+                        return null;
+                  }
             } catch (error) {
                   console.log(error);
                   return false;
@@ -452,7 +573,11 @@ room?: string) {
             try {
                   const send = await fetch(`apis/selectCourseByName?${params}`);
                   console.log("Success");
-                  return send.status == 200?true:false;
+                  if (send.status == 200) {
+                        return await send.json();
+                  } else {
+                        return null;
+                  }
             } catch (error) {
                   console.log(error);
                   return false;
@@ -468,7 +593,11 @@ export async function enrollStudent(studentID : number, courseID: number) {
       try {
             const send = await fetch("apis/enrollStudent", {method:"POST",body:JSON.stringify({studentID,courseID})});
             console.log("Success");
-            return send.status == 200?true:false;
+            if (send.status == 200) {
+                        return await send.json();
+                  } else {
+                        return null;
+                  }
       } catch (error) {
             console.log(error);
             return false;
@@ -481,9 +610,203 @@ export async function dropCourse(studentID : number, courseID: number){
       try {
             const send = await fetch("apis/dropCourse", {method:"POST",body:JSON.stringify({studentID,courseID})});
             console.log("Success");
-            return send.status == 200?true:false;
+            if (send.status == 200) {
+                        return await send.json();
+                  } else {
+                        return null;
+                  }
       } catch (error) {
             console.log(error);
             return false;
       }
 }
+
+export async function selectStudentID(student? : Student, firstName? : string, lastName? : string, major? : string, classRank? : string, email? : string) {
+
+      if (firstName != undefined && lastName != undefined && email != undefined && classRank != undefined && major != undefined) {
+            const params = new URLSearchParams();
+            params.append("studentFirstName", firstName);
+            params.append("studentLastName", lastName);
+            params.append("studentEmail", email);
+            params.append("studentClassYear", classRank);
+            params.append("studentMajor", major);
+            try {
+                  const send = await fetch(`apis/selectFromStudentByDetailswMajor?${params}`);
+                  console.log("Success");
+                  if (send.status == 200) {
+                        return await send.json();
+                  } else {
+                        return null;
+                  }
+            } catch (error) {
+                  console.log(error);
+                  return false;
+            }
+      } else if (firstName != undefined && lastName != undefined && email != undefined && classRank != undefined && major == undefined) {
+            const params = new URLSearchParams();
+            params.append("studentFirstName", firstName);
+            params.append("studentLastName", lastName);
+            params.append("studentEmail", email);
+            params.append("studentClassYear", classRank);
+            try {
+                  const send = await fetch(`apis/selectFromStudentByDetails?${params}`);
+                  console.log("Success");
+                  if (send.status == 200) {
+                        return await send.json();
+                  } else {
+                        return null;
+                  }
+            } catch (error) {
+                  console.log(error);
+                  return false;
+            }
+      } else if (student != undefined && student.major != undefined) {
+            const params = new URLSearchParams();
+            params.append("studentFirstName", student.firstName);
+            params.append("studentLastName", student.lastName);
+            params.append("studentEmail", student.email);
+            params.append("studentClassYear", student.classYear);
+            params.append("studentMajor", student.major);
+            try {
+                  const send = await fetch(`apis/selectFromStudentByDetailswMajor?${params}`);
+                  console.log("Success");
+                  if (send.status == 200) {
+                        return await send.json();
+                  } else {
+                        return null;
+                  }
+            } catch (error) {
+                  console.log(error);
+                  return false;
+            }
+      } else if (student != undefined) {
+            const params = new URLSearchParams();
+            params.append("studentFirstName", student.firstName);
+            params.append("studentLastName", student.lastName);
+            params.append("studentEmail", student.email);
+            params.append("studentClassYear", student.classYear);
+            try {
+                  const send = await fetch(`apis/selectFromStudentByDetails?${params}`);
+                  console.log("Success");
+                  if (send.status == 200) {
+                        return await send.json();
+                  } else {
+                        return null;
+                  }
+            } catch (error) {
+                  console.log(error);
+                  return false;
+            }
+      } else {
+            console.log("Insufficient input");
+      }
+}
+
+export async function selectInstructorID(instructor? : Instructor, firstName? : string, lastName? : string, department? : string, rank? : string, email? : string) {
+      if (firstName != undefined && lastName != undefined && email != undefined && rank != undefined && department != undefined) {
+            const params = new URLSearchParams();
+            params.append("InstructorFirstName", firstName);
+            params.append("InstructorLastName", lastName);
+            params.append("InstructorEmail", email);
+            params.append("InstructorRank", rank);
+            params.append("InstructorDepartment", department);
+            try {
+                  const send = await fetch(`apis/selectFromInstructorByDetailswDepartment?${params}`);
+                  console.log("Success");
+                  if (send.status == 200) {
+                        return await send.json();
+                  } else {
+                        return null;
+                  }
+            } catch (error) {
+                  console.log(error);
+                  return false;
+            }
+      } else if (firstName != undefined && lastName != undefined && email != undefined && rank != undefined) {
+            const params = new URLSearchParams();
+            params.append("InstructorFirstName", firstName);
+            params.append("InstructorLastName", lastName);
+            params.append("InstructorEmail", email);
+            params.append("InstructorRank", rank);
+            try {
+                  const send = await fetch(`apis/selectFromInstructorByDetailswoDepartment?${params}`);
+                  console.log("Success");
+                  if (send.status == 200) {
+                        return await send.json();
+                  } else {
+                        return null;
+                  }
+            } catch (error) {
+                  console.log(error);
+                  return false;
+            }
+      } else if (instructor != undefined && instructor.department != undefined) {
+            const params = new URLSearchParams();
+            params.append("InstructorFirstName", instructor.firstName);
+            params.append("InstructorLastName", instructor.lastName);
+            params.append("InstructorEmail", instructor.email);
+            params.append("InstructorRank", instructor.rank);
+            params.append("InstructorDepartment", instructor.department);
+            try {
+                  const send = await fetch(`apis/selectFromInstructorByDetailswDepartment?${params}`);
+                  console.log("Success");
+                  if (send.status == 200) {
+                        return await send.json();
+                  } else {
+                        return null;
+                  }
+            } catch (error) {
+                  console.log(error);
+                  return false;
+            }
+      } else if (instructor != undefined) {
+            const params = new URLSearchParams();
+            params.append("InstructorFirstName", instructor.firstName);
+            params.append("InstructorLastName", instructor.lastName);
+            params.append("InstructorEmail", instructor.email);
+            params.append("InstructorRank", instructor.rank);
+            try {
+                  const send = await fetch(`apis/selectFromInstructorByDetailswoDepartment?${params}`);
+                  console.log("Success");
+                  if (send.status == 200) {
+                        return await send.json();
+                  } else {
+                        return null;
+                  }
+            } catch (error) {
+                  console.log(error);
+                  return false;
+            }
+      } else {
+            console.log("Insufficient input");
+      }
+}
+
+export async function selectCourseID(course? : Course, instructor?: Instructor, instructorID?: number) {
+      if (course != undefined && (instructor != undefined || instructorID != undefined)) {
+            const params = new URLSearchParams();
+            params.append("Year", course.year.toFixed());
+            params.append("CoursePrefix", course.coursePrefix);
+            params.append("CourseNumber", course.courseNumber.toFixed());
+            params.append("CourseSection", course.courseSection.toFixed());
+            params.append("DaysOffered", course.daysOffered);
+            params.append("TimeOffered", course?.timeOffered);
+            params.append("CreditHours", course?.creditHours.toFixed());
+            params.append("InstructorID", instructorID || await selectInstructorID(instructor));
+            params.append("EnrollmentCap", course?.enrollmentCap.toFixed());
+            try {
+                  const send = await fetch(`apis/selectCourseIDByDetails?${params}`);
+                  console.log("Success");
+                  if (send.status == 200) {
+                        return await send.json();
+                  } else {
+                        return null;
+                  }
+            } catch (error) {
+                  console.log(error);
+                  return false;
+            }
+      } else {
+            console.log("Insufficient input")
+      }
+} 
