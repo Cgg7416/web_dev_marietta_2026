@@ -15,17 +15,20 @@ const vite = await createServer({
 });
 
 app.use(vite.middlewares);
+app.use(express.json());
 
 // Calls
 
 //// Start of Student
 
 app.post(/\/apis\/insertStudentwMajor/, (req, res) => {
+  console.log("Test", req.body);
+  console.log("Test2", req.body.firstName);
   db.all(
         `INSERT INTO Student 
         (StudentFirstName, StudentLastName, ClassYear, StudentEmail, StudentMajor) 
         VALUES(?,?,?,?,?)`,
-        [req.body.StudentFirstName,req.body.StudentLastName,req.body.ClassYear,req.body.StudentEmail,req.body.StudentMajor],
+        [req.body.firstName,req.body.lastName,req.body.classYear,req.body.email,req.body.major],
         (err, rows) => {
         res.json(rows);
         }
@@ -36,7 +39,7 @@ app.post(/\/apis\/insertStudentwoMajor/, (req, res) => {
     `INSERT INTO Student 
     (StudentFirstName, StudentLastName, ClassYear, StudentEmail) 
     VALUES(?,?,?,?)`,
-    [req.body.StudentFirstName,req.body.StudentLastName,req.body.ClassYear,req.body.StudentEmail],
+    [req.body.firstName,req.body.lastName,req.body.classYear,req.body.email],
     (err, rows) => {
     res.json(rows);
     }
@@ -396,6 +399,7 @@ app.get(/\/apis\/selectInstructorIDByDetailswoDepartment/, (req, res) => {
   app.post(/\/apis\/insertIntoCoursewRoom&Name/, (req,res) => {
       db.all(
         `INSERT INTO Course ( 
+        Semester,
         Year, 
         CoursePrefix, 
         CourseNumber, 
@@ -407,7 +411,7 @@ app.get(/\/apis\/selectInstructorIDByDetailswoDepartment/, (req, res) => {
         EnrollmentCap, 
         CourseName, 
         Room) VALUES (?,?,?,?,?,?,?,?,?,?,?)`,
-        [req.body.Year,req.body.coursePrefix,req.body.courseNumber,req.body.courseSection,req.body.daysOffered,req.body.timeOffered,req.body.creditHours,
+        [req.body.semester, req.body.Year,req.body.coursePrefix,req.body.courseNumber,req.body.courseSection,req.body.daysOffered,req.body.timeOffered,req.body.creditHours,
           req.body.instructorID,
           req.body.enrollmentCap, req.body.courseName,req.body.courseRoom
         ],

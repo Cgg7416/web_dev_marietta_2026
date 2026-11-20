@@ -3,8 +3,22 @@ import type {Student, Instructor, Course, Enrollment} from "./types.ts";
 
 export async function addStudent(firstName: string, lastName: string, classRank: string, email: string, major?:string) {
       const student = makeStudent(firstName,lastName,classRank,email,major);
-      try {
-            const send = await fetch("apis/selectCourseIDByDetails", {method:"POST",body:JSON.stringify(student)});
+      if (major != undefined) {
+            try {
+                  const send = await fetch("apis/insertStudentwMajor", {method:"POST",body:JSON.stringify(student)});
+                  console.log("Success");
+                  if (send.status == 200) {
+                              return await send.json();
+                        } else {
+                              return null;
+                        }
+            } catch (error) {
+                  console.log(error);
+                  return false;
+            }
+      } else {
+            try {
+            const send = await fetch("apis/insertStudentwoMajor", {method:"POST",body:JSON.stringify(student)});
             console.log("Success");
             if (send.status == 200) {
                         return await send.json();
@@ -15,6 +29,8 @@ export async function addStudent(firstName: string, lastName: string, classRank:
             console.log(error);
             return false;
       }
+      }
+      
 }
 
 export async function removeStudent(studentId?: number, student? : Student, firstName?: string, lastName?: string, classRank?: string, email?: string, major?:string) {
@@ -197,8 +213,9 @@ export async function selectStudent(firstName? : string, lastName? : string, maj
 export async function addInstructor(firstName: string, lastName: string, rank: string, email: string, department? : string) {
       const instructor = makeInstructor(firstName,lastName,rank,email,department);
 
-      try {
-            const send = await fetch("apis/insertIntoInstructor", {method:"POST",body:JSON.stringify(instructor)});
+      if (department != undefined) {
+            try {
+            const send = await fetch("apis/insertIntoInstructorwDepartment", {method:"POST",body:JSON.stringify(instructor)});
                   console.log("Success");
                   if (send.status == 200) {
                         return await send.json();
@@ -209,6 +226,20 @@ export async function addInstructor(firstName: string, lastName: string, rank: s
                   console.log(error);
                   return false;
             }
+      } else {
+            try {
+            const send = await fetch("apis/insertIntoInstructorwoDepartment", {method:"POST",body:JSON.stringify(instructor)});
+                  console.log("Success");
+                  if (send.status == 200) {
+                        return await send.json();
+                  } else {
+                        return null;
+                  }
+            } catch (error) {
+                  console.log(error);
+                  return false;
+            }
+      }
 
 }
 
@@ -390,19 +421,19 @@ export async function selectInstructor(instructor? : Instructor, firstName? : st
 }
 
 export async function addCourse(semester: string,
-year: number,
-coursePrefix: string,
-courseNumber: number,
-courseSection: number,
-daysOffered: string,
-timeOffered: string, 
-creditHours: number,
-enrollmentCap: number,
-instructor? : Instructor,
-instructorFirstName? : string, instructorLastName? : string, instructorRank?: string, instructorEmail? : string, instructorDepartment? : string,
+      year: number,
+      coursePrefix: string,
+      courseNumber: number,
+      courseSection: number,
+      daysOffered: string,
+      timeOffered: string, 
+      creditHours: number,
+      enrollmentCap: number,
+      instructor? : Instructor,
+      instructorFirstName? : string, instructorLastName? : string, instructorRank?: string, instructorEmail? : string, instructorDepartment? : string,
 
-courseName?: string,
-room?: string) {
+      courseName?: string,
+      room?: string) {
 
       let course : Course | null = null;
 

@@ -52,9 +52,9 @@ export default function Home() {
             const testStudent2: Student = {firstName: "Jane",lastName:"Doe",classYear:"Freshman",email:"jd002@marietta.edu"}
             API.addStudent(testStudent1.firstName,testStudent1.lastName,testStudent1.classYear,testStudent1.email,testStudent1.major);
             API.addStudent(testStudent2.firstName,testStudent2.lastName,testStudent2.classYear,testStudent2.email);
-            API.addInstructor("Jane","Doe","Instructor","jd002@marietta.edu","Computer Science & Mathematics");
-            API.addCourse("Spring",2027,"CSCI",125,0,"MWF","9:00AM",3,1,undefined,"Jane","Doe","Instructor","jd002@marietta.edu",undefined,undefined,undefined);
-            API.enrollStudent(await API.selectStudentID(testStudent1),1);
+            //API.addInstructor("Jane","Doe","Instructor","jd002@marietta.edu","Computer Science & Mathematics");
+            //API.addCourse("Spring",2027,"CSCI",125,0,"MWF","9:00AM",3,1,undefined,"Jane","Doe","Instructor","jd002@marietta.edu",undefined,undefined,undefined);
+            //API.enrollStudent(await API.selectStudentID(testStudent1),1);
       }
 
       return (
