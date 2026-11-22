@@ -22,15 +22,13 @@ app.use(express.json());
 //// Start of Student
 
 app.post(/\/apis\/insertStudentwMajor/, (req, res) => {
-  console.log("Test", req.body);
-  console.log("Test2", req.body.firstName);
   db.all(
         `INSERT INTO Student 
         (StudentFirstName, StudentLastName, ClassYear, StudentEmail, StudentMajor) 
         VALUES(?,?,?,?,?)`,
         [req.body.firstName,req.body.lastName,req.body.classYear,req.body.email,req.body.major],
         (err, rows) => {
-        res.json(rows);
+        if (err) { res.status(500);} else { res.json(rows);}
         }
   )});
 
@@ -41,13 +39,13 @@ app.post(/\/apis\/insertStudentwoMajor/, (req, res) => {
     VALUES(?,?,?,?)`,
     [req.body.firstName,req.body.lastName,req.body.classYear,req.body.email],
     (err, rows) => {
-    res.json(rows);
+    if (err) { res.status(500);} else { res.json(rows);}
     }
     )
 }
 );
 
-app.get(/\/apis\/selectStudentIDByDetails/, (req,res) => {
+app.get(/\/apis\/selectStudentIDByDetailswMajor/, (req,res) => {
     db.all(
     `SELECT StudentID from Student WHERE
     StudentFirstName = ? AND 
@@ -55,9 +53,9 @@ app.get(/\/apis\/selectStudentIDByDetails/, (req,res) => {
     ClassYear = ? AND 
     StudentEmail = ? AND 
     StudentMajor = ?`,
-    [req.body.StudentFirstName,req.body.StudentLastName,req.body.ClassYear,req.body.StudentEmail,req.body.StudentMajor],
+    [req.query.firstName,req.query.lastName,req.query.classYear,req.query.email,req.query.major],
     (err, rows) => {
-    res.json(rows);
+    if (err) { res.status(500);} else { res.json(rows[0]);}
     }
 )});
 
@@ -68,9 +66,9 @@ app.get(/\/apis\/selectStudentIDByDetails/, (req,res) => {
   StudentLastName = ? AND 
   ClassYear = ? AND 
   StudentEmail = ?`,
-  [req.body.StudentFirstName,req.body.StudentLastName,req.body.ClassYear,req.body.StudentEmail],
+  [req.query.firstName,req.query.lastName,req.query.classYear,req.query.email],
   (err, rows) => {
-  res.json(rows);
+  if (err) { res.status(500);} else { res.json(rows[0]);}
   }
   );
 });
@@ -83,9 +81,9 @@ app.post(/\/apis\/deleteFromStudentByDetails/, (req, res) => {
     AND ClassYear = ?
     AND StudentEmail = ?
     AND StudentMajor = ?`,
-    [req.body.StudentFirstName,req.body.StudentLastName,req.body.ClassYear,req.body.StudentEmail,req.body.StudentMajor],
+    [req.body.firstName,req.body.lastName,req.body.classYear,req.body.email,req.body.major],
     (err, rows) => {
-    res.json(rows);
+    if (err) { res.status(500);} else { res.json(rows);}
     }
   )
 });
@@ -96,7 +94,7 @@ app.post(/\/apis\/deleteFromStudentbyStudentID/, (req, res) => {
     WHERE StudentID = ?`,
     [req.body.studentID],
     (err, rows) => {
-      res.json(rows);
+      if (err) { res.status(500);} else { res.json(rows);}
       }
   )});
 
@@ -108,9 +106,9 @@ app.get(/\/apis\/selectFromStudentByDetailswMajor/, (req, res) => {
       AND ClassYear = ?
       AND StudentEmail = ?
       AND StudentMajor = ?`,
-      [req.body.StudentFirstName,req.body.StudentLastName,req.body.ClassYear,req.body.StudentEmail,req.body.StudentMajor],
+      [req.query.firstName,req.query.lastName,req.query.classYear,req.query.email,req.query.major],
       (err, rows) => {
-        res.json(rows);
+        if (err) { res.status(500);} else { res.json(rows);}
       }
     );})
 
@@ -121,9 +119,9 @@ app.get(/\/apis\/selectFromStudentByDetailswMajor/, (req, res) => {
       AND StudentLastName = ?
       AND ClassYear = ?
       AND StudentEmail = ?`,
-      [req.body.StudentFirstName,req.body.StudentLastName,req.body.ClassYear,req.body.StudentEmail],
+      [req.query.firstName,req.query.lastName,req.query.classYear,req.query.email],
       (err, rows) => {
-        res.json(rows);
+        if (err) { res.status(500);} else { res.json(rows);}
       }
     );
   }
@@ -132,9 +130,9 @@ app.get(/\/apis\/selectFromStudentByDetailswMajor/, (req, res) => {
 app.get(/\/apis\/selectFromStudentByFirstName/, (req,res) => {
   db.all(
     `SELECT * FROM Student WHERE StudentFirstName = ?`,
-    [req.body.StudentFirstName],
+    [req.query.firstName],
     (err,rows) => {
-      res.json(rows);
+      if (err) { res.status(500);} else { res.json(rows);}
     }
   )
 }
@@ -143,9 +141,9 @@ app.get(/\/apis\/selectFromStudentByFirstName/, (req,res) => {
 app.get(/\/apis\/selectFromStudentByLastName/, (req,res) => {
   db.all(
     `SELECT * FROM Student WHERE StudentLastName = ?`,
-    [req.body.StudentLastName],
+    [req.query.lastName],
     (err,rows) => {
-      res.json(rows);
+      if (err) { res.status(500);} else { res.json(rows);}
     }
   )
 }
@@ -154,9 +152,9 @@ app.get(/\/apis\/selectFromStudentByLastName/, (req,res) => {
 app.get(/\/apis\/selectStudentByName/, (req,res) => {
   db.all(
     `SELECT * FROM Student WHERE StudentFirstName = ? AND StudentLastName = ?`,
-    [req.body.StudentFirstName,req.body.StudentLastName],
+    [req.query.firstName,req.query.lastName],
     (err,rows) => {
-      res.json(rows);
+      if (err) { res.status(500);} else { res.json(rows);}
     }
   )
 })
@@ -164,9 +162,9 @@ app.get(/\/apis\/selectStudentByName/, (req,res) => {
 app.get(/\/apis\/selectFromStudentByClassYear/, (req,res) => {
   db.all(
     `SELECT * FROM Student WHERE ClassYear = ?`,
-    [req.body.studentClassYear],
+    [req.query.classYear],
     (err,rows) => {
-      res.json(rows);
+      if (err) { res.status(500);} else { res.json(rows);}
     }
   )
 }
@@ -175,9 +173,9 @@ app.get(/\/apis\/selectFromStudentByClassYear/, (req,res) => {
 app.get(/\/apis\/selectFromStudentByEmail/, (req,res) => {
   db.all(
     `SELECT * FROM Student WHERE StudentEmail = ?`,
-    [req.body.StudentEmail],
+    [req.query.email],
     (err,rows) => {
-      res.json(rows);
+      if (err) { res.status(500);} else { res.json(rows);}
     }
   )
 }
@@ -186,9 +184,9 @@ app.get(/\/apis\/selectFromStudentByEmail/, (req,res) => {
 app.get(/\/apis\/selectFromStudentByMajor/, (req,res) => {
   db.all(
     `SELECT * FROM Student WHERE StudentMajor = ?`,
-    [req.body.StudentMajor],
+    [req.query.major],
     (err,rows) => {
-      res.json(rows);
+      if (err) { res.status(500);} else { res.json(rows);}
     }
   )
 }
@@ -198,9 +196,9 @@ app.get(/\/apis\/selectFromStudentByMajor/, (req,res) => {
 app.get(/\/apis\/selectFromStudentByID/, (req,res) => {
   db.all(
     `SELECT * FROM Student WHERE StudentID = ?`,
-    [req.body.studentID],
+    [req.query.studentID],
     (err,rows) => {
-      res.json(rows);
+      if (err) { res.status(500);} else { res.json(rows);}
     }
   )
 }
@@ -216,9 +214,9 @@ app.post(/\/apis\/insertIntoInstructorwDepartment/, (req, res) => {
                   `INSERT INTO Instructor 
                   (InstructorFirstName, InstructorLastName, InstructorRank, InstructorEmail, InstructorDepartment) 
                   VALUES(?,?,?,?,?)`,
-                  [req.body.instructorFirstName,req.body.instructorLastName,req.body.instructorRank,req.body.instructorEmail,req.body.instructorDepartment],
+                  [req.body.firstName,req.body.lastName,req.body.rank,req.body.email,req.body.department],
                   (err, rows) => {
-                  res.json(rows);
+                  if (err) { res.status(500);} else { res.json(rows);}
                   }
             )})
   app.post(/\/apis\/insertIntoInstructorwoDepartment/, (req, res) => {
@@ -226,9 +224,9 @@ app.post(/\/apis\/insertIntoInstructorwDepartment/, (req, res) => {
             `INSERT INTO Instructor 
             (InstructorFirstName, InstructorLastName, InstructorRank, InstructorEmail) 
             VALUES(?,?,?,?)`,
-            [req.body.instructorFirstName,req.body.instructorLastName,req.body.instructorRank,req.body.instructorEmail],
+            [req.body.firstName,req.body.lastName,req.body.rank,req.body.email],
             (err, rows) => {
-            res.json(rows);
+            if (err) { res.status(500);} else { res.json(rows);}
             }
             )
       }
@@ -242,9 +240,9 @@ app.post(/\/apis\/deleteFromInstructorByDetails/, (req, res) => {
     AND InstructorRank = ?
     AND InstructorEmail = ?
     AND InstructorDepartment = ?`,
-    [req.body.instructorFirstName,req.body.instructorLastName,req.body.instructorRank,req.body.instructorEmail,req.body.instructorDepartment],
+    [req.body.firstName,req.body.lastName,req.body.rank,req.body.email,req.body.department],
     (err, rows) => {
-    res.json(rows);
+    if (err) { res.status(500);} else { res.json(rows);}
     }
   )
 });
@@ -255,7 +253,7 @@ app.post(/\/apis\/deleteFromInstructorByInstructorID/, (req, res) => {
     WHERE InstructorID = ?`,
     [req.body.instructorID],
     (err, rows) => {
-      res.json(rows);
+      if (err) { res.status(500);} else { res.json(rows);}
       }
   )});
 
@@ -267,9 +265,9 @@ app.get(/\/apis\/selectFromInstructorByDetailswDepartment/, (req, res) => {
       AND InstructorRank = ?
       AND InstructorEmail = ?
       AND InstructorDepartment = ?`,
-      [req.body.instructorFirstName,req.body.instructorLastName,req.body.instructorRank,req.body.instructorEmail,req.body.instructorDepartment],
+      [req.query.firstName,req.query.lastName,req.query.rank,req.query.email,req.query.department],
       (err, rows) => {
-        res.json(rows);
+        if (err) { res.status(500);} else { res.json(rows);}
       }
     );});
 
@@ -280,9 +278,9 @@ app.get(/\/apis\/selectFromInstructorByDetailswDepartment/, (req, res) => {
       AND InstructorLastName = ?
       AND InstructorRank = ?
       AND InstructorEmail = ?`,
-      [req.body.instructorFirstName,req.body.instructorLastName,req.body.instructorRank,req.body.instructorEmail],
+      [req.query.firstName,req.query.lastName,req.query.rank,req.query.email],
       (err, rows) => {
-        res.json(rows);
+        if (err) { res.status(500);} else { res.json(rows);}
       }
     );
   }
@@ -296,9 +294,9 @@ app.get(/\/apis\/selectInstructorIDByDetailswDepartment/, (req, res) => {
     AND InstructorRank = ?
     AND InstructorEmail = ?
     AND InstructorDepartment = ?`,
-    [req.body.instructorFirstName,req.body.instructorLastName,req.body.instructorRank,req.body.instructorEmail,req.body.instructorDepartment],
+    [req.query.firstName,req.query.lastName,req.query.rank,req.query.email,req.query.department],
     (err, rows) => {
-      res.json(rows);
+      if (err) { res.status(500);} else { console.log(res); res.json(rows[0]);}
     }
   );});
 app.get(/\/apis\/selectInstructorIDByDetailswoDepartment/, (req, res) => {
@@ -308,9 +306,9 @@ app.get(/\/apis\/selectInstructorIDByDetailswoDepartment/, (req, res) => {
         AND InstructorLastName = ?
         AND InstructorRank = ?
         AND InstructorEmail = ?`,
-        [req.body.instructorFirstName,req.body.instructorLastName,req.body.instructorRank,req.body.instructorEmail],
+        [req.query.firstName,req.query.lastName,req.query.rank,req.query.email],
         (err, rows) => {
-          res.json(rows);
+          if (err) { res.status(500);} else { console.log(res); res.json(rows[0]);}
         }
       );
     });
@@ -318,9 +316,9 @@ app.get(/\/apis\/selectInstructorIDByDetailswoDepartment/, (req, res) => {
   app.get(/\/apis\/selectFromInstructorByFirstName/, (req,res) => {
     db.all(
       `SELECT * FROM Instructor WHERE InstructorFirstName = ?`,
-      [req.body.instructorFirstName],
+      [req.query.firstName],
       (err,rows) => {
-        res.json(rows);
+        if (err) { res.status(500);} else { res.json(rows);}
       }
     )
   }
@@ -329,9 +327,9 @@ app.get(/\/apis\/selectInstructorIDByDetailswoDepartment/, (req, res) => {
   app.get(/\/apis\/selectFromInstructorByLastName/, (req,res) => {
     db.all(
       `SELECT * FROM Instructor WHERE InstructorLastName = ?`,
-      [req.body.instructorLastName],
+      [req.query.lastName],
       (err,rows) => {
-        res.json(rows);
+        if (err) { res.status(500);} else { res.json(rows);}
       }
     )
   }
@@ -340,9 +338,9 @@ app.get(/\/apis\/selectInstructorIDByDetailswoDepartment/, (req, res) => {
   app.get(/\/apis\/selectInstructorByName/,(req,res) => {
     db.all(
       `select * FROM Instructor WHERE InstructorFirstName = ? AND InstructorLastName = ?`,
-      [req.body.instructorFirstName,req.body.instructorLastName],
+      [req.query.firstName,req.query.lastName],
       (err,rows) => {
-        res.json(rows);
+        if (err) { res.status(500);} else { res.json(rows);}
       }
     )
   })
@@ -350,9 +348,9 @@ app.get(/\/apis\/selectInstructorIDByDetailswoDepartment/, (req, res) => {
   app.get(/\/apis\/selectFromInstructorByInstructorRank/, (req,res) => {
     db.all(
       `SELECT * FROM Instructor WHERE InstructorRank = ?`,
-      [req.body.instructorRank],
+      [req.query.rank],
       (err,rows) => {
-        res.json(rows);
+        if (err) { res.status(500);} else { res.json(rows);}
       }
     )
   }
@@ -361,9 +359,9 @@ app.get(/\/apis\/selectInstructorIDByDetailswoDepartment/, (req, res) => {
   app.get(/\/apis\/selectInstructorByEmail/, (req,res) => {
     db.all(
       `SELECT * FROM Instructor WHERE InstructorEmail = ?`,
-      [req.body.instructorEmail],
+      [req.query.email],
       (err,rows) => {
-        res.json(rows);
+        if (err) { res.status(500);} else { res.json(rows);}
       }
     )
   }
@@ -372,9 +370,9 @@ app.get(/\/apis\/selectInstructorIDByDetailswoDepartment/, (req, res) => {
   app.get(/\/apis\/selectInstructorByDepartment/, (req,res) => {
     db.all(
       `SELECT * FROM Instructor WHERE InstructorDepartment = ?`,
-      [req.body.instructorDepartment],
+      [req.query.department],
       (err,rows) => {
-        res.json(rows);
+        if (err) { res.status(500);} else { res.json(rows);}
       }
     )
   }
@@ -383,9 +381,9 @@ app.get(/\/apis\/selectInstructorIDByDetailswoDepartment/, (req, res) => {
   app.get(/\/apis\/selectFromInstructorByID/, (req,res) => {
     db.all(
       `SELECT * FROM Instructor WHERE InstructorID = ?`,
-      [req.body.instructorID],
+      [req.query.instructorID],
       (err,rows) => {
-        res.json(rows);
+        if (err) { res.status(500);} else { res.json(rows);}
       }
     )
   }
@@ -411,17 +409,18 @@ app.get(/\/apis\/selectInstructorIDByDetailswoDepartment/, (req, res) => {
         EnrollmentCap, 
         CourseName, 
         Room) VALUES (?,?,?,?,?,?,?,?,?,?,?)`,
-        [req.body.semester, req.body.Year,req.body.coursePrefix,req.body.courseNumber,req.body.courseSection,req.body.daysOffered,req.body.timeOffered,req.body.creditHours,
+        [req.body.semester, req.body.year,req.body.coursePrefix,req.body.courseNumber,req.body.courseSection,req.body.daysOffered,req.body.timeOffered,req.body.creditHours,
           req.body.instructorID,
           req.body.enrollmentCap, req.body.courseName,req.body.courseRoom
         ],
         (err,rows) => {
-          res.json(rows);
+          if (err) { res.status(500);} else { res.json(rows);}
         }
       )});
   app.post(/\/apis\/insertIntoCoursewName/, (req,res) => {
     db.all(
         `INSERT INTO Course (
+        Semester,
         Year, 
         CoursePrefix, 
         CourseNumber, 
@@ -431,19 +430,20 @@ app.get(/\/apis\/selectInstructorIDByDetailswoDepartment/, (req, res) => {
         CreditHours, 
         InstructorID, 
         EnrollmentCap, 
-        CourseName)`,
-        [req.body.courseYear,req.body.coursePrefix,req.body.courseNumber,req.body.courseSection,req.body.daysOffered,req.body.timeOffered,req.body.creditHours,
+        CourseName) VALUES(?,?,?,?,?,?,?,?,?,?)`,
+        [req.body.semester,req.body.year,req.body.coursePrefix,req.body.courseNumber,req.body.courseSection,req.body.daysOffered,req.body.timeOffered,req.body.creditHours,
           req.body.instructorID,
           req.body.enrollmentCap, req.body.courseName
         ],
         (err,rows) => {
-          res.json(rows);
+          if (err) { res.status(500);} else { res.json(rows);}
         }
       )});
 
   app.post(/\/apis\/insertIntoCoursewRoom/, (req,res) => {
     db.all(
         `INSERT INTO Course ( 
+        Semester,
         Year, 
         CoursePrefix, 
         CourseNumber, 
@@ -453,19 +453,20 @@ app.get(/\/apis\/selectInstructorIDByDetailswoDepartment/, (req, res) => {
         CreditHours, 
         InstructorID, 
         EnrollmentCap, 
-        Room)`,
-        [req.body.courseYear,req.body.coursePrefix,req.body.courseNumber,req.body.courseSection,req.body.daysOffered,req.body.timeOffered,req.body.creditHours,
+        Room) VALUES(?,?,?,?,?,?,?,?,?,?)`,
+        [req.body.semester,req.body.year,req.body.coursePrefix,req.body.courseNumber,req.body.courseSection,req.body.daysOffered,req.body.timeOffered,req.body.creditHours,
           req.body.instructorID,
           req.body.enrollmentCap,req.body.courseRoom
         ],
         (err,rows) => {
-          res.json(rows);
+          if (err) { res.status(500);} else { res.json(rows);}
         }
       )});
 
   app.post(/\/apis\/insertIntoCoursewoRoom&Name/, (req,res) => {
     db.all(
         `INSERT INTO Course (
+        Semester,
         Year, 
         CoursePrefix, 
         CourseNumber, 
@@ -474,19 +475,20 @@ app.get(/\/apis\/selectInstructorIDByDetailswoDepartment/, (req, res) => {
         TimeOffered, 
         CreditHours, 
         InstructorID, 
-        EnrollmentCap)`,
-        [req.body.courseYear,req.body.coursePrefix,req.body.courseNumber,req.body.courseSection,req.body.daysOffered,req.body.timeOffered,req.body.creditHours,
+        EnrollmentCap) VALUES(?,?,?,?,?,?,?,?,?,?)`,
+        [req.body.semester,req.body.year,req.body.coursePrefix,req.body.courseNumber,req.body.courseSection,req.body.daysOffered,req.body.timeOffered,req.body.creditHours,
           req.body.instructorID,
           req.body.enrollmentCap
         ],
         (err,rows) => {
-          res.json(rows);
+          if (err) { res.status(500);} else { res.json(rows);}
         }
       )});
 
   app.get(/\/apis\/selectCourseIDByDetails/, (req,res) => {
     db.all(
         `SELECT CourseID FROM Course WHERE
+        Semester = ? AND
         Year = ? AND 
         CoursePrefix = ? AND
         CourseNumber = ? AND 
@@ -496,11 +498,11 @@ app.get(/\/apis\/selectInstructorIDByDetailswoDepartment/, (req, res) => {
         CreditHours = ? AND
         InstructorID = ? AND
         EnrollmentCap = ?`,
-        [req.body.courseYear,req.body.coursePrefix,req.body.courseNumber,req.body.courseSection,req.body.daysOffered,req.body.timeOffered,req.body.creditHours,
-          req.body.instructorID,
-          req.body.enrollmentCap],
+        [req.query.semester, req.query.year,req.query.coursePrefix,req.query.courseNumber,req.query.courseSection,req.query.daysOffered,req.query.timeOffered,req.query.creditHours,
+          req.query.instructorID,
+          req.query.enrollmentCap],
         (err,rows) => {
-          res.json(rows);
+          if (err) { res.status(500);} else { res.json(rows);}
         }
     )
   })
@@ -510,7 +512,7 @@ app.get(/\/apis\/selectInstructorIDByDetailswoDepartment/, (req, res) => {
       `DELETE FROM Course WHERE CourseID = ?`,
       [req.body.courseID],
       (err,rows) => {
-        res.json(rows);
+        if (err) { res.status(500);} else { res.json(rows);}
       }
     )
   })
@@ -518,9 +520,9 @@ app.get(/\/apis\/selectInstructorIDByDetailswoDepartment/, (req, res) => {
   app.get(/\/apis\/selectCourseByID/, (req,res) => {
     db.all(
       `SELECT * FROM Course WHERE CourseID = ?`,
-      [req.body.courseID],
+      [req.query.courseID],
       (err,rows) => {
-        res.json(rows);
+        if (err) { res.status(500);} else { res.json(rows);}
       }
     )
   })
@@ -528,9 +530,9 @@ app.get(/\/apis\/selectInstructorIDByDetailswoDepartment/, (req, res) => {
   app.get(/\/apis\/selectCourseByYear/, (req,res) => {
     db.all(
       `SELECT * FROM Course WHERE Semester = ? AND Year = ?`,
-      [req.body.courseSemester,req.body.courseYear],
+      [req.query.semester,req.query.year],
       (err,rows) => {
-        res.json(rows);
+        if (err) { res.status(500);} else { res.json(rows);}
       }
     )
   })
@@ -538,9 +540,9 @@ app.get(/\/apis\/selectInstructorIDByDetailswoDepartment/, (req, res) => {
   app.get(/\/apis\/selectCourseByPrefix/, (req,res) => {
     db.all(
       `SELECT * FROM Course WHERE CoursePrefix = ?`,
-      [req.body.coursePrefix],
+      [req.query.coursePrefix],
       (err,rows) => {
-        res.json(rows);
+        if (err) { res.status(500);} else { res.json(rows);}
       }
     )
   })
@@ -548,9 +550,9 @@ app.get(/\/apis\/selectInstructorIDByDetailswoDepartment/, (req, res) => {
   app.get(/\/apis\/selectCourseByNumber/, (req,res) => {
     db.all(
       `SELECT * FROM Course WHERE CourseNumber = ? AND CourseSection = ?`,
-      [req.body.courseNumber, req.body.courseSection],
+      [req.query.courseNumber, req.query.courseSection],
       (err,rows) => {
-        res.json(rows);
+        if (err) { res.status(500);} else { res.json(rows);}
       }
     )
   })
@@ -558,9 +560,9 @@ app.get(/\/apis\/selectInstructorIDByDetailswoDepartment/, (req, res) => {
   app.get(/\/apis\/selectCourseByTime/, (req,res) => {
     db.all(
       `SELECT * FROM Course WHERE DaysOffered = ? AND TimeOffered = ?`,
-      [req.body.daysOffered,req.body.timeOffered],
+      [req.query.daysOffered,req.query.timeOffered],
       (err,rows) => {
-        res.json(rows);
+        if (err) { res.status(500);} else { res.json(rows);}
       }
     )
   })
@@ -568,9 +570,9 @@ app.get(/\/apis\/selectInstructorIDByDetailswoDepartment/, (req, res) => {
   app.get(/\/apis\/selectCourseByInstructor/, (req,res) => {
     db.all(
       `SELECT * FROM Course WHERE InstructorID = ?`,
-      [req.body.instructorID],
+      [req.query.instructorID],
       (err,rows) => {
-        res.json(rows);
+        if (err) { res.status(500);} else { res.json(rows);}
       }
     )
   })
@@ -578,9 +580,19 @@ app.get(/\/apis\/selectInstructorIDByDetailswoDepartment/, (req, res) => {
   app.get(/\/apis\/selectCourseByName/, (req,res) => {
     db.all(
       `SELECT * FROM Course WHERE CourseName = ?`,
-      [req.body.courseName],
+      [req.query.courseName],
       (err,rows) => {
-        res.json(rows);
+        if (err) { res.status(500);} else { res.json(rows);}
+      }
+    )
+  })
+
+  app.get(/\/apis\/getCourseEnrollmentCap/, (req, res) => {
+    db.all(
+      `SELECT EnrollmentCap FROM Course WHERE CourseID = ?`,
+      [req.query.courseID],
+      (err,rows) => {
+        if (err) { res.status(500);} else { res.json(rows[0]);}
       }
     )
   })
@@ -592,19 +604,29 @@ app.get(/\/apis\/selectInstructorIDByDetailswoDepartment/, (req, res) => {
     db.all(
       `INSERT INTO Enrollment (CourseID, StudentID)
       VALUES (?, ?)`,
-      [req.body.CourseID, req.body.StudentID],
+      [req.body.courseID, req.body.studentID],
       (err, rows) => {
-        res.json(rows);
+        if (err) { res.status(500);} else { return true;}
+      }
+    )
+  })
+
+  app.get(/\/apis\/getEnrollments/, (req,res) => {
+    db.all(
+      `SELECT COUNT (*) AS Enrollments FROM Enrollment WHERE CourseID = ?`,
+      [req.query.courseID],
+      (err,rows) => {
+        if (err) { res.status(500);} else { res.json(rows[0]);}
       }
     )
   })
 
   app.post(/\/apis\/dropCourse/, (req, res) => {
     db.all(
-      `DELETE FROM Enrollment WHERE CourseNumber = ? AND StudentID = ?`,
+      `DELETE FROM Enrollment WHERE CourseID = ? AND StudentID = ?`,
       [req.body.courseID,req.body.studentID],
       (err, rows) => {
-        res.json(rows);
+        if (err) { res.status(500);} else { return true;}
       }
     )
   })

@@ -7,7 +7,7 @@ export function initDB() {
 
 // Create tables
 db.exec(`CREATE TABLE IF NOT EXISTS Student (
-      StudentID int AUTO_INCREMENT PRIMARY KEY UNIQUE NOT NULL, 
+      StudentID INTEGER PRIMARY KEY AUTOINCREMENT, 
       StudentFirstName TEXT NOT NULL, 
       StudentLastName TEXT NOT NULL, 
       ClassYear TEXT NOT NULL, 
@@ -16,7 +16,7 @@ db.exec(`CREATE TABLE IF NOT EXISTS Student (
 );
 
 db.exec(`CREATE TABLE IF NOT EXISTS Instructor (
-      InstructorID int AUTO_INCREMENT PRIMARY KEY UNIQUE NOT NULL, 
+      InstructorID INTEGER PRIMARY KEY AUTOINCREMENT, 
       InstructorFirstName TEXT NOT NULL, 
       InstructorLastName TEXT NOT NULL, 
       InstructorRank TEXT NOT NULL, 
@@ -24,17 +24,17 @@ db.exec(`CREATE TABLE IF NOT EXISTS Instructor (
       InstructorDepartment TEXT)`);
 
 db.exec(`CREATE TABLE IF NOT EXISTS Course (
-      CourseID int AUTO_INCREMENT PRIMARY KEY UNIQUE NOT NULL, 
+      CourseID INTEGER PRIMARY KEY AUTOINCREMENT, 
       Semester TEXT NOT NULL,
-      Year int NOT NULL, 
+      Year INTEGER NOT NULL, 
       CoursePrefix TEXT NOT NULL, 
-      CourseNumber INT NOT NULL, 
-      CourseSection int NOT NULL, 
+      CourseNumber INTEGER NOT NULL, 
+      CourseSection INTEGER NOT NULL, 
       DaysOffered TEXT NOT NULL, 
       TimeOffered TEXT NOT NULL, 
-      CreditHours int NOT NULL, 
-      InstructorID int NOT NULL, 
-      EnrollmentCap INT NOT NULL, 
+      CreditHours INTEGER NOT NULL, 
+      InstructorID INTEGER NOT NULL, 
+      EnrollmentCap INTEGER NOT NULL, 
       CourseName TEXT, 
       Room TEXT, 
       FOREIGN KEY (InstructorID) REFERENCES Instructor(InstructorID)
@@ -42,8 +42,8 @@ db.exec(`CREATE TABLE IF NOT EXISTS Course (
 );
 
 db.exec(`CREATE TABLE IF NOT EXISTS Enrollment (
-      CourseID int NOT NULL, 
-      StudentID int NOT NULL, 
+      CourseID INTEGER NOT NULL, 
+      StudentID INTEGER NOT NULL, 
       FOREIGN KEY (CourseID) REFERENCES Course(CourseID), 
       FOREIGN KEY (StudentID) REFERENCES Student(StudentID)
       )`
