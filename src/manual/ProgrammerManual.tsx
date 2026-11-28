@@ -1,6 +1,6 @@
 import '../index.css';
 import React from 'react';
-import {Link, IconButton, List, ListItem, ListItemText, ListItemIcon, Box, Typography, Button, ButtonGroup, Accordion, Divider, AccordionSummary,AccordionDetails, Card, Tooltip} from "@mui/material";
+import {Link, IconButton, List, ListItem, ListItemText, ListItemIcon, Box, Typography, Button, ButtonGroup, Accordion, Divider, AccordionSummary,AccordionDetails, Card, Tooltip, CardActions, CardContent} from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import LinkIcon from '@mui/icons-material/Link';
 
@@ -65,6 +65,27 @@ function Dependencies() {
                               secondaryAction={DocumentationButton("https://www.dayjs.io/","View DayJS Documentation")}
                         >
                               <ListItemText sx={{textAlign:"left"}} primary="DayJS" secondary="DayJS is a lightweight framework for formatting dates. It is a dependency for Material UI's DatePicker component."/>
+                        </ListItem>
+
+                        <ListItem
+                              secondaryAction={DocumentationButton("https://expressjs.com/","View Express.js Documentation")}
+                        >
+                              <ListItemText sx={{textAlign:"left"}} primary="ExpressJS" secondary="ExpressJS provides a connection with the server to the frontend."/>
+
+                        </ListItem>
+
+                        <ListItem
+                              secondaryAction={DocumentationButton("https://www.npmjs.com/package/@types/express/v/5.0.0","View Express.js Types Documentation")}
+                        >
+                              <ListItemText sx={{textAlign:"left"}} primary="ExpressJS Types" secondary="ExpressJS types integrates ExpressJS with Typescript."/>
+
+                        </ListItem>
+
+                        <ListItem
+                              secondaryAction={DocumentationButton("https://sqlite.org/index.html","View SQLite 3 Documentation")}
+                        >
+                              <ListItemText sx={{textAlign:"left"}} primary="SQLite 3" secondary="SQLite provides a one file database for backend. "/>
+
                         </ListItem>
 
                   </List>
@@ -385,16 +406,661 @@ function OtherFunctions() {
                   <Typography variant="h3" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Other Functionalities</Typography>
                   <Divider></Divider>
 
-                  <Typography variant="body1" sx={{textAlign:"left", mt:"2vh"}}>Currently empty; will be expanded upon database implementation.</Typography>
+                  <Typography variant="h4" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Application API & Back End Calls</Typography>
 
-                  {/* <Accordion>
-                        <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-                              <Typography variant="body1"></Typography>
-                        </AccordionSummary>
-                        <AccordionDetails>
-                              <Typography variant="body2"></Typography>
-                        </AccordionDetails>
-                  </Accordion> */}
+                  <Card>
+                        <CardContent>
+                              <Typography variant="h5" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>addStudent</Typography>
+                              <Typography variant="body1" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>
+                                    Post Request. 
+                                    Inserts students into the database. 
+                              </Typography>
+
+                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Inputs</Typography>
+                              <List>
+                                    <ListItem><ListItemText primary="firstName" secondary="Required. The student's first name which is in the form of a string & taken from the addStudent form."/></ListItem>
+                                    <ListItem><ListItemText primary="lastName" secondary="Required. The student's last name which is in the form of a string & taken from the addStudent form."/></ListItem>
+                                    <ListItem><ListItemText primary="classRank" secondary="Required. The student's class rank / class year (used interchangeably in documentation) which is in the form of a string & taken from the addStudent form."/></ListItem>
+                                    <ListItem><ListItemText primary="email" secondary="Required. The student's email which is in the form of a string & taken from the addStudent form."/></ListItem>
+                                    <ListItem><ListItemText primary="major" secondary="Optional. The student's major which is in the form of a string & taken from the addStudent form."/></ListItem>
+                              </List>
+                              
+                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Routes Used</Typography>
+                              <List>
+                                    <ListItem><ListItemText primary="insertStudentwMajor" secondary="Used when a student's major is specified. This calls the SQL call to the backend which inserts the student into the database."/></ListItem>
+                                    <ListItem><ListItemText primary="insertStudentwoMajor" secondary="Used when a student's major is not specified. This calls the SQL call to the backend which inserts the student into the database."/></ListItem>
+                              </List>
+
+                        </CardContent>
+                        <CardActions>
+
+                        </CardActions>
+                  </Card>
+
+                  <Divider sx={{mt:"5vh"}}></Divider>
+
+                  <Card>
+                        <CardContent>
+                              <Typography variant="h5" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>removeStudent</Typography>
+                              <Typography variant="body1" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>
+                                    Post Request. 
+                                    Removes students from the database. 
+                              </Typography>
+
+                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Inputs</Typography>
+                              <Typography variant="body1" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>
+                                    One of these groups of inputs must be provided or the function will fail:
+                                    <ul>
+                                          <li>
+                                                StudentID: Allowed alone & prioritized</li>
+                                          <li>
+                                                Student: Object of student which guarantees the four required fields (firstName, lastName, classRank, & email) are provided.</li>
+                                          <li>
+                                                Student Details: The four required student fields (firstName, lastName, classRank, & email) with, optionally, major.
+                                                This is transformed into a student object for entry into the request. 
+                                          </li>
+                                    </ul>
+                              </Typography>
+                              <List>
+                                    <ListItem><ListItemText primary="studentID" secondary="Optional. The student's id name which is in the form of an ID & auto-incremented in the backend."/></ListItem>
+                                    <ListItem><ListItemText primary="student" secondary="Optional. A student object from which the other parameters may be pulled. "/></ListItem>
+                                    <ListItem><ListItemText primary="firstName" secondary="Optional. The student's first name which is in the form of a string."/></ListItem>
+                                    <ListItem><ListItemText primary="lastName" secondary="Optional. The student's last name which is in the form of a string."/></ListItem>
+                                    <ListItem><ListItemText primary="classRank" secondary="Optional. The student's class rank / class year (used interchangeably in documentation)."/></ListItem>
+                                    <ListItem><ListItemText primary="email" secondary="Optional. The student's email which is in the form of a string."/></ListItem>
+                                    <ListItem><ListItemText primary="major" secondary="Optional. The student's major which is in the form of a string."/></ListItem>
+                              </List>
+                              
+                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Routes Used</Typography>
+                              <List>
+                                    <ListItem><ListItemText primary="deleteFromStudentByStudentID" secondary="Used when a student's id is specified. This calls the SQL call to the backend which removes the student from the database."/></ListItem>
+                                    <ListItem><ListItemText primary="deleteFromStudentByDetails" secondary="When the student's id is not specified, the method uses details. This calls the SQL call to the backend which deleted the student from the database."/></ListItem>
+                              </List>
+
+                        </CardContent>
+                        <CardActions>
+
+                        </CardActions>
+                  </Card>
+
+                  <Divider sx={{mt:"5vh"}}></Divider>
+
+                  <Card>
+                        <CardContent>
+                              <Typography variant="h5" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>selectStudent</Typography>
+                              <Typography variant="body1" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>
+                                    Get Request. 
+                                    Selects student using provided details. 
+                              </Typography>
+                              <Typography variant="body1" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>
+                                    One of these options for inputs must be provided or the function will fail:
+                                    <ul>
+                                          <li>
+                                                Student ID
+                                          </li>
+                                          <li>
+                                                firstName, lastName, major, email, & classRank 
+                                          </li>
+                                          <li>
+                                                firstName
+                                          </li>
+                                          <li>
+                                                lastName
+                                          </li>
+                                          <li>
+                                                classRank
+                                          </li>
+                                          <li>
+                                                email
+                                          </li>
+                                          <li>
+                                                major
+                                          </li>
+                                    </ul>
+                              </Typography>
+
+                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Inputs</Typography>
+                              <List>
+                                    <ListItem><ListItemText primary="studentID" secondary="Optional. The student's id name which is in the form of an ID & auto-incremented in the backend."/></ListItem>
+                                    <ListItem><ListItemText primary="firstName" secondary="Optional. The student's first name which is in the form of a string."/></ListItem>
+                                    <ListItem><ListItemText primary="lastName" secondary="Optional. The student's last name which is in the form of a string."/></ListItem>
+                                    <ListItem><ListItemText primary="classRank" secondary="Optional. The student's class rank / class year (used interchangeably in documentation)."/></ListItem>
+                                    <ListItem><ListItemText primary="email" secondary="Optional. The student's email which is in the form of a string."/></ListItem>
+                                    <ListItem><ListItemText primary="major" secondary="Optional. The student's major which is in the form of a string."/></ListItem>
+                              </List>
+                              
+                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Routes Used</Typography>
+                              <List>
+                                    <ListItem><ListItemText primary="selectFromStudentByID" secondary="Used when a student's ID is specified. This calls the SQL call to the backend which selects the student from the database."/></ListItem>
+                                    <ListItem><ListItemText primary="selectFromStudentByDetailswMajor" secondary="Used when all a student's details are specified. This calls the SQL call to the backend which selects the student from the database."/></ListItem>
+                                    <ListItem><ListItemText primary="selectStudentByName" secondary="Used when student's first and last names are specified. This calls the SQL to the database to pull all students with the matching name."/></ListItem>
+                                    <ListItem><ListItemText primary="selectFromStudentByFirstName" secondary="Used when only a student's first name is specified. Selects all students with the given first name."/></ListItem>
+                                    <ListItem><ListItemText primary="selectFromStudentByLastName" secondary="Used when only the student's last name is specified. Selects all students with the given last name."/></ListItem>
+                                    <ListItem><ListItemText primary="selectFromStudentByClassYear" secondary="When only class year is given, selects all students of that class year."/></ListItem>
+                                    <ListItem><ListItemText primary="selectFromStudentByEmail" secondary="When only student email is specified, selects student by email."/></ListItem>
+                                    <ListItem><ListItemText primary="selectFromStudentByMajor" secondary="When only student major is specified, selects all students with specified major."/></ListItem>
+                              </List>
+
+                        </CardContent>
+                        <CardActions>
+
+                        </CardActions>
+                  </Card>
+
+                  <Divider sx={{mt:"5vh"}}></Divider>
+
+                  <Card>
+                        <CardContent>
+                              <Typography variant="h5" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>addInstructor</Typography>
+                              <Typography variant="body1" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>
+                                    Post Request. 
+                                    Inserts instructors into the database.
+                              </Typography>
+
+                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Inputs</Typography>
+                              <List>
+                                    <ListItem><ListItemText primary="firstName" secondary="Required. The instructor's first name which is in the form of a string & taken from the addInstructor form."/></ListItem>
+                                    <ListItem><ListItemText primary="lastName" secondary="Required. The instructor's last name which is in the form of a string & taken from the addInstructor form."/></ListItem>
+                                    <ListItem><ListItemText primary="rank" secondary="Required. The instructor's rank which is in the form of a string & taken from the addInstructor form."/></ListItem>
+                                    <ListItem><ListItemText primary="email" secondary="Required. The instructor's email which is in the form of a string & taken from the addInstructor form."/></ListItem>
+                                    <ListItem><ListItemText primary="department" secondary="Optional. The instructor's department which is in the form of a string & taken from the addInstructor form."/></ListItem>
+                              </List>
+                              
+                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Routes Used</Typography>
+                              <List>
+                                    <ListItem><ListItemText primary="deleteFromInstructorByInstructorID" secondary="Used when a instructor's id is specified. This calls the SQL call to the backend which removes the instructor from the database."/></ListItem>
+                                    <ListItem><ListItemText primary="deleteFromInstructorByDetails" secondary="When the instructor's id is not specified, the method uses details (converted into instructor object) or input instructor object. This calls the SQL call to the backend which deletes the instructor from the database."/></ListItem>
+                              </List>
+
+                        </CardContent>
+                        <CardActions>
+
+                        </CardActions>
+                  </Card>
+
+                  <Divider sx={{mt:"5vh"}}></Divider>
+
+                  <Card>
+                        <CardContent>
+                              <Typography variant="h5" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>deleteInstructor</Typography>
+                              <Typography variant="body1" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>
+                                    Post Request. 
+                                    Deletes instructors from database.
+                              </Typography>
+
+                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Inputs</Typography>
+                              <Typography variant="body1" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>
+                                    One of these groups of inputs must be provided or the function will fail:
+                                    <ul>
+                                          <li>
+                                                instructorID: Allowed alone & prioritized</li>
+                                          <li>
+                                                instructor: Object of instructor which guarantees the four required fields (firstName, lastName, rank, & email) are provided.</li>
+                                          <li>
+                                                Instructor Details: The four required instructor fields (firstName, lastName, rank, & email) with, optionally, department.
+                                                This is transformed into an instructor object for entry into the request. 
+                                          </li>
+                                    </ul>
+                              </Typography>
+                              <List>
+                                    <ListItem><ListItemText primary="instructorID" secondary="Optional. The instructor's id name which is in the form of an ID & auto-incremented in the backend."/></ListItem>
+                                    <ListItem><ListItemText primary="instructor" secondary="Optional. A instructor object from which the other parameters may be pulled. "/></ListItem>
+                                    <ListItem><ListItemText primary="firstName" secondary="Optional. The instructor's first name which is in the form of a string."/></ListItem>
+                                    <ListItem><ListItemText primary="lastName" secondary="Optional. The instructor's last name which is in the form of a string."/></ListItem>
+                                    <ListItem><ListItemText primary="rank" secondary="Optional. The instructor's rank, which is a string."/></ListItem>
+                                    <ListItem><ListItemText primary="email" secondary="Optional. The instructor's email which is in the form of a string."/></ListItem>
+                                    <ListItem><ListItemText primary="department" secondary="Optional. The instructor's department which is in the form of a string."/></ListItem>
+                              </List>
+                              
+                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Routes Used</Typography>
+                              <List>
+                                    <ListItem><ListItemText primary="deleteFromInstructorByInstructorID" secondary="Used when instructorID is given. The route then searches the database to find the instructor with the given ID and then remove them.."/></ListItem>
+                                    <ListItem><ListItemText primary="deleteFromInstructorByDetails" secondary="Used when a instructorID is not given. The route then searches the database to find the instructor with the correct details and remove them."/></ListItem>
+                              </List>
+
+                        </CardContent>
+                        <CardActions>
+
+                        </CardActions>
+                  </Card>
+
+                  <Divider sx={{mt:"5vh"}}></Divider>
+
+                  <Card>
+                        <CardContent>
+                              <Typography variant="h5" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>selectInstructor</Typography>
+                              <Typography variant="body1" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>
+                                    Get Request. 
+                                    Selects instructor using provided details. 
+                              </Typography>
+                              <Typography variant="body1" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>
+                                    One of these options for inputs must be provided or the function will fail:
+                                    <ul>
+                                          <li>
+                                                Instructor ID
+                                          </li>
+                                          <li>
+                                                firstName, lastName, rank, email, & department 
+                                          </li>
+                                          <li>
+                                                firstName & lastName
+                                          </li>
+                                          <li>
+                                                firstName
+                                          </li>
+                                          <li>
+                                                lastName
+                                          </li>
+                                          <li>
+                                                rank
+                                          </li>
+                                          <li>
+                                                email
+                                          </li>
+                                          <li>
+                                                department
+                                          </li>
+                                    </ul>
+                              </Typography>
+
+                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Inputs</Typography>
+                              <List>
+                                    <ListItem><ListItemText primary="instructorID" secondary="Optional. The instructor's id name which is in the form of an ID & auto-incremented in the backend."/></ListItem>
+                                    <ListItem><ListItemText primary="firstName" secondary="Optional. The instructor's first name which is in the form of a string."/></ListItem>
+                                    <ListItem><ListItemText primary="lastName" secondary="Optional. The instructor's last name which is in the form of a string."/></ListItem>
+                                    <ListItem><ListItemText primary="rank" secondary="Optional. The instructor's rank."/></ListItem>
+                                    <ListItem><ListItemText primary="email" secondary="Optional. The instructor's email which is in the form of a string."/></ListItem>
+                                    <ListItem><ListItemText primary="department" secondary="Optional. The instructor's department which is in the form of a string."/></ListItem>
+                              </List>
+                              
+                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Routes Used</Typography>
+                              <List>
+                                    <ListItem><ListItemText primary="selectFromInstructorByID" secondary="Used when an instructor's ID is specified. This calls the SQL call to the backend which selects the instructor from the database."/></ListItem>
+                                    <ListItem><ListItemText primary="selectFromInstructorByDetailswDepartment" secondary="Used when all an instructor's details are specified (including department). This calls the SQL call to the backend which selects the instructor from the database."/></ListItem>
+                                    <ListItem><ListItemText primary="selectInstructorByName" secondary="Used when instructor's first and last names are specified. This calls the SQL to the database to pull all instructors with the matching name."/></ListItem>
+                                    <ListItem><ListItemText primary="selectInstructorByFirstName" secondary="Used when only an instructor's first name is specified. Selects all instructors with the given first name."/></ListItem>
+                                    <ListItem><ListItemText primary="selectInstructorByLastName" secondary="Used when only the instructor's last name is specified. Selects all instructors with the given last name."/></ListItem>
+                                    <ListItem><ListItemText primary="selectFromInstructorByrank" secondary="When only rank is given, selects all instructors of that rank."/></ListItem>
+                                    <ListItem><ListItemText primary="selectInstructorByEmail" secondary="When only instructor email is specified, selects instructor by email."/></ListItem>
+                                    <ListItem><ListItemText primary="selectInstructorByDepartment" secondary="When only instructor department is specified, selects all instructors in the specified department."/></ListItem>
+                              </List>
+
+                        </CardContent>
+                        <CardActions>
+
+                        </CardActions>
+                  </Card>
+
+                  <Divider sx={{mt:"5vh"}}></Divider>
+
+                  <Card>
+                        <CardContent>
+                              <Typography variant="h5" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>addCourse</Typography>
+                              <Typography variant="body1" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>
+                                    Post Request. 
+                                    Inserts courses into the database. 
+                                    Calls <Link href="#selectInstructorID">selectInstructorID</Link> if only given details about instructor. 
+                                    Note: Either an instructor or the details of an instructor must be provided. 
+                              </Typography>
+
+                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Inputs</Typography>
+                              <List>
+                                    <ListItem><ListItemText primary="year" secondary="Required. Number. The year in which the course will be offered."/></ListItem>
+                                    <ListItem><ListItemText primary="coursePrefix" secondary="Required. String. The course's prefix as by the type of course being offered."/></ListItem>
+                                    <ListItem><ListItemText primary="courseNumber" secondary="Required. Number. The course's number, which must be three digits."/></ListItem>
+                                    <ListItem><ListItemText primary='courseSection' secondary="Required. Number. The course's section, which is exactly two digits."/></ListItem>
+                                    <ListItem><ListItemText primary='daysOffered' secondary="Required. String. The days the course is offered, which are abbreviated as MWF, TTH, MW, or similar."/></ListItem>
+                                    <ListItem><ListItemText primary="timeOffered" secondary="Required. String. The time the course is offered, in the form X:XX[AM] (e.g. 9:00AM)"/></ListItem>
+                                    <ListItem><ListItemText primary="creditHours" secondary="Required. Number. The number of credit hours, which must be between 1 & 3."/></ListItem>
+                                    <ListItem><ListItemText primary="enrollmentCap" secondary="Required. Number. The maximum number of students who may enroll in the course"/></ListItem>
+                                    <ListItem><ListItemText primary="instructor" secondary="Optional. Instructor. Instructor object representing the details of the course's instructor."/></ListItem>
+                                    <ListItem><ListItemText primary="firstName" secondary="Optional. String. Course instructor's first name."/></ListItem>
+                                    <ListItem><ListItemText primary="lastName" secondary="Optional. String. Course instructor's last name."/></ListItem>
+                                    <ListItem><ListItemText primary="rank" secondary="Optional. String. Course instructor's rank."/></ListItem>
+                                    <ListItem><ListItemText primary="email" secondary="Optional. String. Course instructor's email. "/></ListItem>
+                                    <ListItem><ListItemText primary="department" secondary="Optional. String. Course instructor's department."/></ListItem>
+                                    <ListItem><ListItemText primary="courseName" secondary="Optional. String. The course's name (may be used for search if provided)."/></ListItem>
+                                    <ListItem><ListItemText primary="room" secondary="Optional. String. The room the course will be taught in."/></ListItem>
+                              </List>
+                              
+                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Routes Used</Typography>
+                              <List>
+                                    <ListItem><ListItemText primary="insertIntoCoursewRoom&Name" secondary="Used when course room & name are specified alongside other details. Calls route to insert course."/></ListItem>
+                                    <ListItem><ListItemText primary="insertIntoCoursewRoom" secondary="Used when course room, but not name, is specified. The course is then inserted into the database."/></ListItem>
+                                    <ListItem><ListItemText primary="insertIntoCoursewName" secondary="Used when course name, but not room, is specified. The course is then inserted into the database."/></ListItem>
+                                    <ListItem><ListItemText primary="insertIntoCoursewoRoom&Name" secondary="Used when course name & room are unspecified. The course is then inserted into the database."/></ListItem>
+                              </List>
+
+                        </CardContent>
+                        <CardActions>
+
+                        </CardActions>
+                  </Card>
+
+                  <Divider sx={{mt:"5vh"}}></Divider>
+
+                  <Card>
+                        <CardContent>
+                              <Typography variant="h5" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>removeCourse</Typography>
+                              <Typography variant="body1" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>
+                                    Post Request. 
+                                    Deletes course form database.
+                              </Typography>
+
+                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Inputs</Typography>
+                              <List>
+                                    <ListItem><ListItemText primary="courseID" secondary="Required. The course's ID which is used to locate and delete it."/></ListItem>
+                              </List>
+                              
+                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Routes Used</Typography>
+                              <List>
+                                    <ListItem><ListItemText primary="deleteCourseByID" secondary="Deletes course from database using ID to locate course in database."/></ListItem>
+                              </List>
+
+                        </CardContent>
+                        <CardActions>
+
+                        </CardActions>
+                  </Card>
+
+                  <Divider sx={{mt:"5vh"}}></Divider>
+
+                  <Card>
+                        <CardContent>
+                              <Typography variant="h5" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>selectCourse</Typography>
+                              <Typography variant="body1" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>
+                                    Get Request. 
+                                    Selects course from database. 
+                                    Instructor object, ID, or details must be provided. 
+                                    If ID is provided, the database is searched to locate the associated instructor. 
+                              </Typography>
+
+                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Inputs</Typography>
+                              <Typography variant="body1" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>
+                                    For the function to work correctly, one of the following sets of input must be provided:
+                                    <ul>
+                                          <li>courseID</li>
+                                          <li>courseYear & semester</li>
+                                          <li>coursePrefix</li>
+                                          <li>courseNumber & courseSection</li>
+                                          <li>daysOffered & timeOffered</li>
+                                          <li>instructorID</li>
+                                          <li>instructor (instructor object)</li>
+                                          <li>instructor details</li>
+                                          <li>courseName</li>
+                                    </ul>
+                              </Typography>
+                              <List>
+                                    <ListItem><ListItemText primary="courseID" secondary="Optional. Number. The course's ID number, which is originally auto-incremented in the database."/></ListItem>
+                                    <ListItem><ListItemText primary="semester" secondary="Optional. String. The semester in which the desired course is offered."/></ListItem>
+                                    <ListItem><ListItemText primary="year" secondary="Optional. Number. The year in which the desired course is offered."/></ListItem>
+                                    <ListItem><ListItemText primary="coursePrefix" secondary="Optional. String. The coursePrefix of the desired course."/></ListItem>
+                                    <ListItem><ListItemText primary="courseNumber" secondary="Optional. Number. The courseNumber of the desired course, which is three digits."/></ListItem>
+                                    <ListItem><ListItemText primary="courseSection" secondary="Optional. Number. The courseSection of the desired course which is two digits."/></ListItem>
+                                    <ListItem><ListItemText primary="daysOffered" secondary="Optional. String. The days the course is offered in the format MWF, TTH, MW, or similar."/></ListItem>
+                                    <ListItem><ListItemText primary="timeOffered" secondary="Optional. String. The time the course is offered in the form XX:XX[AM/PM]."/></ListItem>
+                                    <ListItem><ListItemText primary="instructor" secondary="Optional. Instructor. The course's instructor as an Instructor object."/></ListItem>
+                                    <ListItem><ListItemText primary="firstName" secondary="Optional. String. The course instructor's first name."/></ListItem>
+                                    <ListItem><ListItemText primary="lastName" secondary="Optional. String. The course instructor's last name."/></ListItem>
+                                    <ListItem><ListItemText primary="rank" secondary="Optional. String. The course instructor's rank."/></ListItem>
+                                    <ListItem><ListItemText primary="email" secondary="Optional. String. The course instructor's email."/></ListItem>
+                                    <ListItem><ListItemText primary="department" secondary="Optional. String. The course instructor's department."/></ListItem>
+                                    <ListItem><ListItemText primary="instructorID" secondary="Optional. Number. The course instructor's ID."/></ListItem>
+                                    <ListItem><ListItemText primary="courseName" secondary="Optional. String. The course's name."/></ListItem>
+                              </List>
+                              
+                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Routes Used</Typography>
+                              <List>
+                                    <ListItem><ListItemText primary="selectCourseByID" secondary="Prioritized. Used when CourseID is provided. Calls database to select the course with the provided ID."/></ListItem>
+                                    <ListItem><ListItemText primary="selectCourseByYear" secondary="Used when courseYear & semester are provided. Selects all courses offered in given year & semester."/></ListItem>
+                                    <ListItem><ListItemText primary="selectCourseByPrefix" secondary="Used when coursePrefix is provided. Selects all courses with a given prefix."/></ListItem>
+                                    <ListItem><ListItemText primary="selectCourseByNumber" secondary="Used when courseNumber & courseSection is provided. Selects all courses with a given number & section."/></ListItem>
+                                    <ListItem><ListItemText primary="selectCourseByTime" secondary="Used when daysOffered & timeOffered is provided. Selects all courses offered at the specified day/time combination."/></ListItem>
+                                    <ListItem><ListItemText primary="selectCourseByInstructor" secondary="Used when InstructorID is provided. Selects all courses taught by given instructor."/></ListItem>
+                                    <ListItem><ListItemText primary="selectCourseByName" secondary="Used when courseName is provided. Selects all courses with the given name."/></ListItem>
+                              </List>
+
+                        </CardContent>
+                        <CardActions>
+
+                        </CardActions>
+                  </Card>
+
+                  <Divider sx={{mt:"5vh"}}></Divider>
+
+                  <Card>
+                        <CardContent>
+                              <Typography variant="h5" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>enrollStudent</Typography>
+                              <Typography variant="body1" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>
+                                    Post Request. 
+                                    Inserts enrollment into the database by linking studentID & courseID in own table. 
+                                    Uses enrollStudent() to check whether student is already enrolled.  
+                              </Typography>
+
+                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Inputs</Typography>
+                              <List>
+                                    <ListItem><ListItemText primary="studentID" secondary="Required. Number. The student's ID."/></ListItem>
+                                    <ListItem><ListItemText primary="courseID" secondary="Required. Number. The course's ID."/></ListItem>
+                              </List>
+                              
+                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Routes Used</Typography>
+                              <List>
+                                    <ListItem><ListItemText primary="getEnrollments" secondary="Fetches the current number of enrollments in the given course which will be compared with the enrollmentCap once gained."/></ListItem>
+                                    <ListItem><ListItemText primary="getCourseEnrollmentCap" secondary="Fetches the given course's enrollment cap for comparison with the number of enrollments."/></ListItem>
+                                    <ListItem><ListItemText primary="enrollStudent" secondary="Once it has been confirmed there is space in the course, the student is enrolled by inserting a new record into the Enrollment Table of the database."/></ListItem>
+                              </List>
+
+                        </CardContent>
+                        <CardActions>
+
+                        </CardActions>
+                  </Card>
+
+                  <Divider sx={{mt:"5vh"}}></Divider>
+
+                  <Card>
+                        <CardContent>
+                              <Typography variant="h5" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>dropCourse</Typography>
+                              <Typography variant="body1" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>
+                                    Post Request. 
+                                    Removes enrollment from the table by deleting linked record of student & enrollment. 
+                                    Uses enrollStudent to ensure student is enrolled before removing them.
+                              </Typography>
+
+                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Inputs</Typography>
+                              <List>
+                                    <ListItem><ListItemText primary="studentID" secondary="Required. Number. The student's ID."/></ListItem>
+                                    <ListItem><ListItemText primary="courseID" secondary="Required. Number. The course's ID."/></ListItem>
+                              </List>
+                              
+                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Routes Used</Typography>
+                              <List>
+                                    <ListItem><ListItemText primary="dropCourse" secondary="Deletes corresponding enrollment from the table."/></ListItem>
+                              </List>
+
+                        </CardContent>
+                        <CardActions>
+
+                        </CardActions>
+                  </Card>
+
+                  <Divider sx={{mt:"5vh"}}></Divider>
+
+
+                  <Card>
+                        <CardContent>
+                              <Typography variant="h5" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>selectEnrollment</Typography>
+                              <Typography variant="body1" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>
+                                    Get Request. 
+                                    Selects enrollment based on studentID and courseID. 
+                                    Primarily used as helper function for other functions. 
+                              </Typography>
+
+                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Inputs</Typography>
+                              <List>
+                                    <ListItem><ListItemText primary="studentID" secondary="Required. Number. The student's ID."/></ListItem>
+                                    <ListItem><ListItemText primary="courseID" secondary="Required. Number. The course's ID."/></ListItem>
+                              </List>
+                              
+                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Routes Used</Typography>
+                              <List>
+                                    <ListItem><ListItemText primary="checkEnrollment" secondary="Selects from enrollment based on studentID & courseID to check whether student is enrolled in course."/></ListItem>
+                              </List>
+
+                        </CardContent>
+                        <CardActions>
+
+                        </CardActions>
+                  </Card>
+
+                  <Divider sx={{mt:"5vh"}}></Divider>
+
+                  <Card>
+                        <CardContent>
+                              <Typography variant="h5" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>selectStudentID</Typography>
+                              <Typography variant="body1" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>
+                                    Get Request. 
+                                    Selects studentID using provided details. 
+                              </Typography>
+
+                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Inputs</Typography>
+                              <Typography variant="body2">Note: either an student or all required fields in the student table must be provided; no selection will be made with details which may be shared.</Typography>
+                              <List>
+                                    <ListItem><ListItemText primary="student" secondary="Optional. String. Student object containing required details."/></ListItem>
+                                    <ListItem><ListItemText primary="firstName" secondary="Optional. String. Student's first name."/></ListItem>
+                                    <ListItem><ListItemText primary="lastName" secondary="Optional. String. Student's last name."/></ListItem>
+                                    <ListItem><ListItemText primary="major" secondary="Optional. String. Student's major (optional in student object)."/></ListItem>
+                                    <ListItem><ListItemText primary="classRank" secondary="Optional. String. Student's class rank / class year (terms used interchangeably in documentation)."/></ListItem>
+                                    <ListItem><ListItemText primary="email" secondary="Optional. String. Student's email."/></ListItem>
+                              </List>
+                              
+                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Routes Used</Typography>
+                              <List>
+                                    <ListItem><ListItemText primary="selectStudentIDByDetailswMajor" secondary="Used when a student's major is specified. Selects studentID of student with corresponding details."/></ListItem>
+                                    <ListItem><ListItemText primary="selectStudentIDByDetails" secondary="Used when a student's major is not specified. Selects studentID of student with corresponding details."/></ListItem>
+                              </List>
+
+                        </CardContent>
+                        <CardActions>
+
+                        </CardActions>
+                  </Card>
+
+                  <Divider sx={{mt:"5vh"}}></Divider>
+
+                  <Card>
+                        <CardContent>
+                              <Typography variant="h5" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>selectInstructorID</Typography>
+                              <Typography variant="body1" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>
+                                    Get Request. 
+                                    Selects instructorID using provided details. 
+                              </Typography>
+
+                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Inputs</Typography>
+                              <Typography variant="body2">Note: either an instructor or all required fields in the instructor table must be provided; no selection will be made with details which may be shared.</Typography>
+                              <List>
+                                    <ListItem><ListItemText primary="instructor" secondary="Optional. String. Instructor object containing required details."/></ListItem>
+                                    <ListItem><ListItemText primary="firstName" secondary="Optional. String. Instructor's first name."/></ListItem>
+                                    <ListItem><ListItemText primary="lastName" secondary="Optional. String. Instructor's last name."/></ListItem>
+                                    <ListItem><ListItemText primary="department" secondary="Optional. String. Instructor's department (optional in student object)."/></ListItem>
+                                    <ListItem><ListItemText primary="rank" secondary="Optional. String. Instructor's rank."/></ListItem>
+                                    <ListItem><ListItemText primary="email" secondary="Optional. String. Instructor's email."/></ListItem>
+                              </List>
+                              
+                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Routes Used</Typography>
+                              <List>
+                                    <ListItem><ListItemText primary="selectInstructorIDByDetailswDepartment" secondary="Used when a instructor's department is specified. Selects instructorID of instructor with corresponding details."/></ListItem>
+                                    <ListItem><ListItemText primary="selectStudentIDByDetails" secondary="Used when a instructor's department is not specified. Selects instructorID of instructor with corresponding details."/></ListItem>
+                              </List>
+
+                        </CardContent>
+                        <CardActions>
+
+                        </CardActions>
+                  </Card>
+
+                  <Divider sx={{mt:"5vh"}}></Divider>
+
+                  <Card>
+                        <CardContent>
+                              <Typography variant="h5" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>selectCourseID</Typography>
+                              <Typography variant="body1" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>
+                                    Get Request. 
+                                    Selects courseID of corresponding course. 
+                              </Typography>
+
+                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Inputs</Typography>
+                              <Typography variant="body1">Note: Either instructor or instructorID must be provided alongside the course to properly select.</Typography>
+                              <List>
+                                    <ListItem><ListItemText primary="course" secondary="Required. Course. Course object containing required details."/></ListItem>
+                                    <ListItem><ListItemText primary="instructor" secondary="Optional. Instructor. Instructor object containing required details."/></ListItem>
+                                    <ListItem><ListItemText primary="instructorID" secondary="Optional. Number. Course instructor's ID."/></ListItem>
+                              </List>
+                              
+                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Routes Used</Typography>
+                              <List>
+                                    <ListItem><ListItemText primary="selectCourseIDByDetails" secondary="Uses provided details to select ID of corresponding course."/></ListItem>
+                              </List>
+
+                        </CardContent>
+                        <CardActions>
+
+                        </CardActions>
+                  </Card>
+
+                  <Typography variant="h4" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Back End Routes</Typography>
+
+                  <List>
+                        <ListItem><ListItemText primary="insertStudentwMajor" secondary="Inserts student into Student table with the properties firstName, lastName, classYear, email, & major."/></ListItem>
+                        <ListItem><ListItemText primary="insertStudentwoMajor" secondary="Inserts student into Student table with the properties firstName, lastName, classYear, & email."/></ListItem>
+                        <ListItem><ListItemText primary="selectStudentIDByDetailswMajor" secondary="Selects studentID from Student table using firstName, lastName, classYear, email, & major."/></ListItem>
+                        <ListItem><ListItemText primary="selectStudentIDByDetails" secondary="Selects studentID from Student table using firstName, lastName, classYear, & email."/></ListItem>
+                        <ListItem><ListItemText primary="deleteFromStudentByDetails" secondary="Deletes student with the properties firstName, lastName, classYear, email, & major from Student table."/></ListItem>
+                        <ListItem><ListItemText primary="deleteFromStudentbyStudentID" secondary="Deletes student with specified studentID from Student table."/></ListItem>
+                        <ListItem><ListItemText primary="selectFromStudentByDetailswMajor" secondary="Selects student from Student table using firstName, lastName, classYear, email, & major. "/></ListItem>
+                        <ListItem><ListItemText primary="selectFromStudentByDetails" secondary="Selects student from Student table using firstName, lastName, classYear, & email."/></ListItem>
+                        <ListItem><ListItemText primary="selectFromStudentByFirstName" secondary="Selects students from Student table using firstName."/></ListItem>
+                        <ListItem><ListItemText primary="selectFromStudentByLastName" secondary="Selects students from Student table using lastName."/></ListItem>
+                        <ListItem><ListItemText primary="selectStudentByName" secondary="Selects students from Student table using firstName & lastName."/></ListItem>
+                        <ListItem><ListItemText primary="selectFromStudentByClassYear" secondary="Selects students from Student table using classYear (classRank)."/></ListItem>
+                        <ListItem><ListItemText primary="selectFromStudentByEmail" secondary="Selects student from Student table using email."/></ListItem>
+                        <ListItem><ListItemText primary="selectFromStudentByMajor" secondary="Selects students from Student table using major."/></ListItem>
+                        <ListItem><ListItemText primary="selectFromStudentByID" secondary="Selects student from Student table using studentID."/></ListItem>
+                        <ListItem><ListItemText primary="insertIntoInstructorwDepartment" secondary="Inserts instructor into Instructor table with the properties firstName, lastName, rank, email, & department."/></ListItem>
+                        <ListItem><ListItemText primary="insertIntoInstructorwoDepartment" secondary="Inserts instructor into Instructor table with the properties firstName, lastName, rank, & email."/></ListItem>
+                        <ListItem><ListItemText primary="deleteFromInstructorByDetails" secondary="Deletes from Instructor table using properties firstName, lastName, rank, email, & department."/></ListItem>
+                        <ListItem><ListItemText primary="deleteFromInstructorByInstructorID" secondary="Deletes from Instructor table using instructorID."/></ListItem>
+                        <ListItem><ListItemText primary="selectFromInstructorByDetailswDepartment" secondary="Selects instructor from Instructor table using firstName, lastName, rank, email, & department."/></ListItem>
+                        <ListItem><ListItemText primary="selectFromInstructorByDetailswoDepartment" secondary="Selects instructor from Instructor table using firstName, lastName, rank, & email."/></ListItem>
+                        <ListItem><ListItemText primary="selectInstructorIDByDetailswDepartment" secondary="Selects instructorID from Instructor table using firstName, lastName, rank, email, & department."/></ListItem>
+                        <ListItem><ListItemText primary="selectInstructorIDByDetailswoDepartment" secondary="Selects instructorID from Instructor table using firstName, lastName, rank, & email."/></ListItem>
+                        <ListItem><ListItemText primary="selectFromInstructorByFirstName" secondary="Selects instructors from Instructor table using firstName."/></ListItem>
+                        <ListItem><ListItemText primary="selectFromInstructorByLastName" secondary="Selects instructors from Instructor table using lastName."/></ListItem>
+                        <ListItem><ListItemText primary="selectInstructorByName" secondary="Selects instructors from Instructor table using firstName & lastName."/></ListItem>
+                        <ListItem><ListItemText primary="selectFromInstructorByInstructorRank" secondary="Selects instructors from Instructor table using rank."/></ListItem>
+                        <ListItem><ListItemText primary="selectInstructorByEmail" secondary="Selects instructor from Instructor table using email."/></ListItem>
+                        <ListItem><ListItemText primary="selectInstructorByDepartment" secondary="Selects instructors from Instructor table using department."/></ListItem>
+                        <ListItem><ListItemText primary="selectFromInstructorByID" secondary="Selects instructor from Instructor table using instructorID."/></ListItem>
+                        <ListItem><ListItemText primary="insertIntoCoursewRoom&Name" secondary="Inserts into Course table with the properties semester, year, coursePrefix, courseNumber, courseSection, daysOffered, timeOffered, creditHours, instructorID, enrollmentCap, courseName, & room."/></ListItem>
+                        <ListItem><ListItemText primary="insertIntoCoursewName" secondary="Inserts into Course table with the properties semester, year, coursePrefix, courseNumber, courseSection, daysOffered, timeOffered, creditHours, instructorID, enrollmentCap, & courseName."/></ListItem>
+                        <ListItem><ListItemText primary="insertIntoCoursewRoom" secondary="Inserts into Course table with the properties semester, year, coursePrefix, courseNumber, courseSection, daysOffered, timeOffered, creditHours, instructorID, enrollmentCap, & room."/></ListItem>
+                        <ListItem><ListItemText primary="insertIntoCoursewoRoom&Name" secondary="Inserts into Course table with the properties semester, year, coursePrefix, courseNumber, courseSection, daysOffered, timeOffered, creditHours, instructorID, & enrollmentCap."/></ListItem>
+                        <ListItem><ListItemText primary="selectCourseIDByDetails" secondary="Selects courseID from Course table using semester, year, coursePrefix, courseNumber, courseSection, daysOffered, timeOffered, creditHours, instructorID, & enrollmentCap."/></ListItem>
+                        <ListItem><ListItemText primary="deleteCourseByID" secondary="Deletes from Course table by courseID."/></ListItem>
+                        <ListItem><ListItemText primary="selectCourseByID" secondary="Selects course from Course table by courseID."/></ListItem>
+                        <ListItem><ListItemText primary="selectCourseByYear" secondary="Selects courses from Course table by semester & year."/></ListItem>
+                        <ListItem><ListItemText primary="selectCourseByPrefix" secondary="Selects courses from Course table by coursePrefi."/></ListItem>
+                        <ListItem><ListItemText primary="selectCourseByNumber" secondary="Selects courses from Course table by courseNumber & courseSection."/></ListItem>
+                        <ListItem><ListItemText primary="selectCourseByTime" secondary="Selects courses from Course table by daysOffered & timeOffered."/></ListItem>
+                        <ListItem><ListItemText primary="selectCourseByInstructor" secondary="Selects courses from Course table by instructor."/></ListItem>
+                        <ListItem><ListItemText primary="selectCourseByName" secondary="Selects course from Course table by courseName."/></ListItem>
+                        <ListItem><ListItemText primary="getCourseEnrollmentCap" secondary="Selects course's enrollmentCap by courseID."/></ListItem>
+                        <ListItem><ListItemText primary="enrollStudent" secondary="Inserts enrollment into Enrollment using studentID & courseID."/></ListItem>
+                        <ListItem><ListItemText primary="getEnrollments" secondary="Counts the number of enrollments in Enrollment using studentID & courseID."/></ListItem>
+                        <ListItem><ListItemText primary="checkEnrollment" secondary="Selects enrollment from Enrollment using studentID & courseID."/></ListItem>
+                        <ListItem><ListItemText primary="dropCourse" secondary="Deletes from Enrollment using studentID & courseID."/></ListItem>
+                  </List>
+
             </>
       )
 }

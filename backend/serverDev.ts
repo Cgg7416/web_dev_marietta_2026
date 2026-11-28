@@ -299,6 +299,7 @@ app.get(/\/apis\/selectInstructorIDByDetailswDepartment/, (req, res) => {
       if (err) { res.status(500);} else { console.log(res); res.json(rows[0]);}
     }
   );});
+  
 app.get(/\/apis\/selectInstructorIDByDetailswoDepartment/, (req, res) => {
       db.all(
         `SELECT InstructorID FROM Instructor
@@ -617,6 +618,16 @@ app.get(/\/apis\/selectInstructorIDByDetailswoDepartment/, (req, res) => {
       [req.query.courseID],
       (err,rows) => {
         if (err) { res.status(500);} else { res.json(rows[0]);}
+      }
+    )
+  })
+
+  app.get(/\/apis\/checkEnrollment/, (req,res) => {
+    db.all(
+      `SELECT * FROM Enrollment WHERE CourseID = ? AND StudentID = ?`,
+      [req.query.courseID,req.query.studentID],
+      (err,rows) => {
+        if (err) { res.status(500);} else { res.json();}
       }
     )
   })

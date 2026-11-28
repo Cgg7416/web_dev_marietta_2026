@@ -1,3 +1,4 @@
+import { isEmpty } from "@mui/material";
 import { makeStudent, makeInstructor,  makeCourse} from "./types.ts";
 import type {Student, Instructor, Course, Enrollment} from "./types.ts";
 
@@ -280,7 +281,7 @@ export async function deleteInstructor(instructor? : Instructor, firstName? : st
       }
 }
 
-export async function selectInstructor(instructor? : Instructor, firstName? : string, lastName? : string, rank?: string, email? : string, department? : string, instructorID?: number) {
+export async function selectInstructor(firstName? : string, lastName? : string, rank?: string, email? : string, department? : string, instructorID?: number) {
 
       if (instructorID != null) {
             const params = new URLSearchParams();
@@ -306,7 +307,7 @@ export async function selectInstructor(instructor? : Instructor, firstName? : st
             params.append("rank", rank);
             params.append("department", department);
             try {
-                  const send = await fetch(`apis/insertIntoInstructorwDepartment?${params}`);
+                  const send = await fetch(`apis/selectFromInstructorByDetailswDepartment?${params}`);
                   console.log("Success"); 
                   if (send.status == 200) {
                         return await send.json();
@@ -534,7 +535,7 @@ export async function addCourse(semester: string,
 
 export async function removeCourse(courseID: number) {
       try {
-            const send = await fetch("apis/deleteCourseByID&Name", {method:"POST",body:JSON.stringify(courseID), headers: {"Content-Type": "application/json"}});
+            const send = await fetch("apis/deleteCourseByID", {method:"POST",body:JSON.stringify(courseID), headers: {"Content-Type": "application/json"}});
                   console.log("Success");
                   if (send.status == 200) {
                         return await send.json();
@@ -547,19 +548,23 @@ export async function removeCourse(courseID: number) {
             }
 }
 
-export async function selectCourse(courseID? : number, semester?: string,
-year?: number,
-coursePrefix?: string,
-courseNumber?: number,
-courseSection?: number,
-daysOffered?: string,
-timeOffered?: string, 
-creditHours?: number,
-instructor? : Instructor,
-firstName? : string, lastName? : string, rank?: string, email? : string, department? : string, instructorID?: number,
-enrollmentCap?: number,
-courseName?: string,
-room?: string) {
+export async function selectCourse(
+      courseID? : number, 
+      semester?: string,
+      year?: number,
+      coursePrefix?: string,
+      courseNumber?: number,
+      courseSection?: number,
+      daysOffered?: string,
+      timeOffered?: string, 
+      instructor? : Instructor,
+      firstName? : string, 
+      lastName? : string, 
+      rank?: string, 
+      email? : string, 
+      department? : string, 
+      instructorID?: number,
+      courseName?: string) {
 
       if (instructor == null && firstName != null && lastName != null && rank != null && email != null) {
             instructor = makeInstructor(firstName,lastName,rank, email,department)
@@ -688,6 +693,7 @@ room?: string) {
 export async function enrollStudent(studentID : number, courseID: number) {
 
       const enrollment = {studentID: studentID, courseID: courseID};
+      const currentEnrollment = await selectEnrollment(studentID,courseID);
 
       const params = new URLSearchParams();
       params.append("courseID", courseID.toFixed());
@@ -699,7 +705,8 @@ export async function enrollStudent(studentID : number, courseID: number) {
       const cap = await enrollmentCap.json();
 
       if ((enrollments.Enrollments + 1) <= cap.EnrollmentCap) {
-            try {
+            if (currentEnrollment == null || currentEnrollment.length() == 0) {
+                 try {
                   const send = await fetch("apis/enrollStudent", {method:"POST",body:JSON.stringify(enrollment),headers: {"Content-Type": "application/json"}});
                   console.log("Success");
                   if (send.status == 200) {
@@ -710,7 +717,9 @@ export async function enrollStudent(studentID : number, courseID: number) {
             } catch (error) {
                   console.log(error);
                   return false;
-            }
+            } 
+      }
+            
       } else {
             throw Error("Cannot enroll student; maximum number already enrolled");
       }
@@ -721,7 +730,9 @@ export async function enrollStudent(studentID : number, courseID: number) {
 
 export async function dropCourse(studentID : number, courseID: number){
 
-      try {
+      const priorEnrollment = await selectEnrollment(studentID,courseID);
+      if (priorEnrollment != null || priorEnrollment.length() > 0) {
+                  try {
             const send = await fetch("apis/dropCourse", {method:"POST",body:JSON.stringify({studentID,courseID}), headers: {"Content-Type": "application/json"}});
             console.log("Success");
             if (send.status == 200) {
@@ -733,6 +744,28 @@ export async function dropCourse(studentID : number, courseID: number){
             console.log(error);
             return false;
       }
+      }
+
+}
+
+export async function selectEnrollment(studentID : number, courseID: number){
+
+      const params = new URLSearchParams();
+      params.append("studentID",studentID.toFixed());
+      params.append("courseID",courseID.toFixed());
+
+      try {
+                  const send = await fetch(`apis/checkEnrollment?${params}`);
+                  console.log("Success");
+                  if (send.status == 200) {
+                        return await send.json();
+                  } else {
+                        return null;
+                  }
+            } catch (error) {
+                  console.log(error);
+                  return false;
+            }
 }
 
 export async function selectStudentID(student? : Student, firstName? : string, lastName? : string, major? : string, classRank? : string, email? : string) {
@@ -897,7 +930,7 @@ export async function selectInstructorID(instructor? : Instructor, firstName? : 
       }
 }
 
-export async function selectCourseID(course? : Course, instructor?: Instructor, instructorID?: number) {
+export async function selectCourseID(course : Course, instructor?: Instructor, instructorID?: number) {
       if (course != undefined && (instructor != undefined || instructorID != undefined)) {
             const params = new URLSearchParams();
             params.append("Year", course.year.toFixed());

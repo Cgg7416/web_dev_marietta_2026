@@ -22,6 +22,7 @@ Directory structure is mostly flat with some related pages placed in their own f
 ├── @mui/x-date-pickers@9.15.0
 ├── @rolldown/plugin-babel@0.2.4
 ├── @types/babel__core@7.20.5
+├── @types/express@5.0.6
 ├── @types/node@24.13.4
 ├── @types/react-dom@19.3.0
 ├── @types/react@19.3.0
@@ -31,12 +32,14 @@ Directory structure is mostly flat with some related pages placed in their own f
 ├── eslint-plugin-react-hooks@7.1.1
 ├── eslint-plugin-react-refresh@0.5.6
 ├── eslint@10.10.0
+├── express@5.3.0
 ├── globals@17.12.0
 ├── lab@18.0.2
 ├── mui@0.0.1
 ├── react-dom@19.3.0
 ├── react-router-dom@7.18.3
 ├── react@19.3.0
+├── sqlite3@6.0.1
 ├── typescript-eslint@8.70.0
 ├── typescript@6.0.3
 └── vite@8.3.0
@@ -61,6 +64,12 @@ To run this project locally on your PC, you must download the entire repository 
 - npm i dayjs
 
 - npm i @mui/x-date-pickers
+
+- npm i express
+
+- npm i @types/express
+
+- npm i sqlite3
 
 Once all dependencies are installed, the project can be run locally via npm. The command for local deployment is "npm run dev." 
 
