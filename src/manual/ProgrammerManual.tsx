@@ -1013,51 +1013,51 @@ function OtherFunctions() {
                   <List>
                         <ListItem><ListItemText primary="insertStudentwMajor" secondary="Inserts student into Student table with the properties firstName, lastName, classYear, email, & major."/></ListItem>
                         <ListItem><ListItemText primary="insertStudentwoMajor" secondary="Inserts student into Student table with the properties firstName, lastName, classYear, & email."/></ListItem>
-                        <ListItem><ListItemText primary="selectStudentIDByDetailswMajor" secondary="Selects studentID from Student table using firstName, lastName, classYear, email, & major."/></ListItem>
-                        <ListItem><ListItemText primary="selectStudentIDByDetails" secondary="Selects studentID from Student table using firstName, lastName, classYear, & email."/></ListItem>
+                        <ListItem><ListItemText primary="selectStudentIDByDetailswMajor" secondary="Selects studentID from Student table using firstName, lastName, classYear, email, & major. Returns studentID as JSON."/></ListItem>
+                        <ListItem><ListItemText primary="selectStudentIDByDetails" secondary="Selects studentID from Student table using firstName, lastName, classYear, & email. Returns studentID as JSON."/></ListItem>
                         <ListItem><ListItemText primary="deleteFromStudentByDetails" secondary="Deletes student with the properties firstName, lastName, classYear, email, & major from Student table."/></ListItem>
                         <ListItem><ListItemText primary="deleteFromStudentbyStudentID" secondary="Deletes student with specified studentID from Student table."/></ListItem>
-                        <ListItem><ListItemText primary="selectFromStudentByDetailswMajor" secondary="Selects student from Student table using firstName, lastName, classYear, email, & major. "/></ListItem>
-                        <ListItem><ListItemText primary="selectFromStudentByDetails" secondary="Selects student from Student table using firstName, lastName, classYear, & email."/></ListItem>
-                        <ListItem><ListItemText primary="selectFromStudentByFirstName" secondary="Selects students from Student table using firstName."/></ListItem>
-                        <ListItem><ListItemText primary="selectFromStudentByLastName" secondary="Selects students from Student table using lastName."/></ListItem>
-                        <ListItem><ListItemText primary="selectStudentByName" secondary="Selects students from Student table using firstName & lastName."/></ListItem>
-                        <ListItem><ListItemText primary="selectFromStudentByClassYear" secondary="Selects students from Student table using classYear (classRank)."/></ListItem>
-                        <ListItem><ListItemText primary="selectFromStudentByEmail" secondary="Selects student from Student table using email."/></ListItem>
-                        <ListItem><ListItemText primary="selectFromStudentByMajor" secondary="Selects students from Student table using major."/></ListItem>
-                        <ListItem><ListItemText primary="selectFromStudentByID" secondary="Selects student from Student table using studentID."/></ListItem>
+                        <ListItem><ListItemText primary="selectFromStudentByDetailswMajor" secondary="Selects student from Student table using firstName, lastName, classYear, email, & major. Returns student as JSON."/></ListItem>
+                        <ListItem><ListItemText primary="selectFromStudentByDetails" secondary="Selects student from Student table using firstName, lastName, classYear, & email. Returns student as JSON."/></ListItem>
+                        <ListItem><ListItemText primary="selectFromStudentByFirstName" secondary="Selects students from Student table using firstName. Returns students as JSON."/></ListItem>
+                        <ListItem><ListItemText primary="selectFromStudentByLastName" secondary="Selects students from Student table using lastName. Returns students as JSON."/></ListItem>
+                        <ListItem><ListItemText primary="selectStudentByName" secondary="Selects students from Student table using firstName & lastName. Returns students as JSON."/></ListItem>
+                        <ListItem><ListItemText primary="selectFromStudentByClassYear" secondary="Selects students from Student table using classYear (classRank). Returns students as JSON."/></ListItem>
+                        <ListItem><ListItemText primary="selectFromStudentByEmail" secondary="Selects student from Student table using email. Returns student as JSON."/></ListItem>
+                        <ListItem><ListItemText primary="selectFromStudentByMajor" secondary="Selects students from Student table using major. Returns students as JSON."/></ListItem>
+                        <ListItem><ListItemText primary="selectFromStudentByID" secondary="Selects student from Student table using studentID. Returns student as JSON."/></ListItem>
                         <ListItem><ListItemText primary="insertIntoInstructorwDepartment" secondary="Inserts instructor into Instructor table with the properties firstName, lastName, rank, email, & department."/></ListItem>
                         <ListItem><ListItemText primary="insertIntoInstructorwoDepartment" secondary="Inserts instructor into Instructor table with the properties firstName, lastName, rank, & email."/></ListItem>
                         <ListItem><ListItemText primary="deleteFromInstructorByDetails" secondary="Deletes from Instructor table using properties firstName, lastName, rank, email, & department."/></ListItem>
                         <ListItem><ListItemText primary="deleteFromInstructorByInstructorID" secondary="Deletes from Instructor table using instructorID."/></ListItem>
-                        <ListItem><ListItemText primary="selectFromInstructorByDetailswDepartment" secondary="Selects instructor from Instructor table using firstName, lastName, rank, email, & department."/></ListItem>
-                        <ListItem><ListItemText primary="selectFromInstructorByDetailswoDepartment" secondary="Selects instructor from Instructor table using firstName, lastName, rank, & email."/></ListItem>
-                        <ListItem><ListItemText primary="selectInstructorIDByDetailswDepartment" secondary="Selects instructorID from Instructor table using firstName, lastName, rank, email, & department."/></ListItem>
-                        <ListItem><ListItemText primary="selectInstructorIDByDetailswoDepartment" secondary="Selects instructorID from Instructor table using firstName, lastName, rank, & email."/></ListItem>
-                        <ListItem><ListItemText primary="selectFromInstructorByFirstName" secondary="Selects instructors from Instructor table using firstName."/></ListItem>
-                        <ListItem><ListItemText primary="selectFromInstructorByLastName" secondary="Selects instructors from Instructor table using lastName."/></ListItem>
-                        <ListItem><ListItemText primary="selectInstructorByName" secondary="Selects instructors from Instructor table using firstName & lastName."/></ListItem>
-                        <ListItem><ListItemText primary="selectFromInstructorByInstructorRank" secondary="Selects instructors from Instructor table using rank."/></ListItem>
-                        <ListItem><ListItemText primary="selectInstructorByEmail" secondary="Selects instructor from Instructor table using email."/></ListItem>
-                        <ListItem><ListItemText primary="selectInstructorByDepartment" secondary="Selects instructors from Instructor table using department."/></ListItem>
-                        <ListItem><ListItemText primary="selectFromInstructorByID" secondary="Selects instructor from Instructor table using instructorID."/></ListItem>
+                        <ListItem><ListItemText primary="selectFromInstructorByDetailswDepartment" secondary="Selects instructor from Instructor table using firstName, lastName, rank, email, & department. Returns instructor as JSON."/></ListItem>
+                        <ListItem><ListItemText primary="selectFromInstructorByDetailswoDepartment" secondary="Selects instructor from Instructor table using firstName, lastName, rank, & email. Returns instructor as JSON."/></ListItem>
+                        <ListItem><ListItemText primary="selectInstructorIDByDetailswDepartment" secondary="Selects instructorID from Instructor table using firstName, lastName, rank, email, & department. Returns instructor as JSON."/></ListItem>
+                        <ListItem><ListItemText primary="selectInstructorIDByDetailswoDepartment" secondary="Selects instructorID from Instructor table using firstName, lastName, rank, & email. Returns instructor as JSON."/></ListItem>
+                        <ListItem><ListItemText primary="selectFromInstructorByFirstName" secondary="Selects instructors from Instructor table using firstName. Returns instructors as JSON."/></ListItem>
+                        <ListItem><ListItemText primary="selectFromInstructorByLastName" secondary="Selects instructors from Instructor table using lastName. Returns instructors as JSON."/></ListItem>
+                        <ListItem><ListItemText primary="selectInstructorByName" secondary="Selects instructors from Instructor table using firstName & lastName. Returns instructors as JSON."/></ListItem>
+                        <ListItem><ListItemText primary="selectFromInstructorByInstructorRank" secondary="Selects instructors from Instructor table using rank. Returns instructors as JSON."/></ListItem>
+                        <ListItem><ListItemText primary="selectInstructorByEmail" secondary="Selects instructor from Instructor table using email. Returns instructor as JSON."/></ListItem>
+                        <ListItem><ListItemText primary="selectInstructorByDepartment" secondary="Selects instructors from Instructor table using department. Returns instructors as JSON."/></ListItem>
+                        <ListItem><ListItemText primary="selectFromInstructorByID" secondary="Selects instructor from Instructor table using instructorID. Returns instructor as JSON."/></ListItem>
                         <ListItem><ListItemText primary="insertIntoCoursewRoom&Name" secondary="Inserts into Course table with the properties semester, year, coursePrefix, courseNumber, courseSection, daysOffered, timeOffered, creditHours, instructorID, enrollmentCap, courseName, & room."/></ListItem>
                         <ListItem><ListItemText primary="insertIntoCoursewName" secondary="Inserts into Course table with the properties semester, year, coursePrefix, courseNumber, courseSection, daysOffered, timeOffered, creditHours, instructorID, enrollmentCap, & courseName."/></ListItem>
                         <ListItem><ListItemText primary="insertIntoCoursewRoom" secondary="Inserts into Course table with the properties semester, year, coursePrefix, courseNumber, courseSection, daysOffered, timeOffered, creditHours, instructorID, enrollmentCap, & room."/></ListItem>
                         <ListItem><ListItemText primary="insertIntoCoursewoRoom&Name" secondary="Inserts into Course table with the properties semester, year, coursePrefix, courseNumber, courseSection, daysOffered, timeOffered, creditHours, instructorID, & enrollmentCap."/></ListItem>
-                        <ListItem><ListItemText primary="selectCourseIDByDetails" secondary="Selects courseID from Course table using semester, year, coursePrefix, courseNumber, courseSection, daysOffered, timeOffered, creditHours, instructorID, & enrollmentCap."/></ListItem>
+                        <ListItem><ListItemText primary="selectCourseIDByDetails" secondary="Selects courseID from Course table using semester, year, coursePrefix, courseNumber, courseSection, daysOffered, timeOffered, creditHours, instructorID, & enrollmentCap. Returns course as JSON."/></ListItem>
                         <ListItem><ListItemText primary="deleteCourseByID" secondary="Deletes from Course table by courseID."/></ListItem>
-                        <ListItem><ListItemText primary="selectCourseByID" secondary="Selects course from Course table by courseID."/></ListItem>
-                        <ListItem><ListItemText primary="selectCourseByYear" secondary="Selects courses from Course table by semester & year."/></ListItem>
-                        <ListItem><ListItemText primary="selectCourseByPrefix" secondary="Selects courses from Course table by coursePrefi."/></ListItem>
-                        <ListItem><ListItemText primary="selectCourseByNumber" secondary="Selects courses from Course table by courseNumber & courseSection."/></ListItem>
-                        <ListItem><ListItemText primary="selectCourseByTime" secondary="Selects courses from Course table by daysOffered & timeOffered."/></ListItem>
-                        <ListItem><ListItemText primary="selectCourseByInstructor" secondary="Selects courses from Course table by instructor."/></ListItem>
-                        <ListItem><ListItemText primary="selectCourseByName" secondary="Selects course from Course table by courseName."/></ListItem>
-                        <ListItem><ListItemText primary="getCourseEnrollmentCap" secondary="Selects course's enrollmentCap by courseID."/></ListItem>
+                        <ListItem><ListItemText primary="selectCourseByID" secondary="Selects course from Course table by courseID. Returns course as JSON."/></ListItem>
+                        <ListItem><ListItemText primary="selectCourseByYear" secondary="Selects courses from Course table by semester & year. Returns courses as JSON."/></ListItem>
+                        <ListItem><ListItemText primary="selectCourseByPrefix" secondary="Selects courses from Course table by coursePrefix. Returns courses as JSON."/></ListItem>
+                        <ListItem><ListItemText primary="selectCourseByNumber" secondary="Selects courses from Course table by courseNumber & courseSection. Returns courses as JSON."/></ListItem>
+                        <ListItem><ListItemText primary="selectCourseByTime" secondary="Selects courses from Course table by daysOffered & timeOffered. Returns courses as JSON."/></ListItem>
+                        <ListItem><ListItemText primary="selectCourseByInstructor" secondary="Selects courses from Course table by instructor. Returns courses as JSON."/></ListItem>
+                        <ListItem><ListItemText primary="selectCourseByName" secondary="Selects courses from Course table by courseName. Returns courses as JSON."/></ListItem>
+                        <ListItem><ListItemText primary="getCourseEnrollmentCap" secondary="Selects course's enrollmentCap by courseID. Returns enrollmentCap as JSON."/></ListItem>
                         <ListItem><ListItemText primary="enrollStudent" secondary="Inserts enrollment into Enrollment using studentID & courseID."/></ListItem>
-                        <ListItem><ListItemText primary="getEnrollments" secondary="Counts the number of enrollments in Enrollment using studentID & courseID."/></ListItem>
-                        <ListItem><ListItemText primary="checkEnrollment" secondary="Selects enrollment from Enrollment using studentID & courseID."/></ListItem>
+                        <ListItem><ListItemText primary="getEnrollments" secondary="Counts the number of enrollments in Enrollment using studentID & courseID. Returns count as JSON."/></ListItem>
+                        <ListItem><ListItemText primary="checkEnrollment" secondary="Selects enrollment from Enrollment using studentID & courseID. Returns enrollment as JSON."/></ListItem>
                         <ListItem><ListItemText primary="dropCourse" secondary="Deletes from Enrollment using studentID & courseID."/></ListItem>
                   </List>
 
