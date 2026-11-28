@@ -1,3 +1,4 @@
+
 import { isEmpty } from "@mui/material";
 import { makeStudent, makeInstructor,  makeCourse} from "./types.ts";
 import type {Student, Instructor, Course, Enrollment} from "./types.ts";
@@ -282,6 +283,7 @@ export async function deleteInstructor(instructor? : Instructor, firstName? : st
 }
 
 export async function selectInstructor(firstName? : string, lastName? : string, rank?: string, email? : string, department? : string, instructorID?: number) {
+
 
       if (instructorID != null) {
             const params = new URLSearchParams();
