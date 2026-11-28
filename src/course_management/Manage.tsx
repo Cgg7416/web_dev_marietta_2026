@@ -22,7 +22,8 @@ import {Dialog,
   ListItem,
   ListItemText} from "@mui/material";
   
-import dayjs, { Dayjs } from 'dayjs';
+import pkg from 'dayjs';
+const {Dayjs} = pkg;
 import Alert from '@mui/material/Alert';
 import QuestionMarkIcon from '@mui/icons-material/QuestionMark';
 
@@ -133,9 +134,11 @@ function Add_Course() {
     var submitted_instructorLastName = instructorLastName;
   }
 
+  const dayjs = new Dayjs();
+
   // React Use States
   const [semester, setSemester] = React.useState('');
-  const [courseYear, setCourseYear] = React.useState<Dayjs | null>(dayjs('2026'));
+  const [courseYear, setCourseYear] = React.useState<typeof dayjs | null>(dayjs.year(2026));
   const [coursePrefix, setCoursePrefix] = React.useState('');
   const [courseNumber, setCourseNumber] = React.useState(100);
   const [courseSection, setCourseSection] = React.useState('');
@@ -308,8 +311,8 @@ function Add_Course() {
                     value={courseYear}
                     views={['year']}
                     format="YYYY"
-                    minDate={dayjs("2026")}
-                    maxDate={dayjs("2032")}
+                    minDate={dayjs.year(2026)}
+                    maxDate={dayjs.year(2032)}
                     onChange={(newValue) => setCourseYear(newValue)}
                     slotProps={{desktopPaper:{sx:{maxHeight:"100px"}}}}/>
                 </LocalizationProvider>

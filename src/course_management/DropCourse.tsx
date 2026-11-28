@@ -25,7 +25,8 @@ import QuestionMarkIcon from '@mui/icons-material/QuestionMark';
 
 import type { SelectChangeEvent } from "@mui/material/Select";
 
-import dayjs, { Dayjs } from 'dayjs';
+import pkg from 'dayjs';
+const {Dayjs} = pkg;
 import { DemoContainer } from '@mui/x-date-pickers/internals/demo';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
@@ -37,8 +38,10 @@ import { validateDropForm } from "./DropCourseValidation";
 
 function DropCourse() {
 
-  const rollingMinDate = dayjs().add(0, 'month');
-  const rollingMaxDate = dayjs().add(6, 'year');
+  const dayjs = new Dayjs();
+
+  const rollingMinDate = dayjs.add(0, 'month');
+  const rollingMaxDate = dayjs.add(6, 'year');
 
   function MakeHelpButton() {
       return(
@@ -104,7 +107,7 @@ function DropCourse() {
 
   // Semester dropdown state
   const [semester, setSemester] = React.useState("");
-  const [courseYear, setCourseYear] = React.useState<Dayjs | null>(dayjs('2027'));
+  const [courseYear, setCourseYear] = React.useState<typeof dayjs | null>(dayjs.year(2027));
 
   // Handle semester selection
   const handleSemesterChange = (event: SelectChangeEvent) => {
