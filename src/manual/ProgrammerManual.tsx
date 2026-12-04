@@ -1,1066 +1,2594 @@
-import '../index.css';
-import React from 'react';
-import {Link, IconButton, List, ListItem, ListItemText, ListItemIcon, Box, Typography, Button, ButtonGroup, Accordion, Divider, AccordionSummary,AccordionDetails, Card, Tooltip, CardActions, CardContent} from "@mui/material";
+import "../index.css";
+
+import {
+  IconButton,
+  List,
+  ListItem,
+  ListItemText,
+  Typography,
+  Accordion,
+  Divider,
+  AccordionSummary,
+  AccordionDetails,
+  Card,
+  Tooltip,
+  CardContent,
+  Box
+} from "@mui/material";
+
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-import LinkIcon from '@mui/icons-material/Link';
+import LinkIcon from "@mui/icons-material/Link";
+
+import type { ReactNode } from "react";
+
+// Shared formatting
+
+const headingStyle = {
+  textAlign: "left",
+  mt: "2vh",
+  mb: "3vh"
+};
+
+const paragraphStyle = {
+  textAlign: "left",
+  mt: "1vh",
+  mb: "1vh"
+};
+
+type DocumentationItem = [string, string];
+
+// Main Programmer Manual
 
 export default function ProgrammerManual() {
-      return (
-            <>
-                  <Dependencies/>
-                  <Architecture/>
-                  <Forms/>
-                  <OtherFunctions/>
-            </>
-      )
+  return (
+    <>
+      <Dependencies />
+      <Architecture />
+      <Forms />
+      <OtherFunctions />
+      <Development />
+    </>
+  );
 }
 
-function DocumentationButton(documentation_link : string, tooltip: string) {
-      return(
-            <Tooltip title={tooltip}>
-                  <IconButton edge="end" aria-label={documentation_link} href={documentation_link}>
-                        <LinkIcon />
-                  </IconButton>
-            </Tooltip>
-      )
+// Reusable documentation link
+
+function DocumentationButton(
+  documentation_link: string,
+  tooltip: string
+) {
+  return (
+    <Tooltip title={tooltip}>
+      <IconButton
+        edge="end"
+        aria-label={tooltip}
+        href={documentation_link}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <LinkIcon />
+      </IconButton>
+    </Tooltip>
+  );
 }
+
+// Reusable section heading
+
+function SectionHeading({ title }: { title: string }) {
+  return (
+    <>
+      <Typography variant="h3" sx={headingStyle}>
+        {title}
+      </Typography>
+
+      <Divider />
+    </>
+  );
+}
+
+// Reusable documentation list
+
+function DocumentationList({
+  items
+}: {
+  items: DocumentationItem[];
+}) {
+  return (
+    <List>
+      {items.map(([primary, secondary], index) => (
+        <ListItem key={`${primary}-${index}`}>
+          <ListItemText
+            sx={{ textAlign: "left" }}
+            primary={primary}
+            secondary={secondary}
+          />
+        </ListItem>
+      ))}
+    </List>
+  );
+}
+
+// Reusable expandable documentation section
+
+function DocumentationAccordion({
+  title,
+  children
+}: {
+  title: string;
+  children: ReactNode;
+}) {
+  return (
+    <Accordion>
+      <AccordionSummary expandIcon={<ExpandMoreIcon />}>
+        <Typography variant="body1">
+          {title}
+        </Typography>
+      </AccordionSummary>
+
+      <AccordionDetails>
+        {children}
+      </AccordionDetails>
+    </Accordion>
+  );
+}
+
+// Reusable API documentation card
+
+function APICard({
+  name,
+  description,
+  inputs,
+  routes,
+  output
+}: {
+  name: string;
+  description: string;
+  inputs: DocumentationItem[];
+  routes: DocumentationItem[];
+  output?: string;
+}) {
+  return (
+    <>
+      <Card id={name}>
+        <CardContent>
+
+          <Typography variant="h5" sx={headingStyle}>
+            {name}
+          </Typography>
+
+          <Typography variant="body1" sx={paragraphStyle}>
+            {description}
+          </Typography>
+
+          <Typography variant="h6" sx={headingStyle}>
+            Inputs
+          </Typography>
+
+          <DocumentationList items={inputs} />
+
+          <Typography variant="h6" sx={headingStyle}>
+            Routes Used
+          </Typography>
+
+          <DocumentationList items={routes} />
+
+          {output && (
+            <>
+              <Typography variant="h6" sx={headingStyle}>
+                Output
+              </Typography>
+
+              <Typography
+                variant="body2"
+                sx={paragraphStyle}
+              >
+                {output}
+              </Typography>
+            </>
+          )}
+
+        </CardContent>
+      </Card>
+
+      <Divider sx={{ mt: "5vh" }} />
+    </>
+  );
+}
+
+// ======================================================
+// MAJOR DEPENDENCIES
+// ======================================================
 
 function Dependencies() {
-      return (
-            <>
-            <Typography variant="h3" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Major Dependencies</Typography>
-                  <List>
-                        
-                        <ListItem
-                              secondaryAction={DocumentationButton("https://react.dev/","View React Documentation")}
-                        >
-                              <ListItemText sx={{textAlign:"left"}} primary="React" secondary="React is a major web framework which lets you build user interfaces out of individual pieces called components. "/>
-                        </ListItem>
-                        
-                        <ListItem
-                              secondaryAction={DocumentationButton("https://vite.dev/","View Vite Documentation")}
-                        >
-                              <ListItemText sx={{textAlign:"left"}} primary="Vite" secondary="Vite is a library for testing in the browser with an on demand source file serving over native ESM and pre-bundling. MIT License."/>
-                        </ListItem>
 
-                        <ListItem
-                              secondaryAction={DocumentationButton("https://reactrouter.com/","View React Router Documentation")}
-                        >
-                              <ListItemText sx={{textAlign:"left"}} primary="React Router" secondary="React Router is one of the most popular routing solutions for the React framework."/>
-                        </ListItem>
+  const dependencies = [
+    {
+      name: "React",
+      description:
+        "React is a JavaScript library used to build user interfaces out of individual reusable pieces called components. React is used to create all pages, forms, tables, navigation elements, and help dialogs.",
+      url: "https://react.dev/"
+    },
+    {
+      name: "Vite",
+      description:
+        "Vite provides the development environment and production build tools for the React application. It supports native ESM, development middleware, and hot module replacement.",
+      url: "https://vite.dev/"
+    },
+    {
+      name: "React Router",
+      description:
+        "React Router provides client-side navigation between pages without requiring the entire website to reload. Routes are established within main.tsx.",
+      url: "https://reactrouter.com/"
+    },
+    {
+      name: "MUI Material",
+      description:
+        "Material UI provides reusable React components including TextFields, Buttons, Accordions, Cards, Tables, Dialogs, Alerts, and navigation components. It is also used to implement the application's dark-mode appearance.",
+      url: "https://mui.com/"
+    },
+    {
+      name: "Material UI Icons",
+      description:
+        "Provides icons used throughout the website, including the navigation menu, help buttons, documentation links, and expandable accordion indicators.",
+      url: "https://mui.com/material-ui/material-icons/"
+    },
+    {
+      name: "MUI X Date Pickers",
+      description:
+        "Provides the DatePicker component used on the Add Course page to select the year in which a course will be offered.",
+      url: "https://mui.com/x/react-date-pickers/"
+    },
+    {
+      name: "Base UI",
+      description:
+        "Base UI provides accessible React components and serves as the foundation for certain custom Material UI components, including the NumberField implementation.",
+      url: "https://base-ui.com/"
+    },
+    {
+      name: "DayJS",
+      description:
+        "DayJS is a lightweight JavaScript library for handling dates. It is used with Material UI's DatePicker and AdapterDayjs to manage course years.",
+      url: "https://day.js.org/"
+    },
+    {
+      name: "TypeScript",
+      description:
+        "TypeScript provides static typing for JavaScript. It is used throughout the frontend, validation functions, API functions, and backend to establish expected data structures and parameter types.",
+      url: "https://www.typescriptlang.org/"
+    },
+    {
+      name: "Node.js",
+      description:
+        "Node.js provides the JavaScript runtime used to execute the Express backend, initialize the database, and run the development server.",
+      url: "https://nodejs.org/"
+    },
+    {
+      name: "ExpressJS",
+      description:
+        "ExpressJS provides communication between the frontend and backend. It receives HTTP requests, executes database operations, and returns responses to the frontend.",
+      url: "https://expressjs.com/"
+    },
+    {
+      name: "ExpressJS Types",
+      description:
+        "Provides TypeScript definitions for ExpressJS, allowing request and response objects to be used with TypeScript.",
+      url: "https://www.npmjs.com/package/@types/express"
+    },
+    {
+      name: "SQLite 3",
+      description:
+        "SQLite provides persistent database storage for students, instructors, courses, and enrollment records. The database is accessed through the Express backend rather than directly through React.",
+      url: "https://sqlite.org/"
+    },
+    {
+      name: "SQLite3 Node.js Package",
+      description:
+        "Provides the connection between the Node.js backend and the SQLite database, allowing the backend to execute SQL statements and retrieve records.",
+      url: "https://www.npmjs.com/package/sqlite3"
+    },
+    {
+      name: "Fetch API",
+      description:
+        "The Fetch API is a built-in browser interface used to send HTTP requests to the Express backend. It is used to retrieve database records and submit changes. It does not require a separate npm installation.",
+      url: "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API"
+    },
+    {
+      name: "JSON",
+      description:
+        "JavaScript Object Notation is the data format used to transfer student, instructor, course, and enrollment information between the frontend and backend.",
+      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON"
+    }
+  ];
 
-                        <ListItem
-                              secondaryAction={DocumentationButton("https://mui.com/","View MUI Material Documentation")}
-                        >
-                              <ListItemText sx={{textAlign:"left"}} primary="MUI Material" secondary="Material is a library for React giving a basis for reactive UI. It is used by several major companies, including Amazon and Netflix."/>
-                        </ListItem>
+  return (
+    <>
+      <Typography variant="h3" sx={headingStyle}>
+        Major Dependencies
+      </Typography>
 
-                        <ListItem
-                              secondaryAction={DocumentationButton("https://base-ui.com/","View Base UI Documentation")}
-                        >
-                              <ListItemText sx={{textAlign:"left"}} primary="Base UI" secondary="Base UI is a comprehensive UI component library for building accessible user interfaces with React."/>
-                        </ListItem>
-
-                        <ListItem
-                              secondaryAction={DocumentationButton("https://www.dayjs.io/","View DayJS Documentation")}
-                        >
-                              <ListItemText sx={{textAlign:"left"}} primary="DayJS" secondary="DayJS is a lightweight framework for formatting dates. It is a dependency for Material UI's DatePicker component."/>
-                        </ListItem>
-
-                        <ListItem
-                              secondaryAction={DocumentationButton("https://expressjs.com/","View Express.js Documentation")}
-                        >
-                              <ListItemText sx={{textAlign:"left"}} primary="ExpressJS" secondary="ExpressJS provides a connection with the server to the frontend."/>
-
-                        </ListItem>
-
-                        <ListItem
-                              secondaryAction={DocumentationButton("https://www.npmjs.com/package/@types/express/v/5.0.0","View Express.js Types Documentation")}
-                        >
-                              <ListItemText sx={{textAlign:"left"}} primary="ExpressJS Types" secondary="ExpressJS types integrates ExpressJS with Typescript."/>
-
-                        </ListItem>
-
-                        <ListItem
-                              secondaryAction={DocumentationButton("https://sqlite.org/index.html","View SQLite 3 Documentation")}
-                        >
-                              <ListItemText sx={{textAlign:"left"}} primary="SQLite 3" secondary="SQLite provides a one file database for backend. "/>
-
-                        </ListItem>
-
-                  </List>
-            </>
-      )
+      <List>
+        {dependencies.map((dependency) => (
+          <ListItem
+            key={dependency.name}
+            secondaryAction={DocumentationButton(
+              dependency.url,
+              `View ${dependency.name} Documentation`
+            )}
+          >
+            <ListItemText
+              sx={{ textAlign: "left" }}
+              primary={dependency.name}
+              secondary={dependency.description}
+            />
+          </ListItem>
+        ))}
+      </List>
+    </>
+  );
 }
+
+// ======================================================
+// FILE SYSTEM STRUCTURE
+// ======================================================
 
 function Architecture() {
-      return (
-            <>
-                  <Typography variant="h3" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>File System Structure</Typography>
-                  <Divider></Divider>
+  return (
+    <>
+      <SectionHeading title="File System Structure" />
 
-                  <Accordion>
-                        <AccordionSummary expandIcon={<ExpandMoreIcon />} >
-                              <Typography variant="body1">dist</Typography>
-                        </AccordionSummary>
-                        <AccordionDetails>
-                              <Typography variant="body2" sx={{textAlign:"left"}}>
-                                    This folder is eventually used by vite to create a production build. 
-                                    It is not typically used in development, although methods exist for testing it. 
-                                    Our group has only used "npm run dev" in testing as we have not deployed a production build. 
-                              </Typography>
-                        </AccordionDetails>
-                  </Accordion>
-                  <Accordion>
-                        <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-                              <Typography variant="body1">node_modules</Typography>
-                        </AccordionSummary>
-                        <AccordionDetails>
-                              <Typography variant="body2" sx={{textAlign:"left"}}>
-                                    This folder contains all installed modules for the system. 
-                                    Some are installed as dependencies for the core libraries.  
-                                    The given npm i commands in the README will allow you to install all dependencies. 
-                                    Typically, you should not modify this folder.
-                              </Typography>
-                        </AccordionDetails>
-                  </Accordion>
-                  <Accordion>
-                        <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-                              <Typography variant="body1">public</Typography>
-                        </AccordionSummary>
-                        <AccordionDetails>
-                              <Typography variant="body2" sx={{textAlign:"left"}}>
-                                    This folder contains the assets displayed to the browser for use in the browser icon. 
-                                    It is not significantly used in the project and no code is contained. 
-                                    Replacing the icon can be done by replacing the existing file with another by the same name (or finding all references in the system and changing them). 
-                              </Typography>
-                        </AccordionDetails>
-                  </Accordion>
-                  <Accordion>
-                        <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-                              <Typography variant="body1">src</Typography>
-                        </AccordionSummary>
-                        <AccordionDetails>
-                              <Typography variant="body2" sx={{textAlign:"left", mt:"1vh",mb:"1vh"}}>
-                                    This folder contains all code used to control the build of the website and has several subdirectories. 
-                                    The "App.tsx" file is the default root of the Vite React configuration. 
-                                    This root has been changed to "main.tsx" so that the "App.tsx" file is preserved for those reviewing the system. 
-                                    The default "App.tsx" contains useful information about the Vite config. 
-                              </Typography>
-                              <Typography variant="body2" sx={{textAlign:"left", mt:"1vh",mb:"1vh"}}>
-                                    All pages are rendered as React Components, made accessible by using the React Router. 
-                                    This allows for a one-page website. 
-                                    All routes are defined in "main.tsx."
-                              </Typography>
-                              <Accordion>
-                                    <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-                                          <Typography variant="body1">Routes</Typography>
-                                    </AccordionSummary>
-                                    <AccordionDetails>
-                                          <Typography variant="body2" sx={{textAlign:"left", mb:"2vh"}}>
-                                                All routes are created in the "Routes" component found in "main.tsx" under the "App" function. 
-                                                They are then taken by the "Toolbar" component to be mapped across the toolbar. 
-                                                Only the "Help" route (leading to the manual on this page) is not included in this set of routes. 
-                                                Instead, the route to the manuals can be accessed using the button in the lower left, which is an independent component in the "App" function. 
-                                                The manual's route is "/manual."
-                                          </Typography>
-                                          <Divider></Divider>
-                                          <List>
-                                                <ListItem><ListItemText primary="Home" secondary="The root page which initially loads with the site. Accessed via the empty route."/></ListItem>
-                                                <ListItem><ListItemText primary="Students" secondary="The 'Register Student' page with the route /enroll_student."/></ListItem>
-                                                <ListItem><ListItemText primary="Instructors" secondary="The 'Add Instructor' page with the route /add_instructor."/></ListItem>
-                                                <ListItem><ListItemText primary="AddCourse" secondary="The 'Add Course' page with the route /add_course."/></ListItem>
-                                                <ListItem><ListItemText primary="RegisterCourse" secondary="The 'Register Course' with the route /register."/></ListItem>
-                                                <ListItem><ListItemText primary="DropCourse" secondary="The 'Drop Course' with route /drop."/></ListItem>
-                                          </List>
-                                    </AccordionDetails>
-                              </Accordion>
-                              <Typography variant="body2" sx={{textAlign:"left",mt:"2vh",mb:"2vh"}}>
-                                    Summaries of page functionalities can be found in the user manual, with further instructions on implementation in the "Forms & Related Functions" section of this manual.
-                              </Typography>
-                              <Typography variant="body1" sx={{mt:"3vh",textAlign:"left", mb:"1vh"}}>Files in Main Directory</Typography>
-                              <Divider></Divider>
-                              <List>
-                                    <ListItem><ListItemText primary="App.css" secondary="Default styling for MUI Material on the Vite default build."/></ListItem>
-                                    <ListItem><ListItemText primary="App.tsx" secondary="Default example app for Vite build. "/></ListItem>
-                                    <ListItem><ListItemText primary="ColorThemes.tsx" secondary="Establishes two color themes for light and dark mode. Not currently enabled on 'main.tsx' and alternative system currently in place. Light mode is currently not fully supported."/></ListItem>
-                                    <ListItem><ListItemText primary="Home.tsx" secondary="This page contains the main homepage displayed to the user upon first accessing the website. It has a short summary of features available on each page. The summaries are under Accordions, which expand when the user clicks on them."/></ListItem>
-                                    <ListItem><ListItemText primary="index.css" secondary="The backup css file implemented before any theme implementation was begun."/></ListItem>
-                                    <ListItem><ListItemText primary="main.tsx" secondary="Contains the site root, the router, and page objects that appear on every page. The router displays the page layout using React Router's 'route' method. The menubar is sticky and will scroll with the user. The footer and header (site name) are also contained within this file. The menu is a Toolbar component nested within an Appbar with dynamically created buttons for routing (see 'navigationlinks.map()' on line 161). When the screen size becomes small enough, the menubar becomes a hamburger which can be expanded."/></ListItem>
-                              </List>
+      <DocumentationAccordion title="dist">
+        <Typography variant="body2" sx={paragraphStyle}>
+          This folder is generated by Vite when a production
+          build is created. It contains the compiled
+          application and associated assets. It is not
+          typically modified during development.
+        </Typography>
+      </DocumentationAccordion>
 
-                              <Typography variant="body1" sx={{mt:"3vh",textAlign:"left", mb:"1vh"}}>Sub-Directories</Typography>
-                              <Divider sx={{mb:"1vh"}}></Divider>
-                              <Typography variant="body2" sx={{textAlign:"left", mb:"2vh", mt:"1vh"}}>
-                                    Additional pages can be found in the following directories. 
-                                    For all forms, further information on method syntax can be found in the <strong>Forms & Related Functions</strong> section.
-                              </Typography>
-                              <Accordion>
-                                    <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-                                          <Typography variant="body1">course_management</Typography>
-                                    </AccordionSummary>
-                                    <AccordionDetails>
-                                          <List>
-                                                <ListItem><ListItemText primary="AddCourse.tsx" secondary="Allows the user to create courses for the system. For Course Year, a DatePicker MUI Component is used. Contains React.useState() variables for dropdowns. Dynamically displays available class times based on what days the class is offered using a switch statement within the getClassTimes() function."/></ListItem>
-                                                <ListItem><ListItemText primary="AddCourseValidation.ts" secondary="Contains validation rules and implementation for 'AddCourse.tsx.' Validations are checked using Regular Expressions for Typescript. As Typescript automatically validates variable type, these functions do not check for type. The output is then sent to the 'AddCourse.tsx' page with the result (success or failure) displayed to the user."/></ListItem>
-                                                <ListItem><ListItemText primary="DropCourse.tsx" secondary="Allows the user to drop courses from a student's schedule by entering their information and the course information. For Course Year, a DatePicker MUI Component is used. See the file 'DropCourseValidation.ts' to see the full validation implementation."/></ListItem>
-                                                <ListItem><ListItemText primary="DropCourseValidation.ts" secondary="Contains validation rules and implementation for 'Drop Course.' For Course Year, a DatePicker MUI Component is used. Validations are performed using Regular Expressions. Result of validation is displayed to the user with an alert."/></ListItem>
-                                                <ListItem><ListItemText primary="Manage.tsx" secondary="Depreciated version of 'RegisterCourse.tsx' with full in-file validation implemented. It was the form used during the first stage of the project."/></ListItem>
-                                                <ListItem><ListItemText primary="RegisterCourse.tsx" secondary="Allows the user to register a student for courses. For Course Year, a DatePicker MUI Component is used. Contains React.useState() variables for dropdowns. Validation rules imported from 'RegisterCourseValidation.ts.'"/></ListItem>
-                                                <ListItem><ListItemText primary="RegisterCourseValidation.ts" secondary="Contains validation function for 'RegisterCourse.tsx.' Uses Typescript Regular Expressions for validation rules. Result is displayed to the user with an alert."/></ListItem>
-                                          </List>
-                                    </AccordionDetails>
-                              </Accordion>
-                              <Accordion>
-                                    <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-                                          <Typography variant="body1">manual</Typography>
-                                    </AccordionSummary>
-                                    <AccordionDetails>
-                                          <List>
-                                                <ListItem><ListItemText primary="Manual.tsx" secondary="Contains the main Manual component and the switch statement for the User and Programmer Manuals."/></ListItem>
-                                                <ListItem><ListItemText primary="ProgrammerManual.tsx" secondary="Contains the Programmer Manual with sections frequently using Accordions (expandable boxes) to condense information. Broken into the sections 'Major Dependencies,' containing a list of library dependencies; 'File System Structure,' explaining the contents of each file on the website; 'Forms & Related Functions,' explaining the structure of each form on the website including validation rules; and 'Other Functionalities,' covering everything which does not fit into the other categories."/></ListItem>
-                                                <ListItem><ListItemText primary="" secondary="Contains the User Manual with sections frequently using Accordions (expandable boxes) to condense information. Broken down into the sections 'Student FAQ;' 'Administrator FAQ;' 'How To Guides,' which explain how to execute certain functions (much of this information can also be found in information popups on each page); and 'Page Summaries,' containing a short summary of the purpose of each page."/></ListItem>
-                                          </List>
-                                    </AccordionDetails>
-                              </Accordion>
-                              <Accordion>
-                                    <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-                                          <Typography variant="body1">mui_material_components</Typography>
-                                    </AccordionSummary>
-                                    <AccordionDetails>
-                                          <List>
-                                                <ListItem>
-                                                      <ListItemText primary="NumberField.tsx" secondary="Contains the MUI material NumberField component. The library requires you to include this code within any codebase using the function as it is primarily pulled from the Base UI Library."/>
-                                                </ListItem>
-                                          </List>
-                                    </AccordionDetails>
-                              </Accordion>
-                              <Accordion>
-                                    <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-                                          <Typography variant="body1">user_management</Typography>
-                                    </AccordionSummary>
-                                    <AccordionDetails>
-                                          <List>
-                                                <ListItem>
-                                                      <ListItemText primary="Instructors.tsx" secondary="Allows users to add new instructors to the system. Implemented using a form with React.useState() variables to store dropdown values. Other validation rules are handled using a function imported from 'InstructorsValidation.ts.'"/>
-                                                </ListItem>
-                                                <ListItem>
-                                                      <ListItemText primary="InstructorsValidation.ts" secondary="Contains the validation rules and their implementation for the Instructors form. Uses Regular Expressions to check adherence to rules set."/>
-                                                </ListItem>
-                                                <ListItem>
-                                                      <ListItemText primary="Students.tsx" secondary="Allows users to add new students to the system. Implemented using React.useState() variables for dropdown values. Validation rules are found in 'StudentsValidation.ts.'"/>
-                                                </ListItem>
-                                                <ListItem>
-                                                      <ListItemText primary="StudentsValidation.tsx" secondary="Contains validation rules and implementation for 'Students.tsx.' Uses Regular Expressions to check values."/>
-                                                </ListItem>
-                                          </List>
-                                    </AccordionDetails>
-                              </Accordion>
-                        </AccordionDetails>
-                  </Accordion>
-                  <Accordion>
-                        <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-                              <Typography variant="body1">Other</Typography>
-                        </AccordionSummary>
-                        <AccordionDetails>
-                              <Typography variant="body2" sx={{textAlign:"left"}}>
-                                    Most website content modified from the base vite config (<Link href="https://vite.dev/guide/">see documentation</Link>) is found inside the src directory. 
-                                    The index.html file, which serves the React root, has been left unmodified. 
-                                    README.md includes the initial vite documentation with a full list of dependencies (from npm ls). 
-                                    All other files in this section are config files. 
-                                    eslint.config.js sets up the linter we have used for development. 
-                                    vite.config.ts sets up the vite compiler. 
-                              </Typography>
-                              <Accordion>
-                                    <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-                                          <Typography variant="body1">JSON files</Typography>
-                                    </AccordionSummary>
-                                    <AccordionDetails>
-                                          <List>
-                                                <ListItem>
-                                                      <ListItemText primary="package-lock.json" secondary="Establishes dependencies including specific versions for modules. If you encounter errors when attempting to modify the website from non-existent modules, check that your version aligns with the versions used in development."/>
-                                                </ListItem>
-                                                <ListItem>
-                                                      <ListItemText primary="package.json" secondary="Lists all modules used and their versions. Simplified compared to package-lock.json."/>
-                                                </ListItem>
-                                                <ListItem>
-                                                      <ListItemText primary="tsconfig.app.json" secondary="Configures Typescript instance for app, including linting settings. Note that 'No Unused Locals' is false, allowing for functions and variables to be declared without checking if they have been used. All parameters, however, must be used due to the setting under 'No Unused Parameters.'"/>
-                                                </ListItem>
-                                                <ListItem>
-                                                      <ListItemText primary="tsconfig.json" secondary="Serves as base configuration for Typescript built, linking to tsconfig.app.json and the associated tsconfig.node.json."/>
-                                                </ListItem>
-                                                <ListItem>
-                                                      <ListItemText primary="tsconfig.node.json" secondary="Establishes node tsconfig for the website."/>
-                                                </ListItem>
-                                                <ListItem>
-                                                      <ListItemText primary="vite.config.ts" secondary="Configures the vite instance."/>
-                                                </ListItem>
-                                          </List>
-                                    </AccordionDetails>
-                              </Accordion>
-                        </AccordionDetails>
-                  </Accordion>
-            </>
-      )
+      <DocumentationAccordion title="node_modules">
+        <Typography variant="body2" sx={paragraphStyle}>
+          This folder contains the installed modules and
+          dependencies required by the application. Running
+          npm install from the main project directory
+          installs the dependencies listed in package.json.
+          This folder should not be manually modified.
+        </Typography>
+      </DocumentationAccordion>
+
+      <DocumentationAccordion title="public">
+        <Typography variant="body2" sx={paragraphStyle}>
+          This folder contains static assets that can be
+          accessed by the browser, including the website
+          icon and any additional public resources.
+        </Typography>
+      </DocumentationAccordion>
+
+      <DocumentationAccordion title="src">
+
+        <Typography variant="body2" sx={paragraphStyle}>
+          This folder contains the primary frontend code
+          used to create the Course Registration System.
+          All pages are implemented as React components
+          using TypeScript and Material UI.
+        </Typography>
+
+        <Typography variant="body2" sx={paragraphStyle}>
+          The default App.tsx file from the Vite
+          configuration is preserved for reference.
+          The application's primary layout, navigation,
+          routing, and theme are established in main.tsx.
+        </Typography>
+
+        <Typography variant="body2" sx={paragraphStyle}>
+          The application operates as a single-page
+          website. React Router changes the displayed
+          component based on the current route without
+          requiring a complete page reload.
+        </Typography>
+
+        <DocumentationAccordion title="Routes">
+
+          <Typography variant="body2" sx={paragraphStyle}>
+            All primary routes are established within
+            main.tsx. Navigation buttons allow the user
+            to move between the available pages.
+            On smaller screens, navigation is displayed
+            using an expandable hamburger menu.
+          </Typography>
+
+          <DocumentationList
+            items={[
+              [
+                "Home — /",
+                "The root page which initially loads when the user accesses the website."
+              ],
+              [
+                "Enroll Student — /enroll_student",
+                "Allows the user to add a new student to the SQLite database."
+              ],
+              [
+                "Add Instructor — /add_instructor",
+                "Allows the user to add a new instructor to the SQLite database."
+              ],
+              [
+                "Add Course — /add_course",
+                "Allows the user to create a course and associate it with an existing instructor."
+              ],
+              [
+                "Register Course — /register_course",
+                "Allows an existing student to register for an available course."
+              ],
+              [
+                "Drop Course — /drop_course",
+                "Allows an existing student to drop a course for which they are registered."
+              ],
+              [
+                "View Courses — /view_courses",
+                "Displays courses associated with a selected student or instructor."
+              ],
+              [
+                "View Students — /view_students",
+                "Displays students registered for a selected course or semester."
+              ],
+              [
+                "Manual — /manual",
+                "Provides access to the User Manual and Programmer Manual."
+              ]
+            ]}
+          />
+
+          <Typography variant="body2" sx={paragraphStyle}>
+            The previous management routes may also be
+            retained for compatibility with existing
+            management pages.
+          </Typography>
+
+          <DocumentationList
+            items={[
+              [
+                "/student_management",
+                "Existing student management page."
+              ],
+              [
+                "/instructor_management",
+                "Existing instructor management page."
+              ],
+              [
+                "/course_management",
+                "Existing course management page."
+              ]
+            ]}
+          />
+
+        </DocumentationAccordion>
+
+        <Typography variant="body1" sx={headingStyle}>
+          Files in Main Directory
+        </Typography>
+
+        <Divider />
+
+        <DocumentationList
+          items={[
+            [
+              "App.css",
+              "Default styling associated with the original Vite React application."
+            ],
+            [
+              "App.tsx",
+              "Default example application provided by Vite. Preserved for reference."
+            ],
+            [
+              "ColorThemes.tsx",
+              "Contains previously established color theme definitions. The active dark-mode theme is established in main.tsx."
+            ],
+            [
+              "Home.tsx",
+              "Contains the main homepage and summaries of the application's available functionality."
+            ],
+            [
+              "index.css",
+              "Contains global CSS styling applied throughout the application."
+            ],
+            [
+              "main.tsx",
+              "Contains the application layout, React Router routes, navigation menu, dark-mode theme, header, footer, and Help button."
+            ],
+            [
+              "api.ts",
+              "Contains reusable functions used by the frontend to communicate with the Express backend. Handles HTTP requests, database insertions, record retrieval, enrollment checks, and database responses."
+            ],
+            [
+              "types.ts",
+              "Contains TypeScript data structures and helper functions representing students, instructors, and courses. Includes object creation functions such as makeStudent, makeInstructor, and makeCourse."
+            ]
+          ]}
+        />
+
+        <Typography variant="body1" sx={headingStyle}>
+          Sub-Directories
+        </Typography>
+
+        <Divider sx={{ mb: "1vh" }} />
+
+        <Typography variant="body2" sx={paragraphStyle}>
+          Additional pages and supporting functions are
+          organized into the following directories.
+          Further information about validation and API
+          communication can be found in the Forms &
+          Related Functions and Other Functionalities
+          sections of this manual.
+        </Typography>
+
+        <DocumentationAccordion title="course_management">
+
+          <DocumentationList
+            items={[
+              [
+                "AddCourse.tsx",
+                "Allows users to create courses in the SQLite database. Uses a DatePicker for the course year, controlled dropdowns for semester and class times, instructor lookup, validation, and database confirmation messages."
+              ],
+              [
+                "AddCourseValidation.ts",
+                "Contains the validation rules for the Add Course form. Also provides getClassTimes(), which determines the available class times based on the selected days."
+              ],
+              [
+                "RegisterCourse.tsx",
+                "Retrieves existing students and courses from the database. Displays database-driven dropdowns and information about the selected student and course. Calls enrollStudent() to register the student."
+              ],
+              [
+                "RegisterCourseValidation.ts",
+                "Validates that a student and course have been selected and that their database IDs are valid positive integers."
+              ],
+              [
+                "DropCourse.tsx",
+                "Retrieves existing students and dynamically retrieves the courses associated with the selected student. Calls dropCourse() to remove the selected enrollment and refreshes the registered course list."
+              ],
+              [
+                "DropCourseValidation.ts",
+                "Validates the selected studentID and courseID before an enrollment is removed."
+              ],
+              [
+                "ViewCourses.tsx",
+                "Provides student and instructor viewing modes. Retrieves the courses associated with the selected individual and displays the results in a Material UI table."
+              ],
+              [
+                "Manage.tsx",
+                "Legacy course management form from an earlier stage of development. Superseded by the dedicated course management pages."
+              ]
+            ]}
+          />
+
+        </DocumentationAccordion>
+
+        <DocumentationAccordion title="user_management">
+
+          <DocumentationList
+            items={[
+              [
+                "Students.tsx",
+                "Allows users to add new students to the SQLite database. Uses form validation, React state, the addStudent() API function, and database confirmation messages."
+              ],
+              [
+                "StudentsValidation.ts",
+                "Contains validation rules for student names, class year, major, and email address. Returns validation errors or validated student information."
+              ],
+              [
+                "Instructors.tsx",
+                "Allows users to add new instructors to the SQLite database. Uses form validation, instructor rank selection, and the addInstructor() API function."
+              ],
+              [
+                "InstructorsValidation.ts",
+                "Contains validation rules for instructor names, department, rank, and email address."
+              ],
+              [
+                "ViewStudents.tsx",
+                "Provides course and semester viewing modes. Retrieves student enrollment information from the database and displays the results in a Material UI table."
+              ]
+            ]}
+          />
+
+        </DocumentationAccordion>
+
+        <DocumentationAccordion title="main_pages">
+
+          <DocumentationList
+            items={[
+              [
+                "ManageCourses.tsx",
+                "Existing course management navigation page."
+              ],
+              [
+                "ViewStudents.tsx",
+                "Existing student management navigation component. This is separate from the database-driven ViewStudents.tsx located in user_management."
+              ],
+              [
+                "ViewInstructors.tsx",
+                "Existing instructor management navigation component."
+              ]
+            ]}
+          />
+
+        </DocumentationAccordion>
+
+        <DocumentationAccordion title="manual">
+
+          <DocumentationList
+            items={[
+              [
+                "Manual.tsx",
+                "Contains the main Manual component and allows the user to switch between the User Manual and Programmer Manual."
+              ],
+              [
+                "ProgrammerManual.tsx",
+                "Contains technical documentation covering dependencies, file system structure, validation rules, frontend functionality, API functions, backend routes, and development instructions."
+              ],
+              [
+                "UserManual.tsx",
+                "Contains documentation intended for users of the application, including frequently asked questions, how-to guides, and page summaries."
+              ]
+            ]}
+          />
+
+        </DocumentationAccordion>
+
+        <DocumentationAccordion title="mui_material_components">
+
+          <DocumentationList
+            items={[
+              [
+                "NumberField.tsx",
+                "Contains the custom Material UI NumberField component based on Base UI functionality."
+              ]
+            ]}
+          />
+
+        </DocumentationAccordion>
+
+      </DocumentationAccordion>
+
+      <DocumentationAccordion title="backend">
+
+        <Typography variant="body2" sx={paragraphStyle}>
+          This directory contains the backend implementation
+          responsible for receiving HTTP requests and
+          communicating with the SQLite database.
+          The frontend does not directly execute SQL.
+        </Typography>
+
+        <DocumentationList
+          items={[
+            [
+              "serverDev.ts",
+              "Creates the Express development server, initializes the database, establishes API endpoints, processes HTTP requests, and serves the React application through Vite middleware."
+            ],
+            [
+              "databaseInitialization.ts",
+              "Establishes the SQLite database connection and initializes the database structure required by the application."
+            ],
+            [
+              "SQLite Database",
+              "Provides persistent storage for student, instructor, course, and enrollment information."
+            ]
+          ]}
+        />
+
+        <DocumentationAccordion title="Database Tables">
+
+          <DocumentationList
+            items={[
+              [
+                "Student",
+                "Stores StudentID, StudentFirstName, StudentLastName, ClassYear, StudentEmail, and StudentMajor."
+              ],
+              [
+                "Instructor",
+                "Stores InstructorID, InstructorFirstName, InstructorLastName, InstructorRank, InstructorEmail, and InstructorDepartment."
+              ],
+              [
+                "Course",
+                "Stores CourseID, Semester, Year, CoursePrefix, CourseNumber, CourseSection, CourseName, Room, DaysOffered, TimeOffered, CreditHours, InstructorID, and EnrollmentCap."
+              ],
+              [
+                "Enrollment",
+                "Associates StudentID with CourseID to represent a student's registration in a course."
+              ]
+            ]}
+          />
+
+        </DocumentationAccordion>
+
+      </DocumentationAccordion>
+
+      <DocumentationAccordion title="Other">
+
+        <Typography variant="body2" sx={paragraphStyle}>
+          The remaining files in the main project directory
+          are primarily used for application configuration,
+          dependency management, development, and
+          documentation.
+        </Typography>
+
+        <DocumentationList
+          items={[
+            [
+              "index.html",
+              "Provides the HTML entry point used to display the React application."
+            ],
+            [
+              "README.md",
+              "Contains project information and development instructions."
+            ],
+            [
+              "eslint.config.js",
+              "Configures ESLint rules used to identify potential code problems."
+            ],
+            [
+              "vite.config.ts",
+              "Configures Vite and the React development environment."
+            ]
+          ]}
+        />
+
+        <DocumentationAccordion title="JSON Files">
+
+          <DocumentationList
+            items={[
+              [
+                "package.json",
+                "Contains project information, npm scripts, dependencies, and development dependencies."
+              ],
+              [
+                "package-lock.json",
+                "Records the specific versions of installed packages and their dependencies."
+              ],
+              [
+                "tsconfig.app.json",
+                "Configures TypeScript for the frontend application."
+              ],
+              [
+                "tsconfig.json",
+                "Provides the main TypeScript configuration and references associated configuration files."
+              ],
+              [
+                "tsconfig.node.json",
+                "Configures TypeScript for Node.js-related project files."
+              ]
+            ]}
+          />
+
+        </DocumentationAccordion>
+
+      </DocumentationAccordion>
+
+    </>
+  );
 }
+
+// ======================================================
+// FORMS & RELATED FUNCTIONS
+// ======================================================
 
 function Forms() {
-      return (
-            <>
-                  <Typography variant="h3" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Forms & Related Functions</Typography>
-                  <Divider></Divider>
 
-                  <Accordion>
-                        <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-                              <Typography variant="body1">Register Student Form</Typography>
-                        </AccordionSummary>
-                        <AccordionDetails>
-                              <Typography variant="body1" sx={{textAlign:"left"}}>This form can be found on the Register Student page and contains the fields below. Validation rules in the form of Regular Expressions (RegEx) are shown below the field name.</Typography>
-                              <List>
-                                    <ListItem><ListItemText primary="Student First Name" secondary="Required. String, limited characters. RegEx: /^[A-Za-z '-]+$/"/></ListItem>
-                                    <ListItem><ListItemText primary="Student Last Name" secondary="Required. String, limited characters. RegEx: /^[A-Za-z '-]+$/"/></ListItem>
-                                    <ListItem><ListItemText primary="Class Year" secondary="Has default. No RegEx, uses select list to prevent unwanted values"/></ListItem>
-                                    <ListItem><ListItemText primary="Student Major" secondary="No RegEx. No validation rules currently implemented."/></ListItem>
-                                    <ListItem><ListItemText primary="Student Email Address" secondary="Required. String, limited characters & format. RegEx: /^[A-Za-z]{2,3}[0-9]{3}@marietta\.edu$/"/></ListItem>
-                              </List>
-                        </AccordionDetails>
-                  </Accordion>
-                  <Accordion>
-                        <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-                              <Typography variant="body1">Add Instructor Form</Typography>
-                        </AccordionSummary>
-                        <AccordionDetails>
-                              <Typography variant="body1" sx={{textAlign:"left"}}>This form can be found on the Add Instructor page and contains the fields below. Validation rules in the form of Regular Expressions (RegEx) are shown below the field name.</Typography>
-                              <List>
-                                    <ListItem><ListItemText primary="Instructor First Name" secondary="Required. String, limited characters. RegEx: /^[A-Za-z '-]+$/"/></ListItem>
-                                    <ListItem><ListItemText primary="Instructor Last Name" secondary="Required. String, limited characters. RegEx: /^[A-Za-z '-]+$/"/></ListItem>
-                                    <ListItem><ListItemText primary="Instructor Department" secondary="No RegEx. No validation rules currently implemented."/></ListItem>
-                                    <ListItem><ListItemText primary="Instructor Rank" secondary="Has default. No RegEx, uses select list to prevent unwanted values."/></ListItem>
-                                    <ListItem><ListItemText primary="Instructor Email" secondary="Required. String, limited characters & format. RegEx: /^[A-Za-z]{2,3}[0-9]{3}@marietta\.edu$/"/></ListItem>
-                              </List>
-                        </AccordionDetails>
-                  </Accordion>
-                  <Accordion>
-                        <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-                              <Typography variant="body1">Add Course Form</Typography>
-                        </AccordionSummary>
-                        <AccordionDetails>
-                              <Typography variant="body1" sx={{textAlign:"left"}}>This form can be found on the Add Course page and contains the fields below. Validation rules in the form of Regular Expressions (RegEx) are shown below the field name.</Typography>
-                              <List>
-                                    <ListItem><ListItemText primary="Semester" secondary="Has default. No RegEx, uses select list to prevent unwanted values."/></ListItem>
-                                    <ListItem><ListItemText primary="Course Year" secondary="Has default. No RegEx, uses datepicker (MUI) to prevent unwanted values."/></ListItem>
-                                    <ListItem><ListItemText primary="Course Prefix" secondary="Required. String, limited characters & format. RegEx: /^[A-Z]{3,4}$/"/></ListItem>
-                                    <ListItem><ListItemText primary="Course Number" secondary="Required. Number, limited range. RegEx: /^\d{3}$/"/></ListItem>
-                                    <ListItem><ListItemText primary="Course Section" secondary="Required. String (numeric), limited range. RegEx: /^\d{2}$/"/></ListItem>
-                                    <ListItem><ListItemText primary="Course Name" secondary="No RegEx. No validation rules currently implemented."/></ListItem>
-                                    <ListItem><ListItemText primary="Room" secondary="String, limited characters. RegEx: /^[A-Za-z' ]+\s+\d{2,3}[A-Za-z]?$/"/></ListItem>
-                                    <ListItem><ListItemText primary="Days Offered" secondary="Has default. No RegEx, uses select list to prevent unwanted values"/></ListItem>
-                                    <ListItem><ListItemText primary="Class Time" secondary="Shows default after 'Days Offered' has value selected. No RegEx, uses select list to prevent unwanted values. Conditional display of values based on current value of 'Days Offered.'"/></ListItem>
-                                    <ListItem><ListItemText primary="Credit Hours" secondary="Required. Number, limited range. RegEx: /^\d+(\.\d+)?$/"/></ListItem>
-                                    <ListItem><ListItemText primary="Instructor First Name" secondary="Required. String, limited characters. RegEx: /^[A-Za-z '-]+$/"/></ListItem>
-                                    <ListItem><ListItemText primary="Instructor Last Name" secondary="Required. String, limited characters. RegEx: /^[A-Za-z '-]+$/"/></ListItem>
-                                    <ListItem><ListItemText primary="Enrollment Cap" secondary="Required. Number, limited range. RegEx: /^\d{2}$/"/></ListItem>
-                              </List>
-                        </AccordionDetails>
-                  </Accordion>
-                  <Accordion>
-                        <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-                              <Typography variant="body1">Register Course Form</Typography>
-                        </AccordionSummary>
-                        <AccordionDetails>
-                              <Typography variant="body1" sx={{textAlign:"left"}}>This form can be found on the Register Course page and contains the fields below. Validation rules in the form of Regular Expressions (RegEx) are shown below the field name.</Typography>
-                              <List>
-                                    <ListItem><ListItemText primary="Instructor First Name" secondary="Required. String, limited characters. RegEx: /^[A-Za-z '-]+$/"/></ListItem>
-                                    <ListItem><ListItemText primary="Instructor Last Name" secondary="Required. String, limited characters. RegEx: /^[A-Za-z '-]+$/"/></ListItem>
-                                    <ListItem><ListItemText primary="Semester" secondary="Has default. No RegEx, uses select list to prevent unwanted input."/></ListItem>
-                                    <ListItem><ListItemText primary="Course Year" secondary="Has default. No RegEx, uses datepicker (MUI) to prevent unwanted values."/></ListItem>
-                                    <ListItem><ListItemText primary="Course Prefix" secondary="Required. String, limited characters & format. RegEx: /^[A-Z]{3,4}$/"/></ListItem>
-                                    <ListItem><ListItemText primary="Course Number" secondary="Required. Number, limited range. RegEx: /^\d{3}$/"/></ListItem>
-                                    <ListItem><ListItemText primary="Course Section" secondary="Required. Number, limited range. RegEx: /^\d{2}$/"/></ListItem>
-                              </List>
-                        </AccordionDetails>
-                  </Accordion>
-                  <Accordion>
-                        <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-                              <Typography variant="body1">Drop Course Form</Typography>
-                        </AccordionSummary>
-                        <AccordionDetails>
-                              <Typography variant="body1" sx={{textAlign:"left"}}>This form can be found on the Drop Course page and contains the fields below. Validation rules in the form of Regular Expressions (RegEx) are shown below the field name.</Typography>
-                              <List>
-                                    <ListItem><ListItemText primary="Student First Name" secondary="Required. String, limited characters. RegEx: /^[A-Za-z '-]+$/"/></ListItem>
-                                    <ListItem><ListItemText primary="Student Last Name" secondary="Required. String, limited characters. RegEx: /^[A-Za-z '-]+$/"/></ListItem>
-                                    <ListItem><ListItemText primary="Semester" secondary="Has default. No RegEx, uses select list to prevent unwanted input."/></ListItem>
-                                    <ListItem><ListItemText primary="Course Year" secondary="Has default. No RegEx, uses datepicker (MUI) to prevent unwanted values."/></ListItem>
-                                    <ListItem><ListItemText primary="Course Prefix" secondary="Required. String, limited characters & format. RegEx: /^[A-Z]{3,4}$/"/></ListItem>
-                                    <ListItem><ListItemText primary="Course Number" secondary="Required. Number, limited range. RegEx: /^\d{3}$/"/></ListItem>
-                                    <ListItem><ListItemText primary="Course Section" secondary="Required. Number, limited range. RegEx: /^\d{2}$/"/></ListItem>
-                              </List>
-                        </AccordionDetails>
-                  </Accordion>
-            </>
-      )
+  const nameRegex = "/^[A-Za-z '-]+$/";
+
+  const emailRegex =
+    "/^[A-Za-z]{2,3}[0-9]{3}@marietta\\.edu$/";
+
+  return (
+    <>
+      <SectionHeading title="Forms & Related Functions" />
+
+      <DocumentationAccordion title="General Form Implementation">
+
+        <Typography variant="body2" sx={paragraphStyle}>
+          Forms are implemented using React and Material UI.
+          Validation functions are stored in separate
+          TypeScript files to separate validation logic
+          from the user interface.
+        </Typography>
+
+        <DocumentationList
+          items={[
+            [
+              "React.useState()",
+              "Stores selected values, database records, loading indicators, submission status, and confirmation messages."
+            ],
+            [
+              "React.useEffect()",
+              "Retrieves database records when pages requiring database-driven dropdowns initially load."
+            ],
+            [
+              "FormData",
+              "Retrieves submitted values using the name attributes associated with form fields."
+            ],
+            [
+              "handleSubmit()",
+              "Prevents the default browser form submission, validates the submitted information, and initiates the appropriate API operation."
+            ],
+            [
+              "Validation Functions",
+              "Return an object indicating whether validation was successful. Invalid submissions contain an array of error messages."
+            ],
+            [
+              "Alert",
+              "Displays validation errors, database errors, warnings, and successful confirmation messages within the page."
+            ],
+            [
+              "CircularProgress",
+              "Displays a loading indicator while database information is being retrieved."
+            ],
+            [
+              "Disabled Controls",
+              "Prevent additional submissions or changes to selected records while a database operation is being performed."
+            ],
+            [
+              "Help Dialog",
+              "Provides field-specific instructions and explanations of each page's functionality."
+            ]
+          ]}
+        />
+
+      </DocumentationAccordion>
+
+      <DocumentationAccordion title="Enroll Student Form">
+
+        <Typography variant="body1" sx={paragraphStyle}>
+          This form is located in Students.tsx and uses
+          StudentsValidation.ts to validate the submitted
+          information before inserting a new student
+          into the database.
+        </Typography>
+
+        <DocumentationList
+          items={[
+            [
+              "Student First Name",
+              `Required. String, limited characters. RegEx: ${nameRegex}`
+            ],
+            [
+              "Student Last Name",
+              `Required. String, limited characters. RegEx: ${nameRegex}`
+            ],
+            [
+              "Class Year",
+              "Required. Dropdown selection containing Freshman, Sophomore, Junior, and Senior. Defaults to Freshman."
+            ],
+            [
+              "Student Major",
+              `Optional. When provided, must contain valid alphabetic characters, spaces, apostrophes, or hyphens. RegEx: ${nameRegex}`
+            ],
+            [
+              "Student Email Address",
+              `Required. Must contain two or three letters followed by three digits and @marietta.edu. RegEx: ${emailRegex}`
+            ]
+          ]}
+        />
+
+        <Typography variant="h6" sx={headingStyle}>
+          Database Implementation
+        </Typography>
+
+        <DocumentationList
+          items={[
+            [
+              "validateStudentForm()",
+              "Validates the submitted student information before a database request is made."
+            ],
+            [
+              "addStudent()",
+              "Sends validated student information to the backend through api.ts."
+            ],
+            [
+              "Database Insertion",
+              "Uses insertStudentwMajor or insertStudentwoMajor depending on whether a major was provided."
+            ],
+            [
+              "Confirmation",
+              "Displays the student's submitted information after the backend reports a successful insertion."
+            ],
+            [
+              "Form Reset",
+              "Clears the form and restores the default class year after a successful submission."
+            ]
+          ]}
+        />
+
+      </DocumentationAccordion>
+
+      <DocumentationAccordion title="Add Instructor Form">
+
+        <Typography variant="body1" sx={paragraphStyle}>
+          This form is located in Instructors.tsx and uses
+          InstructorsValidation.ts to validate instructor
+          information before submitting it to the database.
+        </Typography>
+
+        <DocumentationList
+          items={[
+            [
+              "Instructor First Name",
+              `Required. String, limited characters. RegEx: ${nameRegex}`
+            ],
+            [
+              "Instructor Last Name",
+              `Required. String, limited characters. RegEx: ${nameRegex}`
+            ],
+            [
+              "Instructor Department",
+              `Optional. When provided, must contain valid alphabetic characters, spaces, apostrophes, or hyphens. RegEx: ${nameRegex}`
+            ],
+            [
+              "Instructor Rank",
+              "Required. Dropdown containing Instructor, Assistant Professor, Associate Professor, and Professor."
+            ],
+            [
+              "Instructor Email",
+              `Required. Must follow the Marietta College email format. RegEx: ${emailRegex}`
+            ]
+          ]}
+        />
+
+        <Typography variant="h6" sx={headingStyle}>
+          Database Implementation
+        </Typography>
+
+        <DocumentationList
+          items={[
+            [
+              "Instructor Validation",
+              "Validates all required fields and optional department information."
+            ],
+            [
+              "addInstructor()",
+              "Submits validated instructor information using the shared API functions."
+            ],
+            [
+              "Database Insertion",
+              "Uses insertIntoInstructorwDepartment or insertIntoInstructorwoDepartment depending on whether a department was provided."
+            ],
+            [
+              "Confirmation",
+              "Displays instructor information after the backend reports a successful insertion."
+            ],
+            [
+              "Form Reset",
+              "Clears the form and restores the default instructor rank."
+            ]
+          ]}
+        />
+
+      </DocumentationAccordion>
+
+      <DocumentationAccordion title="Add Course Form">
+
+        <Typography variant="body1" sx={paragraphStyle}>
+          This form is located in AddCourse.tsx and uses
+          AddCourseValidation.ts to validate course
+          information. Courses are associated with an
+          instructor already stored in the database.
+        </Typography>
+
+        <DocumentationList
+          items={[
+            [
+              "Semester",
+              "Required. Dropdown containing Spring, Summer, and Fall."
+            ],
+            [
+              "Course Year",
+              "Required. Uses a Material UI DatePicker. The year must be within the current year and six years into the future."
+            ],
+            [
+              "Course Prefix",
+              "Required. Three or four uppercase letters. RegEx: /^[A-Z]{3,4}$/"
+            ],
+            [
+              "Course Number",
+              "Required. Three-digit number between 100 and 499. RegEx: /^\\d{3}$/"
+            ],
+            [
+              "Course Section",
+              "Required. Exactly two numeric digits. RegEx: /^\\d{2}$/"
+            ],
+            [
+              "Course Name",
+              "Optional. Allows letters, numbers, spaces, apostrophes, and hyphens."
+            ],
+            [
+              "Room",
+              "Optional. Building name followed by a two- or three-digit room number and an optional letter. RegEx: /^[A-Za-z' ]+\\s+\\d{2,3}[A-Za-z]?$/"
+            ],
+            [
+              "Days Offered",
+              "Required. Available selections include MWF, MW, TR, Monday, Tuesday, Wednesday, and Thursday."
+            ],
+            [
+              "Class Time",
+              "Required. Available class times are determined by the selected days offered."
+            ],
+            [
+              "Credit Hours",
+              "Required. Numeric value between 0 and 4, including decimal values. RegEx: /^\\d+(\\.\\d+)?$/"
+            ],
+            [
+              "Instructor First Name",
+              `Required. String, limited characters. RegEx: ${nameRegex}`
+            ],
+            [
+              "Instructor Last Name",
+              `Required. String, limited characters. RegEx: ${nameRegex}`
+            ],
+            [
+              "Enrollment Cap",
+              "Required. Two-digit numeric value between 01 and 99. RegEx: /^\\d{2}$/"
+            ]
+          ]}
+        />
+
+        <Typography variant="h6" sx={headingStyle}>
+          Dynamic Class Times
+        </Typography>
+
+        <Typography variant="body2" sx={paragraphStyle}>
+          The getClassTimes() function returns available
+          class times based on the selected days offered.
+          When the days offered selection changes, the
+          class time dropdown is updated to prevent
+          invalid scheduling combinations.
+        </Typography>
+
+        <Typography variant="h6" sx={headingStyle}>
+          Database Implementation
+        </Typography>
+
+        <DocumentationList
+          items={[
+            [
+              "validateCourseForm()",
+              "Validates all course information, including numeric ranges and valid scheduling combinations."
+            ],
+            [
+              "selectInstructor()",
+              "Searches the database for the instructor associated with the course."
+            ],
+            [
+              "makeInstructor()",
+              "Creates an instructor object from the retrieved instructor information when required by the API."
+            ],
+            [
+              "selectInstructorID()",
+              "Retrieves the database ID associated with the instructor."
+            ],
+            [
+              "addCourse()",
+              "Submits the validated course information to the backend."
+            ],
+            [
+              "Database Insertion",
+              "Selects the appropriate course insertion endpoint depending on whether the course name and room were provided."
+            ],
+            [
+              "Confirmation",
+              "Displays the submitted course information after the backend reports a successful insertion."
+            ]
+          ]}
+        />
+
+      </DocumentationAccordion>
+
+      <DocumentationAccordion title="Register Course Form">
+
+        <Typography variant="body1" sx={paragraphStyle}>
+          This form is located in RegisterCourse.tsx.
+          Unlike the previous implementation, the user
+          selects existing students and courses from
+          database-driven dropdowns instead of manually
+          entering student and course information.
+        </Typography>
+
+        <DocumentationList
+          items={[
+            [
+              "Select Student",
+              "Required. Dropdown populated with students retrieved from the database. Displays each student's name and email address."
+            ],
+            [
+              "Select Course",
+              "Required. Dropdown populated with available courses retrieved from the database. Displays the prefix, course number, section, name, semester, and year."
+            ],
+            [
+              "studentID",
+              "Required. Positive integer identifying the selected student."
+            ],
+            [
+              "courseID",
+              "Required. Positive integer identifying the selected course."
+            ],
+            [
+              "Student Information",
+              "Displays the selected student's name and email address."
+            ],
+            [
+              "Course Information",
+              "Displays course identification, course name, semester, year, room, days offered, class time, credit hours, and enrollment cap."
+            ]
+          ]}
+        />
+
+        <Typography variant="h6" sx={headingStyle}>
+          Database Implementation
+        </Typography>
+
+        <DocumentationList
+          items={[
+            [
+              "loadDatabaseRecords()",
+              "Retrieves student and course records when the page loads or when the user refreshes the database records."
+            ],
+            [
+              "getAllStudents",
+              "Retrieves all existing students from the database."
+            ],
+            [
+              "getAllCourses",
+              "Retrieves existing courses from the database. The frontend filters out courses from previous years."
+            ],
+            [
+              "validateRegisterCourseForm()",
+              "Validates that both selected database IDs are present and valid."
+            ],
+            [
+              "enrollStudent()",
+              "Handles the registration operation, including duplicate enrollment and course capacity checks."
+            ],
+            [
+              "selectEnrollment()",
+              "Used by the API to check whether the student is already registered for the selected course."
+            ],
+            [
+              "checkEnrollment",
+              "The backend endpoint used by selectEnrollment(). The endpoint is not named selectEnrollment."
+            ],
+            [
+              "getEnrollments",
+              "Retrieves the current number of students registered for the selected course."
+            ],
+            [
+              "getCourseEnrollmentCap",
+              "Retrieves the maximum enrollment capacity for the selected course."
+            ],
+            [
+              "Enrollment Insertion",
+              "Creates an Enrollment record associating studentID and courseID when registration is permitted."
+            ],
+            [
+              "Confirmation",
+              "Displays the student and course information after the registration operation reports success."
+            ],
+            [
+              "Refresh Students and Courses",
+              "Retrieves the latest database records and resets the selected values."
+            ]
+          ]}
+        />
+
+      </DocumentationAccordion>
+
+      <DocumentationAccordion title="Drop Course Form">
+
+        <Typography variant="body1" sx={paragraphStyle}>
+          This form is located in DropCourse.tsx.
+          The user selects an existing student, after
+          which the application retrieves only the courses
+          for which that student is registered.
+        </Typography>
+
+        <DocumentationList
+          items={[
+            [
+              "Select Student",
+              "Required. Dropdown containing existing students retrieved from the database."
+            ],
+            [
+              "Select Course",
+              "Required. Dropdown containing courses associated with the selected student's enrollment records."
+            ],
+            [
+              "studentID",
+              "Required. Positive integer identifying the selected student."
+            ],
+            [
+              "courseID",
+              "Required. Positive integer identifying the selected course."
+            ],
+            [
+              "Student Information",
+              "Displays information about the selected student."
+            ],
+            [
+              "Course Information",
+              "Displays information about the selected registered course."
+            ]
+          ]}
+        />
+
+        <Typography variant="h6" sx={headingStyle}>
+          Database Implementation
+        </Typography>
+
+        <DocumentationList
+          items={[
+            [
+              "getAllStudents",
+              "Retrieves existing student records."
+            ],
+            [
+              "getStudentCourses",
+              "Retrieves courses associated with the selected studentID."
+            ],
+            [
+              "validateDropForm()",
+              "Validates that a student and registered course have been selected using valid database IDs."
+            ],
+            [
+              "selectEnrollment()",
+              "Used by the API to verify that the enrollment exists before attempting to remove it."
+            ],
+            [
+              "dropCourse()",
+              "Submits the studentID and courseID to the backend to remove the corresponding enrollment."
+            ],
+            [
+              "Enrollment Deletion",
+              "Removes the relationship between the student and course without deleting either the student or course record."
+            ],
+            [
+              "Confirmation",
+              "Displays the student and course information after the enrollment removal reports success."
+            ],
+            [
+              "Refresh Registered Courses",
+              "Retrieves the student's remaining registered courses after a successful drop."
+            ],
+            [
+              "Empty Course List",
+              "Displays a warning if the selected student is not registered for any courses."
+            ]
+          ]}
+        />
+
+      </DocumentationAccordion>
+
+      <DocumentationAccordion title="View Courses">
+
+        <Typography variant="body1" sx={paragraphStyle}>
+          This page is located in ViewCourses.tsx within
+          the course_management directory. It allows
+          users to view courses associated with a selected
+          student or instructor.
+        </Typography>
+
+        <DocumentationList
+          items={[
+            [
+              "View Courses By",
+              "Dropdown containing Student and Instructor viewing modes."
+            ],
+            [
+              "Select Student",
+              "Displayed when Student mode is selected. Populated using student records retrieved from the database."
+            ],
+            [
+              "Select Instructor",
+              "Displayed when Instructor mode is selected. Populated using instructor records retrieved from the database."
+            ],
+            [
+              "View Courses Button",
+              "Retrieves courses associated with the selected individual."
+            ],
+            [
+              "Refresh Students and Instructors",
+              "Retrieves the latest student and instructor records from the database."
+            ]
+          ]}
+        />
+
+        <Typography variant="h6" sx={headingStyle}>
+          Database Implementation
+        </Typography>
+
+        <DocumentationList
+          items={[
+            [
+              "getAllStudents",
+              "Retrieves the students available for selection."
+            ],
+            [
+              "getAllInstructors",
+              "Retrieves the instructors available for selection."
+            ],
+            [
+              "getStudentCourses",
+              "Retrieves courses associated with the selected student's enrollment records."
+            ],
+            [
+              "getInstructorCourses",
+              "Retrieves courses associated with the selected instructorID."
+            ],
+            [
+              "Selection Validation",
+              "Checks that a valid database ID has been selected and corresponds to an available student or instructor."
+            ],
+            [
+              "Empty Results",
+              "Displays a message when no courses are associated with the selected individual."
+            ]
+          ]}
+        />
+
+        <Typography variant="h6" sx={headingStyle}>
+          Course Table
+        </Typography>
+
+        <DocumentationList
+          items={[
+            ["Course Prefix", "Displays the course prefix."],
+            ["Course Number", "Displays the course number."],
+            ["Course Section", "Displays the two-digit section."],
+            ["Course Name", "Displays the course name."],
+            ["Semester", "Displays the semester offered."],
+            ["Year", "Displays the year offered."],
+            ["Days Offered", "Displays the scheduled days."],
+            ["Class Time", "Displays the scheduled class time."],
+            ["Room", "Displays the assigned classroom."],
+            ["Credit Hours", "Displays the course credit hours."],
+            [
+              "Instructor",
+              "Displayed in Student mode to identify the instructor associated with each course."
+            ],
+            [
+              "Enrollment Cap",
+              "Displays the maximum number of students permitted to enroll in the course."
+            ]
+          ]}
+        />
+
+      </DocumentationAccordion>
+
+      <DocumentationAccordion title="View Students">
+
+        <Typography variant="body1" sx={paragraphStyle}>
+          This page is located in ViewStudents.tsx within
+          the user_management directory. It allows users
+          to retrieve students registered for a selected
+          course or semester.
+        </Typography>
+
+        <DocumentationList
+          items={[
+            [
+              "View Students By",
+              "Dropdown containing Course and Semester viewing modes."
+            ],
+            [
+              "Select Course",
+              "Displayed when Course mode is selected. Populated using existing course records."
+            ],
+            [
+              "Select Semester",
+              "Displayed when Semester mode is selected. Semester and year combinations are generated from the available courses."
+            ],
+            [
+              "View Students Button",
+              "Retrieves student enrollment records associated with the selected course or semester."
+            ],
+            [
+              "Refresh Courses and Semesters",
+              "Retrieves updated course records and regenerates the available semester selections."
+            ]
+          ]}
+        />
+
+        <Typography variant="h6" sx={headingStyle}>
+          Database Implementation
+        </Typography>
+
+        <DocumentationList
+          items={[
+            [
+              "getAllCourses",
+              "Retrieves existing courses and provides the information needed to generate course and semester dropdowns."
+            ],
+            [
+              "getCourseStudents",
+              "Retrieves students registered for the selected courseID."
+            ],
+            [
+              "getSemesterStudents",
+              "Retrieves student enrollment records associated with the selected semester and year."
+            ],
+            [
+              "Student Count",
+              "Uses unique StudentID values to determine the number of individual students represented in the results."
+            ],
+            [
+              "Enrollment Count",
+              "In Semester mode, a student may appear more than once if registered for multiple courses."
+            ],
+            [
+              "Empty Results",
+              "Displays a message when no student enrollment records match the selected course or semester."
+            ]
+          ]}
+        />
+
+        <Typography variant="h6" sx={headingStyle}>
+          Student Table
+        </Typography>
+
+        <DocumentationList
+          items={[
+            ["First Name", "Displays the student's first name."],
+            ["Last Name", "Displays the student's last name."],
+            ["Class Year", "Displays the student's class year."],
+            ["Major", "Displays the student's major, if provided."],
+            ["Email", "Displays the student's email address."],
+            [
+              "Course Prefix",
+              "Displayed in Semester mode to identify the course associated with each enrollment."
+            ],
+            [
+              "Course Number",
+              "Displayed in Semester mode."
+            ],
+            [
+              "Course Section",
+              "Displayed in Semester mode."
+            ]
+          ]}
+        />
+
+      </DocumentationAccordion>
+
+    </>
+  );
 }
+
+// ======================================================
+// OTHER FUNCTIONALITIES
+// ======================================================
+
 function OtherFunctions() {
-      return (
-            <>
-                  <Typography variant="h3" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Other Functionalities</Typography>
-                  <Divider></Divider>
-
-                  <Typography variant="h4" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Application API & Back End Calls</Typography>
-
-                  <Card>
-                        <CardContent>
-                              <Typography variant="h5" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>addStudent</Typography>
-                              <Typography variant="body1" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>
-                                    Post Request. 
-                                    Inserts students into the database. 
-                              </Typography>
-
-                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Inputs</Typography>
-                              <List>
-                                    <ListItem><ListItemText primary="firstName" secondary="Required. The student's first name which is in the form of a string & taken from the addStudent form."/></ListItem>
-                                    <ListItem><ListItemText primary="lastName" secondary="Required. The student's last name which is in the form of a string & taken from the addStudent form."/></ListItem>
-                                    <ListItem><ListItemText primary="classRank" secondary="Required. The student's class rank / class year (used interchangeably in documentation) which is in the form of a string & taken from the addStudent form."/></ListItem>
-                                    <ListItem><ListItemText primary="email" secondary="Required. The student's email which is in the form of a string & taken from the addStudent form."/></ListItem>
-                                    <ListItem><ListItemText primary="major" secondary="Optional. The student's major which is in the form of a string & taken from the addStudent form."/></ListItem>
-                              </List>
-                              
-                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Routes Used</Typography>
-                              <List>
-                                    <ListItem><ListItemText primary="insertStudentwMajor" secondary="Used when a student's major is specified. This calls the SQL call to the backend which inserts the student into the database."/></ListItem>
-                                    <ListItem><ListItemText primary="insertStudentwoMajor" secondary="Used when a student's major is not specified. This calls the SQL call to the backend which inserts the student into the database."/></ListItem>
-                              </List>
-
-                        </CardContent>
-                        <CardActions>
-
-                        </CardActions>
-                  </Card>
-
-                  <Divider sx={{mt:"5vh"}}></Divider>
-
-                  <Card>
-                        <CardContent>
-                              <Typography variant="h5" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>removeStudent</Typography>
-                              <Typography variant="body1" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>
-                                    Post Request. 
-                                    Removes students from the database. 
-                              </Typography>
-
-                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Inputs</Typography>
-                              <Typography variant="body1" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>
-                                    One of these groups of inputs must be provided or the function will fail:
-                                    <ul>
-                                          <li>
-                                                StudentID: Allowed alone & prioritized</li>
-                                          <li>
-                                                Student: Object of student which guarantees the four required fields (firstName, lastName, classRank, & email) are provided.</li>
-                                          <li>
-                                                Student Details: The four required student fields (firstName, lastName, classRank, & email) with, optionally, major.
-                                                This is transformed into a student object for entry into the request. 
-                                          </li>
-                                    </ul>
-                              </Typography>
-                              <List>
-                                    <ListItem><ListItemText primary="studentID" secondary="Optional. The student's id name which is in the form of an ID & auto-incremented in the backend."/></ListItem>
-                                    <ListItem><ListItemText primary="student" secondary="Optional. A student object from which the other parameters may be pulled. "/></ListItem>
-                                    <ListItem><ListItemText primary="firstName" secondary="Optional. The student's first name which is in the form of a string."/></ListItem>
-                                    <ListItem><ListItemText primary="lastName" secondary="Optional. The student's last name which is in the form of a string."/></ListItem>
-                                    <ListItem><ListItemText primary="classRank" secondary="Optional. The student's class rank / class year (used interchangeably in documentation)."/></ListItem>
-                                    <ListItem><ListItemText primary="email" secondary="Optional. The student's email which is in the form of a string."/></ListItem>
-                                    <ListItem><ListItemText primary="major" secondary="Optional. The student's major which is in the form of a string."/></ListItem>
-                              </List>
-                              
-                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Routes Used</Typography>
-                              <List>
-                                    <ListItem><ListItemText primary="deleteFromStudentByStudentID" secondary="Used when a student's id is specified. This calls the SQL call to the backend which removes the student from the database."/></ListItem>
-                                    <ListItem><ListItemText primary="deleteFromStudentByDetails" secondary="When the student's id is not specified, the method uses details. This calls the SQL call to the backend which deleted the student from the database."/></ListItem>
-                              </List>
-
-                        </CardContent>
-                        <CardActions>
-
-                        </CardActions>
-                  </Card>
-
-                  <Divider sx={{mt:"5vh"}}></Divider>
-
-                  <Card>
-                        <CardContent>
-                              <Typography variant="h5" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>selectStudent</Typography>
-                              <Typography variant="body1" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>
-                                    Get Request. 
-                                    Selects student using provided details. 
-                              </Typography>
-                              <Typography variant="body1" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>
-                                    One of these options for inputs must be provided or the function will fail:
-                                    <ul>
-                                          <li>
-                                                Student ID
-                                          </li>
-                                          <li>
-                                                firstName, lastName, major, email, & classRank 
-                                          </li>
-                                          <li>
-                                                firstName
-                                          </li>
-                                          <li>
-                                                lastName
-                                          </li>
-                                          <li>
-                                                classRank
-                                          </li>
-                                          <li>
-                                                email
-                                          </li>
-                                          <li>
-                                                major
-                                          </li>
-                                    </ul>
-                              </Typography>
-
-                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Inputs</Typography>
-                              <List>
-                                    <ListItem><ListItemText primary="studentID" secondary="Optional. The student's id name which is in the form of an ID & auto-incremented in the backend."/></ListItem>
-                                    <ListItem><ListItemText primary="firstName" secondary="Optional. The student's first name which is in the form of a string."/></ListItem>
-                                    <ListItem><ListItemText primary="lastName" secondary="Optional. The student's last name which is in the form of a string."/></ListItem>
-                                    <ListItem><ListItemText primary="classRank" secondary="Optional. The student's class rank / class year (used interchangeably in documentation)."/></ListItem>
-                                    <ListItem><ListItemText primary="email" secondary="Optional. The student's email which is in the form of a string."/></ListItem>
-                                    <ListItem><ListItemText primary="major" secondary="Optional. The student's major which is in the form of a string."/></ListItem>
-                              </List>
-                              
-                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Routes Used</Typography>
-                              <List>
-                                    <ListItem><ListItemText primary="selectFromStudentByID" secondary="Used when a student's ID is specified. This calls the SQL call to the backend which selects the student from the database."/></ListItem>
-                                    <ListItem><ListItemText primary="selectFromStudentByDetailswMajor" secondary="Used when all a student's details are specified. This calls the SQL call to the backend which selects the student from the database."/></ListItem>
-                                    <ListItem><ListItemText primary="selectStudentByName" secondary="Used when student's first and last names are specified. This calls the SQL to the database to pull all students with the matching name."/></ListItem>
-                                    <ListItem><ListItemText primary="selectFromStudentByFirstName" secondary="Used when only a student's first name is specified. Selects all students with the given first name."/></ListItem>
-                                    <ListItem><ListItemText primary="selectFromStudentByLastName" secondary="Used when only the student's last name is specified. Selects all students with the given last name."/></ListItem>
-                                    <ListItem><ListItemText primary="selectFromStudentByClassYear" secondary="When only class year is given, selects all students of that class year."/></ListItem>
-                                    <ListItem><ListItemText primary="selectFromStudentByEmail" secondary="When only student email is specified, selects student by email."/></ListItem>
-                                    <ListItem><ListItemText primary="selectFromStudentByMajor" secondary="When only student major is specified, selects all students with specified major."/></ListItem>
-                              </List>
-
-                        </CardContent>
-                        <CardActions>
-
-                        </CardActions>
-                  </Card>
-
-                  <Divider sx={{mt:"5vh"}}></Divider>
-
-                  <Card>
-                        <CardContent>
-                              <Typography variant="h5" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>addInstructor</Typography>
-                              <Typography variant="body1" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>
-                                    Post Request. 
-                                    Inserts instructors into the database.
-                              </Typography>
-
-                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Inputs</Typography>
-                              <List>
-                                    <ListItem><ListItemText primary="firstName" secondary="Required. The instructor's first name which is in the form of a string & taken from the addInstructor form."/></ListItem>
-                                    <ListItem><ListItemText primary="lastName" secondary="Required. The instructor's last name which is in the form of a string & taken from the addInstructor form."/></ListItem>
-                                    <ListItem><ListItemText primary="rank" secondary="Required. The instructor's rank which is in the form of a string & taken from the addInstructor form."/></ListItem>
-                                    <ListItem><ListItemText primary="email" secondary="Required. The instructor's email which is in the form of a string & taken from the addInstructor form."/></ListItem>
-                                    <ListItem><ListItemText primary="department" secondary="Optional. The instructor's department which is in the form of a string & taken from the addInstructor form."/></ListItem>
-                              </List>
-                              
-                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Routes Used</Typography>
-                              <List>
-                                    <ListItem><ListItemText primary="deleteFromInstructorByInstructorID" secondary="Used when a instructor's id is specified. This calls the SQL call to the backend which removes the instructor from the database."/></ListItem>
-                                    <ListItem><ListItemText primary="deleteFromInstructorByDetails" secondary="When the instructor's id is not specified, the method uses details (converted into instructor object) or input instructor object. This calls the SQL call to the backend which deletes the instructor from the database."/></ListItem>
-                              </List>
-
-                        </CardContent>
-                        <CardActions>
-
-                        </CardActions>
-                  </Card>
-
-                  <Divider sx={{mt:"5vh"}}></Divider>
-
-                  <Card>
-                        <CardContent>
-                              <Typography variant="h5" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>deleteInstructor</Typography>
-                              <Typography variant="body1" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>
-                                    Post Request. 
-                                    Deletes instructors from database.
-                              </Typography>
-
-                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Inputs</Typography>
-                              <Typography variant="body1" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>
-                                    One of these groups of inputs must be provided or the function will fail:
-                                    <ul>
-                                          <li>
-                                                instructorID: Allowed alone & prioritized</li>
-                                          <li>
-                                                instructor: Object of instructor which guarantees the four required fields (firstName, lastName, rank, & email) are provided.</li>
-                                          <li>
-                                                Instructor Details: The four required instructor fields (firstName, lastName, rank, & email) with, optionally, department.
-                                                This is transformed into an instructor object for entry into the request. 
-                                          </li>
-                                    </ul>
-                              </Typography>
-                              <List>
-                                    <ListItem><ListItemText primary="instructorID" secondary="Optional. The instructor's id name which is in the form of an ID & auto-incremented in the backend."/></ListItem>
-                                    <ListItem><ListItemText primary="instructor" secondary="Optional. A instructor object from which the other parameters may be pulled. "/></ListItem>
-                                    <ListItem><ListItemText primary="firstName" secondary="Optional. The instructor's first name which is in the form of a string."/></ListItem>
-                                    <ListItem><ListItemText primary="lastName" secondary="Optional. The instructor's last name which is in the form of a string."/></ListItem>
-                                    <ListItem><ListItemText primary="rank" secondary="Optional. The instructor's rank, which is a string."/></ListItem>
-                                    <ListItem><ListItemText primary="email" secondary="Optional. The instructor's email which is in the form of a string."/></ListItem>
-                                    <ListItem><ListItemText primary="department" secondary="Optional. The instructor's department which is in the form of a string."/></ListItem>
-                              </List>
-                              
-                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Routes Used</Typography>
-                              <List>
-                                    <ListItem><ListItemText primary="deleteFromInstructorByInstructorID" secondary="Used when instructorID is given. The route then searches the database to find the instructor with the given ID and then remove them.."/></ListItem>
-                                    <ListItem><ListItemText primary="deleteFromInstructorByDetails" secondary="Used when a instructorID is not given. The route then searches the database to find the instructor with the correct details and remove them."/></ListItem>
-                              </List>
-
-                        </CardContent>
-                        <CardActions>
-
-                        </CardActions>
-                  </Card>
-
-                  <Divider sx={{mt:"5vh"}}></Divider>
-
-                  <Card>
-                        <CardContent>
-                              <Typography variant="h5" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>selectInstructor</Typography>
-                              <Typography variant="body1" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>
-                                    Get Request. 
-                                    Selects instructor using provided details. 
-                              </Typography>
-                              <Typography variant="body1" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>
-                                    One of these options for inputs must be provided or the function will fail:
-                                    <ul>
-                                          <li>
-                                                Instructor ID
-                                          </li>
-                                          <li>
-                                                firstName, lastName, rank, email, & department 
-                                          </li>
-                                          <li>
-                                                firstName & lastName
-                                          </li>
-                                          <li>
-                                                firstName
-                                          </li>
-                                          <li>
-                                                lastName
-                                          </li>
-                                          <li>
-                                                rank
-                                          </li>
-                                          <li>
-                                                email
-                                          </li>
-                                          <li>
-                                                department
-                                          </li>
-                                    </ul>
-                              </Typography>
-
-                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Inputs</Typography>
-                              <List>
-                                    <ListItem><ListItemText primary="instructorID" secondary="Optional. The instructor's id name which is in the form of an ID & auto-incremented in the backend."/></ListItem>
-                                    <ListItem><ListItemText primary="firstName" secondary="Optional. The instructor's first name which is in the form of a string."/></ListItem>
-                                    <ListItem><ListItemText primary="lastName" secondary="Optional. The instructor's last name which is in the form of a string."/></ListItem>
-                                    <ListItem><ListItemText primary="rank" secondary="Optional. The instructor's rank."/></ListItem>
-                                    <ListItem><ListItemText primary="email" secondary="Optional. The instructor's email which is in the form of a string."/></ListItem>
-                                    <ListItem><ListItemText primary="department" secondary="Optional. The instructor's department which is in the form of a string."/></ListItem>
-                              </List>
-                              
-                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Routes Used</Typography>
-                              <List>
-                                    <ListItem><ListItemText primary="selectFromInstructorByID" secondary="Used when an instructor's ID is specified. This calls the SQL call to the backend which selects the instructor from the database."/></ListItem>
-                                    <ListItem><ListItemText primary="selectFromInstructorByDetailswDepartment" secondary="Used when all an instructor's details are specified (including department). This calls the SQL call to the backend which selects the instructor from the database."/></ListItem>
-                                    <ListItem><ListItemText primary="selectInstructorByName" secondary="Used when instructor's first and last names are specified. This calls the SQL to the database to pull all instructors with the matching name."/></ListItem>
-                                    <ListItem><ListItemText primary="selectInstructorByFirstName" secondary="Used when only an instructor's first name is specified. Selects all instructors with the given first name."/></ListItem>
-                                    <ListItem><ListItemText primary="selectInstructorByLastName" secondary="Used when only the instructor's last name is specified. Selects all instructors with the given last name."/></ListItem>
-                                    <ListItem><ListItemText primary="selectFromInstructorByrank" secondary="When only rank is given, selects all instructors of that rank."/></ListItem>
-                                    <ListItem><ListItemText primary="selectInstructorByEmail" secondary="When only instructor email is specified, selects instructor by email."/></ListItem>
-                                    <ListItem><ListItemText primary="selectInstructorByDepartment" secondary="When only instructor department is specified, selects all instructors in the specified department."/></ListItem>
-                              </List>
-
-                        </CardContent>
-                        <CardActions>
-
-                        </CardActions>
-                  </Card>
-
-                  <Divider sx={{mt:"5vh"}}></Divider>
-
-                  <Card>
-                        <CardContent>
-                              <Typography variant="h5" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>addCourse</Typography>
-                              <Typography variant="body1" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>
-                                    Post Request. 
-                                    Inserts courses into the database. 
-                                    Calls <Link href="#selectInstructorID">selectInstructorID</Link> if only given details about instructor. 
-                                    Note: Either an instructor or the details of an instructor must be provided. 
-                              </Typography>
-
-                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Inputs</Typography>
-                              <List>
-                                    <ListItem><ListItemText primary="year" secondary="Required. Number. The year in which the course will be offered."/></ListItem>
-                                    <ListItem><ListItemText primary="coursePrefix" secondary="Required. String. The course's prefix as by the type of course being offered."/></ListItem>
-                                    <ListItem><ListItemText primary="courseNumber" secondary="Required. Number. The course's number, which must be three digits."/></ListItem>
-                                    <ListItem><ListItemText primary='courseSection' secondary="Required. Number. The course's section, which is exactly two digits."/></ListItem>
-                                    <ListItem><ListItemText primary='daysOffered' secondary="Required. String. The days the course is offered, which are abbreviated as MWF, TTH, MW, or similar."/></ListItem>
-                                    <ListItem><ListItemText primary="timeOffered" secondary="Required. String. The time the course is offered, in the form X:XX[AM] (e.g. 9:00AM)"/></ListItem>
-                                    <ListItem><ListItemText primary="creditHours" secondary="Required. Number. The number of credit hours, which must be between 1 & 3."/></ListItem>
-                                    <ListItem><ListItemText primary="enrollmentCap" secondary="Required. Number. The maximum number of students who may enroll in the course"/></ListItem>
-                                    <ListItem><ListItemText primary="instructor" secondary="Optional. Instructor. Instructor object representing the details of the course's instructor."/></ListItem>
-                                    <ListItem><ListItemText primary="firstName" secondary="Optional. String. Course instructor's first name."/></ListItem>
-                                    <ListItem><ListItemText primary="lastName" secondary="Optional. String. Course instructor's last name."/></ListItem>
-                                    <ListItem><ListItemText primary="rank" secondary="Optional. String. Course instructor's rank."/></ListItem>
-                                    <ListItem><ListItemText primary="email" secondary="Optional. String. Course instructor's email. "/></ListItem>
-                                    <ListItem><ListItemText primary="department" secondary="Optional. String. Course instructor's department."/></ListItem>
-                                    <ListItem><ListItemText primary="courseName" secondary="Optional. String. The course's name (may be used for search if provided)."/></ListItem>
-                                    <ListItem><ListItemText primary="room" secondary="Optional. String. The room the course will be taught in."/></ListItem>
-                              </List>
-                              
-                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Routes Used</Typography>
-                              <List>
-                                    <ListItem><ListItemText primary="insertIntoCoursewRoom&Name" secondary="Used when course room & name are specified alongside other details. Calls route to insert course."/></ListItem>
-                                    <ListItem><ListItemText primary="insertIntoCoursewRoom" secondary="Used when course room, but not name, is specified. The course is then inserted into the database."/></ListItem>
-                                    <ListItem><ListItemText primary="insertIntoCoursewName" secondary="Used when course name, but not room, is specified. The course is then inserted into the database."/></ListItem>
-                                    <ListItem><ListItemText primary="insertIntoCoursewoRoom&Name" secondary="Used when course name & room are unspecified. The course is then inserted into the database."/></ListItem>
-                              </List>
-
-                        </CardContent>
-                        <CardActions>
-
-                        </CardActions>
-                  </Card>
-
-                  <Divider sx={{mt:"5vh"}}></Divider>
-
-                  <Card>
-                        <CardContent>
-                              <Typography variant="h5" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>removeCourse</Typography>
-                              <Typography variant="body1" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>
-                                    Post Request. 
-                                    Deletes course form database.
-                              </Typography>
-
-                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Inputs</Typography>
-                              <List>
-                                    <ListItem><ListItemText primary="courseID" secondary="Required. The course's ID which is used to locate and delete it."/></ListItem>
-                              </List>
-                              
-                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Routes Used</Typography>
-                              <List>
-                                    <ListItem><ListItemText primary="deleteCourseByID" secondary="Deletes course from database using ID to locate course in database."/></ListItem>
-                              </List>
-
-                        </CardContent>
-                        <CardActions>
-
-                        </CardActions>
-                  </Card>
-
-                  <Divider sx={{mt:"5vh"}}></Divider>
-
-                  <Card>
-                        <CardContent>
-                              <Typography variant="h5" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>selectCourse</Typography>
-                              <Typography variant="body1" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>
-                                    Get Request. 
-                                    Selects course from database. 
-                                    Instructor object, ID, or details must be provided. 
-                                    If ID is provided, the database is searched to locate the associated instructor. 
-                              </Typography>
-
-                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Inputs</Typography>
-                              <Typography variant="body1" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>
-                                    For the function to work correctly, one of the following sets of input must be provided:
-                                    <ul>
-                                          <li>courseID</li>
-                                          <li>courseYear & semester</li>
-                                          <li>coursePrefix</li>
-                                          <li>courseNumber & courseSection</li>
-                                          <li>daysOffered & timeOffered</li>
-                                          <li>instructorID</li>
-                                          <li>instructor (instructor object)</li>
-                                          <li>instructor details</li>
-                                          <li>courseName</li>
-                                    </ul>
-                              </Typography>
-                              <List>
-                                    <ListItem><ListItemText primary="courseID" secondary="Optional. Number. The course's ID number, which is originally auto-incremented in the database."/></ListItem>
-                                    <ListItem><ListItemText primary="semester" secondary="Optional. String. The semester in which the desired course is offered."/></ListItem>
-                                    <ListItem><ListItemText primary="year" secondary="Optional. Number. The year in which the desired course is offered."/></ListItem>
-                                    <ListItem><ListItemText primary="coursePrefix" secondary="Optional. String. The coursePrefix of the desired course."/></ListItem>
-                                    <ListItem><ListItemText primary="courseNumber" secondary="Optional. Number. The courseNumber of the desired course, which is three digits."/></ListItem>
-                                    <ListItem><ListItemText primary="courseSection" secondary="Optional. Number. The courseSection of the desired course which is two digits."/></ListItem>
-                                    <ListItem><ListItemText primary="daysOffered" secondary="Optional. String. The days the course is offered in the format MWF, TTH, MW, or similar."/></ListItem>
-                                    <ListItem><ListItemText primary="timeOffered" secondary="Optional. String. The time the course is offered in the form XX:XX[AM/PM]."/></ListItem>
-                                    <ListItem><ListItemText primary="instructor" secondary="Optional. Instructor. The course's instructor as an Instructor object."/></ListItem>
-                                    <ListItem><ListItemText primary="firstName" secondary="Optional. String. The course instructor's first name."/></ListItem>
-                                    <ListItem><ListItemText primary="lastName" secondary="Optional. String. The course instructor's last name."/></ListItem>
-                                    <ListItem><ListItemText primary="rank" secondary="Optional. String. The course instructor's rank."/></ListItem>
-                                    <ListItem><ListItemText primary="email" secondary="Optional. String. The course instructor's email."/></ListItem>
-                                    <ListItem><ListItemText primary="department" secondary="Optional. String. The course instructor's department."/></ListItem>
-                                    <ListItem><ListItemText primary="instructorID" secondary="Optional. Number. The course instructor's ID."/></ListItem>
-                                    <ListItem><ListItemText primary="courseName" secondary="Optional. String. The course's name."/></ListItem>
-                              </List>
-                              
-                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Routes Used</Typography>
-                              <List>
-                                    <ListItem><ListItemText primary="selectCourseByID" secondary="Prioritized. Used when CourseID is provided. Calls database to select the course with the provided ID."/></ListItem>
-                                    <ListItem><ListItemText primary="selectCourseByYear" secondary="Used when courseYear & semester are provided. Selects all courses offered in given year & semester."/></ListItem>
-                                    <ListItem><ListItemText primary="selectCourseByPrefix" secondary="Used when coursePrefix is provided. Selects all courses with a given prefix."/></ListItem>
-                                    <ListItem><ListItemText primary="selectCourseByNumber" secondary="Used when courseNumber & courseSection is provided. Selects all courses with a given number & section."/></ListItem>
-                                    <ListItem><ListItemText primary="selectCourseByTime" secondary="Used when daysOffered & timeOffered is provided. Selects all courses offered at the specified day/time combination."/></ListItem>
-                                    <ListItem><ListItemText primary="selectCourseByInstructor" secondary="Used when InstructorID is provided. Selects all courses taught by given instructor."/></ListItem>
-                                    <ListItem><ListItemText primary="selectCourseByName" secondary="Used when courseName is provided. Selects all courses with the given name."/></ListItem>
-                              </List>
-
-                        </CardContent>
-                        <CardActions>
-
-                        </CardActions>
-                  </Card>
-
-                  <Divider sx={{mt:"5vh"}}></Divider>
-
-                  <Card>
-                        <CardContent>
-                              <Typography variant="h5" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>enrollStudent</Typography>
-                              <Typography variant="body1" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>
-                                    Post Request. 
-                                    Inserts enrollment into the database by linking studentID & courseID in own table. 
-                                    Uses enrollStudent() to check whether student is already enrolled.  
-                              </Typography>
-
-                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Inputs</Typography>
-                              <List>
-                                    <ListItem><ListItemText primary="studentID" secondary="Required. Number. The student's ID."/></ListItem>
-                                    <ListItem><ListItemText primary="courseID" secondary="Required. Number. The course's ID."/></ListItem>
-                              </List>
-                              
-                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Routes Used</Typography>
-                              <List>
-                                    <ListItem><ListItemText primary="getEnrollments" secondary="Fetches the current number of enrollments in the given course which will be compared with the enrollmentCap once gained."/></ListItem>
-                                    <ListItem><ListItemText primary="getCourseEnrollmentCap" secondary="Fetches the given course's enrollment cap for comparison with the number of enrollments."/></ListItem>
-                                    <ListItem><ListItemText primary="enrollStudent" secondary="Once it has been confirmed there is space in the course, the student is enrolled by inserting a new record into the Enrollment Table of the database."/></ListItem>
-                              </List>
-
-                        </CardContent>
-                        <CardActions>
-
-                        </CardActions>
-                  </Card>
-
-                  <Divider sx={{mt:"5vh"}}></Divider>
-
-                  <Card>
-                        <CardContent>
-                              <Typography variant="h5" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>dropCourse</Typography>
-                              <Typography variant="body1" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>
-                                    Post Request. 
-                                    Removes enrollment from the table by deleting linked record of student & enrollment. 
-                                    Uses enrollStudent to ensure student is enrolled before removing them.
-                              </Typography>
-
-                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Inputs</Typography>
-                              <List>
-                                    <ListItem><ListItemText primary="studentID" secondary="Required. Number. The student's ID."/></ListItem>
-                                    <ListItem><ListItemText primary="courseID" secondary="Required. Number. The course's ID."/></ListItem>
-                              </List>
-                              
-                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Routes Used</Typography>
-                              <List>
-                                    <ListItem><ListItemText primary="dropCourse" secondary="Deletes corresponding enrollment from the table."/></ListItem>
-                              </List>
-
-                        </CardContent>
-                        <CardActions>
-
-                        </CardActions>
-                  </Card>
-
-                  <Divider sx={{mt:"5vh"}}></Divider>
-
-
-                  <Card>
-                        <CardContent>
-                              <Typography variant="h5" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>selectEnrollment</Typography>
-                              <Typography variant="body1" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>
-                                    Get Request. 
-                                    Selects enrollment based on studentID and courseID. 
-                                    Primarily used as helper function for other functions. 
-                              </Typography>
-
-                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Inputs</Typography>
-                              <List>
-                                    <ListItem><ListItemText primary="studentID" secondary="Required. Number. The student's ID."/></ListItem>
-                                    <ListItem><ListItemText primary="courseID" secondary="Required. Number. The course's ID."/></ListItem>
-                              </List>
-                              
-                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Routes Used</Typography>
-                              <List>
-                                    <ListItem><ListItemText primary="checkEnrollment" secondary="Selects from enrollment based on studentID & courseID to check whether student is enrolled in course."/></ListItem>
-                              </List>
-
-                        </CardContent>
-                        <CardActions>
-
-                        </CardActions>
-                  </Card>
-
-                  <Divider sx={{mt:"5vh"}}></Divider>
-
-                  <Card>
-                        <CardContent>
-                              <Typography variant="h5" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>selectStudentID</Typography>
-                              <Typography variant="body1" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>
-                                    Get Request. 
-                                    Selects studentID using provided details. 
-                              </Typography>
-
-                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Inputs</Typography>
-                              <Typography variant="body2">Note: either an student or all required fields in the student table must be provided; no selection will be made with details which may be shared.</Typography>
-                              <List>
-                                    <ListItem><ListItemText primary="student" secondary="Optional. String. Student object containing required details."/></ListItem>
-                                    <ListItem><ListItemText primary="firstName" secondary="Optional. String. Student's first name."/></ListItem>
-                                    <ListItem><ListItemText primary="lastName" secondary="Optional. String. Student's last name."/></ListItem>
-                                    <ListItem><ListItemText primary="major" secondary="Optional. String. Student's major (optional in student object)."/></ListItem>
-                                    <ListItem><ListItemText primary="classRank" secondary="Optional. String. Student's class rank / class year (terms used interchangeably in documentation)."/></ListItem>
-                                    <ListItem><ListItemText primary="email" secondary="Optional. String. Student's email."/></ListItem>
-                              </List>
-                              
-                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Routes Used</Typography>
-                              <List>
-                                    <ListItem><ListItemText primary="selectStudentIDByDetailswMajor" secondary="Used when a student's major is specified. Selects studentID of student with corresponding details."/></ListItem>
-                                    <ListItem><ListItemText primary="selectStudentIDByDetails" secondary="Used when a student's major is not specified. Selects studentID of student with corresponding details."/></ListItem>
-                              </List>
-
-                        </CardContent>
-                        <CardActions>
-
-                        </CardActions>
-                  </Card>
-
-                  <Divider sx={{mt:"5vh"}}></Divider>
-
-                  <Card>
-                        <CardContent>
-                              <Typography variant="h5" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>selectInstructorID</Typography>
-                              <Typography variant="body1" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>
-                                    Get Request. 
-                                    Selects instructorID using provided details. 
-                              </Typography>
-
-                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Inputs</Typography>
-                              <Typography variant="body2">Note: either an instructor or all required fields in the instructor table must be provided; no selection will be made with details which may be shared.</Typography>
-                              <List>
-                                    <ListItem><ListItemText primary="instructor" secondary="Optional. String. Instructor object containing required details."/></ListItem>
-                                    <ListItem><ListItemText primary="firstName" secondary="Optional. String. Instructor's first name."/></ListItem>
-                                    <ListItem><ListItemText primary="lastName" secondary="Optional. String. Instructor's last name."/></ListItem>
-                                    <ListItem><ListItemText primary="department" secondary="Optional. String. Instructor's department (optional in student object)."/></ListItem>
-                                    <ListItem><ListItemText primary="rank" secondary="Optional. String. Instructor's rank."/></ListItem>
-                                    <ListItem><ListItemText primary="email" secondary="Optional. String. Instructor's email."/></ListItem>
-                              </List>
-                              
-                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Routes Used</Typography>
-                              <List>
-                                    <ListItem><ListItemText primary="selectInstructorIDByDetailswDepartment" secondary="Used when a instructor's department is specified. Selects instructorID of instructor with corresponding details."/></ListItem>
-                                    <ListItem><ListItemText primary="selectStudentIDByDetails" secondary="Used when a instructor's department is not specified. Selects instructorID of instructor with corresponding details."/></ListItem>
-                              </List>
-
-                        </CardContent>
-                        <CardActions>
-
-                        </CardActions>
-                  </Card>
-
-                  <Divider sx={{mt:"5vh"}}></Divider>
-
-                  <Card>
-                        <CardContent>
-                              <Typography variant="h5" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>selectCourseID</Typography>
-                              <Typography variant="body1" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>
-                                    Get Request. 
-                                    Selects courseID of corresponding course. 
-                              </Typography>
-
-                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Inputs</Typography>
-                              <Typography variant="body1">Note: Either instructor or instructorID must be provided alongside the course to properly select.</Typography>
-                              <List>
-                                    <ListItem><ListItemText primary="course" secondary="Required. Course. Course object containing required details."/></ListItem>
-                                    <ListItem><ListItemText primary="instructor" secondary="Optional. Instructor. Instructor object containing required details."/></ListItem>
-                                    <ListItem><ListItemText primary="instructorID" secondary="Optional. Number. Course instructor's ID."/></ListItem>
-                              </List>
-                              
-                              <Typography variant="h6" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Routes Used</Typography>
-                              <List>
-                                    <ListItem><ListItemText primary="selectCourseIDByDetails" secondary="Uses provided details to select ID of corresponding course."/></ListItem>
-                              </List>
-
-                        </CardContent>
-                        <CardActions>
-
-                        </CardActions>
-                  </Card>
-
-                  <Typography variant="h4" sx={{textAlign:"left", mt: "2vh", mb:"3vh"}}>Back End Routes</Typography>
-
-                  <List>
-                        <ListItem><ListItemText primary="insertStudentwMajor" secondary="Inserts student into Student table with the properties firstName, lastName, classYear, email, & major."/></ListItem>
-                        <ListItem><ListItemText primary="insertStudentwoMajor" secondary="Inserts student into Student table with the properties firstName, lastName, classYear, & email."/></ListItem>
-                        <ListItem><ListItemText primary="selectStudentIDByDetailswMajor" secondary="Selects studentID from Student table using firstName, lastName, classYear, email, & major. Returns studentID as JSON."/></ListItem>
-                        <ListItem><ListItemText primary="selectStudentIDByDetails" secondary="Selects studentID from Student table using firstName, lastName, classYear, & email. Returns studentID as JSON."/></ListItem>
-                        <ListItem><ListItemText primary="deleteFromStudentByDetails" secondary="Deletes student with the properties firstName, lastName, classYear, email, & major from Student table."/></ListItem>
-                        <ListItem><ListItemText primary="deleteFromStudentbyStudentID" secondary="Deletes student with specified studentID from Student table."/></ListItem>
-                        <ListItem><ListItemText primary="selectFromStudentByDetailswMajor" secondary="Selects student from Student table using firstName, lastName, classYear, email, & major. Returns student as JSON."/></ListItem>
-                        <ListItem><ListItemText primary="selectFromStudentByDetails" secondary="Selects student from Student table using firstName, lastName, classYear, & email. Returns student as JSON."/></ListItem>
-                        <ListItem><ListItemText primary="selectFromStudentByFirstName" secondary="Selects students from Student table using firstName. Returns students as JSON."/></ListItem>
-                        <ListItem><ListItemText primary="selectFromStudentByLastName" secondary="Selects students from Student table using lastName. Returns students as JSON."/></ListItem>
-                        <ListItem><ListItemText primary="selectStudentByName" secondary="Selects students from Student table using firstName & lastName. Returns students as JSON."/></ListItem>
-                        <ListItem><ListItemText primary="selectFromStudentByClassYear" secondary="Selects students from Student table using classYear (classRank). Returns students as JSON."/></ListItem>
-                        <ListItem><ListItemText primary="selectFromStudentByEmail" secondary="Selects student from Student table using email. Returns student as JSON."/></ListItem>
-                        <ListItem><ListItemText primary="selectFromStudentByMajor" secondary="Selects students from Student table using major. Returns students as JSON."/></ListItem>
-                        <ListItem><ListItemText primary="selectFromStudentByID" secondary="Selects student from Student table using studentID. Returns student as JSON."/></ListItem>
-                        <ListItem><ListItemText primary="insertIntoInstructorwDepartment" secondary="Inserts instructor into Instructor table with the properties firstName, lastName, rank, email, & department."/></ListItem>
-                        <ListItem><ListItemText primary="insertIntoInstructorwoDepartment" secondary="Inserts instructor into Instructor table with the properties firstName, lastName, rank, & email."/></ListItem>
-                        <ListItem><ListItemText primary="deleteFromInstructorByDetails" secondary="Deletes from Instructor table using properties firstName, lastName, rank, email, & department."/></ListItem>
-                        <ListItem><ListItemText primary="deleteFromInstructorByInstructorID" secondary="Deletes from Instructor table using instructorID."/></ListItem>
-                        <ListItem><ListItemText primary="selectFromInstructorByDetailswDepartment" secondary="Selects instructor from Instructor table using firstName, lastName, rank, email, & department. Returns instructor as JSON."/></ListItem>
-                        <ListItem><ListItemText primary="selectFromInstructorByDetailswoDepartment" secondary="Selects instructor from Instructor table using firstName, lastName, rank, & email. Returns instructor as JSON."/></ListItem>
-                        <ListItem><ListItemText primary="selectInstructorIDByDetailswDepartment" secondary="Selects instructorID from Instructor table using firstName, lastName, rank, email, & department. Returns instructor as JSON."/></ListItem>
-                        <ListItem><ListItemText primary="selectInstructorIDByDetailswoDepartment" secondary="Selects instructorID from Instructor table using firstName, lastName, rank, & email. Returns instructor as JSON."/></ListItem>
-                        <ListItem><ListItemText primary="selectFromInstructorByFirstName" secondary="Selects instructors from Instructor table using firstName. Returns instructors as JSON."/></ListItem>
-                        <ListItem><ListItemText primary="selectFromInstructorByLastName" secondary="Selects instructors from Instructor table using lastName. Returns instructors as JSON."/></ListItem>
-                        <ListItem><ListItemText primary="selectInstructorByName" secondary="Selects instructors from Instructor table using firstName & lastName. Returns instructors as JSON."/></ListItem>
-                        <ListItem><ListItemText primary="selectFromInstructorByInstructorRank" secondary="Selects instructors from Instructor table using rank. Returns instructors as JSON."/></ListItem>
-                        <ListItem><ListItemText primary="selectInstructorByEmail" secondary="Selects instructor from Instructor table using email. Returns instructor as JSON."/></ListItem>
-                        <ListItem><ListItemText primary="selectInstructorByDepartment" secondary="Selects instructors from Instructor table using department. Returns instructors as JSON."/></ListItem>
-                        <ListItem><ListItemText primary="selectFromInstructorByID" secondary="Selects instructor from Instructor table using instructorID. Returns instructor as JSON."/></ListItem>
-                        <ListItem><ListItemText primary="insertIntoCoursewRoom&Name" secondary="Inserts into Course table with the properties semester, year, coursePrefix, courseNumber, courseSection, daysOffered, timeOffered, creditHours, instructorID, enrollmentCap, courseName, & room."/></ListItem>
-                        <ListItem><ListItemText primary="insertIntoCoursewName" secondary="Inserts into Course table with the properties semester, year, coursePrefix, courseNumber, courseSection, daysOffered, timeOffered, creditHours, instructorID, enrollmentCap, & courseName."/></ListItem>
-                        <ListItem><ListItemText primary="insertIntoCoursewRoom" secondary="Inserts into Course table with the properties semester, year, coursePrefix, courseNumber, courseSection, daysOffered, timeOffered, creditHours, instructorID, enrollmentCap, & room."/></ListItem>
-                        <ListItem><ListItemText primary="insertIntoCoursewoRoom&Name" secondary="Inserts into Course table with the properties semester, year, coursePrefix, courseNumber, courseSection, daysOffered, timeOffered, creditHours, instructorID, & enrollmentCap."/></ListItem>
-                        <ListItem><ListItemText primary="selectCourseIDByDetails" secondary="Selects courseID from Course table using semester, year, coursePrefix, courseNumber, courseSection, daysOffered, timeOffered, creditHours, instructorID, & enrollmentCap. Returns course as JSON."/></ListItem>
-                        <ListItem><ListItemText primary="deleteCourseByID" secondary="Deletes from Course table by courseID."/></ListItem>
-                        <ListItem><ListItemText primary="selectCourseByID" secondary="Selects course from Course table by courseID. Returns course as JSON."/></ListItem>
-                        <ListItem><ListItemText primary="selectCourseByYear" secondary="Selects courses from Course table by semester & year. Returns courses as JSON."/></ListItem>
-                        <ListItem><ListItemText primary="selectCourseByPrefix" secondary="Selects courses from Course table by coursePrefix. Returns courses as JSON."/></ListItem>
-                        <ListItem><ListItemText primary="selectCourseByNumber" secondary="Selects courses from Course table by courseNumber & courseSection. Returns courses as JSON."/></ListItem>
-                        <ListItem><ListItemText primary="selectCourseByTime" secondary="Selects courses from Course table by daysOffered & timeOffered. Returns courses as JSON."/></ListItem>
-                        <ListItem><ListItemText primary="selectCourseByInstructor" secondary="Selects courses from Course table by instructor. Returns courses as JSON."/></ListItem>
-                        <ListItem><ListItemText primary="selectCourseByName" secondary="Selects courses from Course table by courseName. Returns courses as JSON."/></ListItem>
-                        <ListItem><ListItemText primary="getCourseEnrollmentCap" secondary="Selects course's enrollmentCap by courseID. Returns enrollmentCap as JSON."/></ListItem>
-                        <ListItem><ListItemText primary="enrollStudent" secondary="Inserts enrollment into Enrollment using studentID & courseID."/></ListItem>
-                        <ListItem><ListItemText primary="getEnrollments" secondary="Counts the number of enrollments in Enrollment using studentID & courseID. Returns count as JSON."/></ListItem>
-                        <ListItem><ListItemText primary="checkEnrollment" secondary="Selects enrollment from Enrollment using studentID & courseID. Returns enrollment as JSON."/></ListItem>
-                        <ListItem><ListItemText primary="dropCourse" secondary="Deletes from Enrollment using studentID & courseID."/></ListItem>
-                  </List>
-
-            </>
-      )
+  return (
+    <>
+      <SectionHeading title="Other Functionalities" />
+
+      <DocumentationAccordion title="Dark Mode">
+
+        <Typography variant="body2" sx={paragraphStyle}>
+          The application's active theme is established
+          in main.tsx using Material UI's createTheme()
+          and ThemeProvider components.
+        </Typography>
+
+        <DocumentationList
+          items={[
+            [
+              "ThemeProvider",
+              "Makes the application's theme available to all nested Material UI components."
+            ],
+            [
+              "background.default",
+              "Provides the primary page background color."
+            ],
+            [
+              "background.paper",
+              "Provides the background color used by forms, cards, dialogs, and tables."
+            ],
+            [
+              "text.primary",
+              "Provides the primary text color."
+            ],
+            [
+              "text.secondary",
+              "Provides the secondary text and field label color."
+            ],
+            [
+              "primary.main",
+              "Provides the primary accent color used by buttons and focused form fields."
+            ],
+            [
+              "CssBaseline",
+              "Applies consistent global styling based on the active Material UI theme."
+            ]
+          ]}
+        />
+
+      </DocumentationAccordion>
+
+      <DocumentationAccordion title="Frontend and Backend Communication">
+
+        <Typography variant="body2" sx={paragraphStyle}>
+          The frontend communicates with the Express
+          backend using HTTP requests. The backend
+          executes the appropriate SQL statement against
+          the SQLite database and returns a response.
+        </Typography>
+
+        <Typography variant="h6" sx={headingStyle}>
+          Application Communication Structure
+        </Typography>
+
+        <Box
+          sx={{
+            p: 2,
+            border: "1px solid",
+            borderColor: "divider",
+            borderRadius: 1,
+            textAlign: "center",
+            backgroundColor: "background.paper"
+          }}
+        >
+          <Typography>React Frontend</Typography>
+          <Typography>↓</Typography>
+          <Typography>Form Validation</Typography>
+          <Typography>↓</Typography>
+          <Typography>api.ts / Fetch API</Typography>
+          <Typography>↓</Typography>
+          <Typography>Express Backend</Typography>
+          <Typography>↓</Typography>
+          <Typography>SQLite Database</Typography>
+          <Typography>↓</Typography>
+          <Typography>JSON Response</Typography>
+          <Typography>↓</Typography>
+          <Typography>Frontend Confirmation or Table</Typography>
+        </Box>
+
+        <DocumentationList
+          items={[
+            [
+              "GET Requests",
+              "Retrieve existing information from the database. Request parameters are included in the URL query string."
+            ],
+            [
+              "POST Requests",
+              "Submit information used to insert or remove database records. Request information is sent in a JSON body."
+            ],
+            [
+              "JSON.stringify()",
+              "Converts JavaScript objects into JSON before sending them to the backend."
+            ],
+            [
+              "response.json()",
+              "Converts the JSON response from the backend into JavaScript data."
+            ],
+            [
+              "URLSearchParams",
+              "Constructs query strings for GET requests."
+            ],
+            [
+              "Content-Type",
+              "POST requests use application/json to identify the format of the request body."
+            ],
+            [
+              "API Prefix",
+              "Backend API endpoints use the /apis/ prefix. Requests using an incorrect prefix or endpoint name may return a 404 error."
+            ],
+            [
+              "Error Handling",
+              "The frontend checks request responses and displays errors when a database operation cannot be completed."
+            ]
+          ]}
+        />
+
+      </DocumentationAccordion>
+
+      <DocumentationAccordion title="Database Relationships">
+
+        <DocumentationList
+          items={[
+            [
+              "StudentID",
+              "Uniquely identifies an individual student in the Student table."
+            ],
+            [
+              "InstructorID",
+              "Uniquely identifies an instructor and associates courses with the instructor responsible for teaching them."
+            ],
+            [
+              "CourseID",
+              "Uniquely identifies an individual course offering."
+            ],
+            [
+              "Enrollment",
+              "Associates a student with a course using StudentID and CourseID."
+            ],
+            [
+              "One-to-Many Relationship",
+              "An instructor may be associated with multiple courses."
+            ],
+            [
+              "Many-to-Many Relationship",
+              "Students may register for multiple courses, and courses may contain multiple students. The Enrollment table represents this relationship."
+            ],
+            [
+              "SQL JOIN",
+              "Combines related information from multiple tables to retrieve student schedules, instructor schedules, course rosters, and semester enrollment records."
+            ],
+            [
+              "Duplicate Registration",
+              "A student should not have more than one enrollment record for the same course. This is checked before registration."
+            ],
+            [
+              "Persistent Storage",
+              "Database records remain stored after the user refreshes or closes the website."
+            ]
+          ]}
+        />
+
+      </DocumentationAccordion>
+
+      <Typography variant="h4" sx={headingStyle}>
+        Application API & Back End Calls
+      </Typography>
+
+      <Typography variant="body2" sx={paragraphStyle}>
+        The following functions are provided by api.ts
+        or used by the frontend to communicate with the
+        backend. All endpoint names are relative to
+        the /apis/ prefix.
+      </Typography>
+
+      <APICard
+        name="postRequest"
+        description="Internal helper function used to send JSON POST requests to the Express backend."
+        inputs={[
+          ["route", "Required. String identifying the backend endpoint."],
+          ["data", "Required. Information to be included in the JSON request body."]
+        ]}
+        routes={[
+          ["/apis/{route}", "Constructs the endpoint using the supplied route name."]
+        ]}
+        output="Returns the parsed backend response when the request succeeds. Failed requests are handled by the API and calling component."
+      />
+
+      <APICard
+        name="getRequest"
+        description="Internal helper function used to retrieve database information through GET requests."
+        inputs={[
+          ["route", "Required. String identifying the backend endpoint."],
+          ["values", "Object containing the query parameters required by the endpoint."]
+        ]}
+        routes={[
+          ["/apis/{route}", "Constructs the endpoint and appends the supplied query parameters."]
+        ]}
+        output="Returns parsed JSON information from the backend."
+      />
+
+      <APICard
+        name="addStudent"
+        description="POST request. Inserts a new student into the database. Selects the appropriate insertion endpoint depending on whether a major was provided."
+        inputs={[
+          ["firstName", "Required. String. Student's first name."],
+          ["lastName", "Required. String. Student's last name."],
+          ["classRank", "Required. String. Student's class year. Sent to the backend as classYear."],
+          ["email", "Required. String. Student's email address."],
+          ["major", "Optional. String. Student's major."]
+        ]}
+        routes={[
+          ["insertStudentwMajor", "Inserts a student when a major is provided."],
+          ["insertStudentwoMajor", "Inserts a student when a major is not provided."]
+        ]}
+        output="Database insertion response used to determine whether the frontend should display a confirmation or error."
+      />
+
+      <APICard
+        name="removeStudent"
+        description="POST request. Removes a student from the database using the student's ID, a Student object, or the required student details. This is an API capability and is not the same operation as dropping a course."
+        inputs={[
+          ["studentID", "Optional. Number. Student's database ID. Prioritized when provided."],
+          ["student", "Optional. Student object containing student information."],
+          ["firstName", "Optional. Student's first name."],
+          ["lastName", "Optional. Student's last name."],
+          ["classRank", "Optional. Student's class year."],
+          ["email", "Optional. Student's email address."],
+          ["major", "Optional. Student's major."]
+        ]}
+        routes={[
+          ["deleteFromStudentbyStudentID", "Removes the student associated with the provided ID."],
+          ["deleteFromStudentByDetails", "Removes a student matching the provided details."]
+        ]}
+      />
+
+      <APICard
+        name="selectStudent"
+        description="GET request. Retrieves students from the database using an ID, complete student details, or individual search criteria."
+        inputs={[
+          ["studentID", "Optional. Student's database ID."],
+          ["firstName", "Optional. Student's first name."],
+          ["lastName", "Optional. Student's last name."],
+          ["classRank", "Optional. Student's class year."],
+          ["email", "Optional. Student's email address."],
+          ["major", "Optional. Student's major."]
+        ]}
+        routes={[
+          ["selectFromStudentByID", "Retrieves a student by ID."],
+          ["selectFromStudentByDetailswMajor", "Retrieves a student using complete details including major."],
+          ["selectFromStudentByDetails", "Retrieves a student using required details without major."],
+          ["selectStudentByName", "Retrieves students matching the first and last names."],
+          ["selectFromStudentByFirstName", "Retrieves students matching the first name."],
+          ["selectFromStudentByLastName", "Retrieves students matching the last name."],
+          ["selectFromStudentByClassYear", "Retrieves students matching the class year."],
+          ["selectFromStudentByEmail", "Retrieves students matching the email address."],
+          ["selectFromStudentByMajor", "Retrieves students matching the major."]
+        ]}
+        output="JSON records matching the provided search criteria."
+      />
+
+      <APICard
+        name="addInstructor"
+        description="POST request. Inserts a new instructor into the database."
+        inputs={[
+          ["firstName", "Required. Instructor's first name."],
+          ["lastName", "Required. Instructor's last name."],
+          ["rank", "Required. Instructor's rank."],
+          ["email", "Required. Instructor's email address."],
+          ["department", "Optional. Instructor's department."]
+        ]}
+        routes={[
+          ["insertIntoInstructorwDepartment", "Inserts an instructor with a department."],
+          ["insertIntoInstructorwoDepartment", "Inserts an instructor without a department."]
+        ]}
+        output="Database insertion response used to determine whether the operation succeeded."
+      />
+
+      <APICard
+        name="deleteInstructor"
+        description="POST request. Removes an instructor from the database using an instructor ID, Instructor object, or required instructor details."
+        inputs={[
+          ["instructorID", "Optional. Instructor's database ID."],
+          ["instructor", "Optional. Instructor object."],
+          ["firstName", "Optional. Instructor's first name."],
+          ["lastName", "Optional. Instructor's last name."],
+          ["rank", "Optional. Instructor's rank."],
+          ["email", "Optional. Instructor's email address."],
+          ["department", "Optional. Instructor's department."]
+        ]}
+        routes={[
+          ["deleteFromInstructorByInstructorID", "Removes an instructor by database ID."],
+          ["deleteFromInstructorByDetails", "Removes an instructor matching the supplied details."]
+        ]}
+      />
+
+      <APICard
+        name="selectInstructor"
+        description="GET request. Retrieves instructor information using the provided ID, name, complete details, or individual search criteria."
+        inputs={[
+          ["instructorID", "Optional. Instructor's database ID."],
+          ["firstName", "Optional. Instructor's first name."],
+          ["lastName", "Optional. Instructor's last name."],
+          ["rank", "Optional. Instructor's rank."],
+          ["email", "Optional. Instructor's email address."],
+          ["department", "Optional. Instructor's department."]
+        ]}
+        routes={[
+          ["selectFromInstructorByID", "Retrieves an instructor by ID."],
+          ["selectFromInstructorByDetailswDepartment", "Retrieves an instructor using complete details including department."],
+          ["selectFromInstructorByDetailswoDepartment", "Retrieves an instructor using required details without department."],
+          ["selectInstructorByName", "Retrieves instructors matching the first and last names."],
+          ["selectFromInstructorByFirstName", "Retrieves instructors matching the first name."],
+          ["selectFromInstructorByLastName", "Retrieves instructors matching the last name."],
+          ["selectFromInstructorByInstructorRank", "Retrieves instructors matching the rank."],
+          ["selectInstructorByEmail", "Retrieves instructors matching the email address."],
+          ["selectInstructorByDepartment", "Retrieves instructors matching the department."]
+        ]}
+        output="JSON instructor records matching the provided criteria."
+      />
+
+      <APICard
+        name="addCourse"
+        description="POST request. Inserts a course into the database. Resolves the instructor's database ID before inserting the course. An instructor object or the required instructor details must be provided."
+        inputs={[
+          ["semester", "Required. String. Semester in which the course is offered."],
+          ["year", "Required. Number. Year in which the course is offered."],
+          ["coursePrefix", "Required. String. Course prefix."],
+          ["courseNumber", "Required. Number. Course number."],
+          ["courseSection", "Required. Number. Course section."],
+          ["daysOffered", "Required. String. Days on which the course is offered."],
+          ["timeOffered", "Required. String. Scheduled class time."],
+          ["creditHours", "Required. Number. Number of credit hours."],
+          ["enrollmentCap", "Required. Number. Maximum enrollment capacity."],
+          ["instructor", "Optional. Instructor object."],
+          ["firstName", "Optional. Instructor's first name."],
+          ["lastName", "Optional. Instructor's last name."],
+          ["rank", "Optional. Instructor's rank."],
+          ["email", "Optional. Instructor's email address."],
+          ["department", "Optional. Instructor's department."],
+          ["courseName", "Optional. Name of the course."],
+          ["room", "Optional. Course room. Sent to the backend as courseRoom."]
+        ]}
+        routes={[
+          ["insertIntoCoursewRoom&Name", "Inserts a course when both room and name are provided."],
+          ["insertIntoCoursewRoom", "Inserts a course when only the room is provided."],
+          ["insertIntoCoursewName", "Inserts a course when only the name is provided."],
+          ["insertIntoCoursewoRoom&Name", "Inserts a course when neither room nor name is provided."]
+        ]}
+        output="Database insertion response used to determine whether the course was successfully added."
+      />
+
+      <APICard
+        name="removeCourse"
+        description="API function intended to remove a course from the database. This operation is separate from dropping a student's enrollment. The existing backend route requires verification before this operation should be enabled in the frontend."
+        inputs={[
+          ["courseID", "Required. Number. Database ID of the course to remove."]
+        ]}
+        routes={[
+          ["deleteCourseByID", "Existing backend course deletion endpoint. The HTTP method and parameter handling must agree with the frontend implementation."]
+        ]}
+      />
+
+      <APICard
+        name="selectCourse"
+        description="GET request. Retrieves course information using the supplied search criteria. An instructor is only required when searching by instructor."
+        inputs={[
+          ["courseID", "Optional. Course's database ID."],
+          ["semester", "Optional. Semester offered."],
+          ["year", "Optional. Year offered."],
+          ["coursePrefix", "Optional. Course prefix."],
+          ["courseNumber", "Optional. Course number."],
+          ["courseSection", "Optional. Course section."],
+          ["daysOffered", "Optional. Scheduled days."],
+          ["timeOffered", "Optional. Scheduled class time."],
+          ["instructor", "Optional. Instructor object."],
+          ["firstName", "Optional. Instructor's first name."],
+          ["lastName", "Optional. Instructor's last name."],
+          ["rank", "Optional. Instructor's rank."],
+          ["email", "Optional. Instructor's email address."],
+          ["department", "Optional. Instructor's department."],
+          ["instructorID", "Optional. Instructor's database ID."],
+          ["courseName", "Optional. Course name."]
+        ]}
+        routes={[
+          ["selectCourseByID", "Retrieves a course by ID."],
+          ["selectCourseByYear", "Retrieves courses by semester and year."],
+          ["selectCourseByPrefix", "Retrieves courses matching the prefix."],
+          ["selectCourseByNumber", "Retrieves courses matching the number and section."],
+          ["selectCourseByTime", "Retrieves courses matching the days and time offered."],
+          ["selectCourseByInstructor", "Retrieves courses associated with an instructor."],
+          ["selectCourseByName", "Retrieves courses matching the course name."]
+        ]}
+        output="JSON course records matching the provided search criteria."
+      />
+
+      <APICard
+        name="enrollStudent"
+        description="Registers an existing student for an existing course. Checks for duplicate enrollment and compares the current enrollment count against the course enrollment cap before submitting the registration."
+        inputs={[
+          ["studentID", "Required. Number. Student's database ID."],
+          ["courseID", "Required. Number. Course's database ID."]
+        ]}
+        routes={[
+          ["checkEnrollment", "Checks whether the student is already registered for the selected course."],
+          ["getEnrollments", "Retrieves the current number of students registered for the course."],
+          ["getCourseEnrollmentCap", "Retrieves the course's maximum enrollment capacity."],
+          ["enrollStudent", "Inserts the studentID and courseID into the Enrollment table."]
+        ]}
+        output="Registration response. Duplicate registrations, full courses, and database failures must not be reported as successful registrations."
+      />
+
+      <APICard
+        name="dropCourse"
+        description="Removes an existing enrollment from the database. Does not delete the student or course from their respective tables."
+        inputs={[
+          ["studentID", "Required. Number. Student's database ID."],
+          ["courseID", "Required. Number. Course's database ID."]
+        ]}
+        routes={[
+          ["checkEnrollment", "Verifies that the selected enrollment exists."],
+          ["dropCourse", "Removes the corresponding enrollment record."]
+        ]}
+        output="Database deletion response used to determine whether the enrollment was successfully removed."
+      />
+
+      <APICard
+        name="selectEnrollment"
+        description="GET request. Retrieves enrollment records matching the supplied studentID and courseID. Used by registration and drop operations to determine whether an enrollment exists."
+        inputs={[
+          ["studentID", "Required. Number. Student's database ID."],
+          ["courseID", "Required. Number. Course's database ID."]
+        ]}
+        routes={[
+          ["checkEnrollment", "Retrieves matching enrollment records. The correct endpoint is /apis/checkEnrollment, not /apis/selectEnrollment."]
+        ]}
+        output="Expected response is a JSON array. An empty array indicates that the student is not registered for the selected course."
+      />
+
+      <APICard
+        name="selectStudentID"
+        description="GET request. Retrieves a student's database ID using a Student object or the required student details."
+        inputs={[
+          ["student", "Optional. Student object."],
+          ["firstName", "Optional. Student's first name."],
+          ["lastName", "Optional. Student's last name."],
+          ["major", "Optional. Student's major."],
+          ["classRank", "Optional. Student's class year."],
+          ["email", "Optional. Student's email address."]
+        ]}
+        routes={[
+          ["selectStudentIDByDetailswMajor", "Retrieves the student's ID when major is provided."],
+          ["selectStudentIDByDetails", "Retrieves the student's ID without major."]
+        ]}
+        output="JSON record containing the matching StudentID."
+      />
+
+      <APICard
+        name="selectInstructorID"
+        description="GET request. Retrieves an instructor's database ID using an Instructor object or the required instructor details."
+        inputs={[
+          ["instructor", "Optional. Instructor object."],
+          ["firstName", "Optional. Instructor's first name."],
+          ["lastName", "Optional. Instructor's last name."],
+          ["department", "Optional. Instructor's department."],
+          ["rank", "Optional. Instructor's rank."],
+          ["email", "Optional. Instructor's email address."]
+        ]}
+        routes={[
+          ["selectInstructorIDByDetailswDepartment", "Retrieves the instructor's ID when department is provided."],
+          ["selectInstructorIDByDetailswoDepartment", "Retrieves the instructor's ID without department."]
+        ]}
+        output="JSON record containing the matching InstructorID."
+      />
+
+      <APICard
+        name="selectCourseID"
+        description="GET request. Retrieves the database ID of a course matching the supplied course details and instructor information."
+        inputs={[
+          ["course", "Required. Course object containing the course information."],
+          ["instructor", "Optional. Instructor object."],
+          ["instructorID", "Optional. Instructor's database ID."]
+        ]}
+        routes={[
+          ["selectCourseIDByDetails", "Retrieves matching course IDs using the supplied course and instructor information."]
+        ]}
+        output="JSON course identification records."
+      />
+
+      <Typography variant="h4" sx={headingStyle}>
+        Database Retrieval Endpoints
+      </Typography>
+
+      <Typography variant="body2" sx={paragraphStyle}>
+        These endpoints support the database-driven
+        dropdowns and viewing pages. They may be called
+        directly using Fetch or through reusable API
+        functions when available.
+      </Typography>
+
+      <APICard
+        name="getAllStudents"
+        description="GET request. Retrieves all students currently stored in the Student table."
+        inputs={[
+          ["None", "This endpoint does not require query parameters."]
+        ]}
+        routes={[
+          ["GET /apis/getAllStudents", "Returns existing student records."]
+        ]}
+        output="JSON array containing student IDs, names, class years, majors, and email addresses. Used by Register Course, Drop Course, and View Courses."
+      />
+
+      <APICard
+        name="getAllInstructors"
+        description="GET request. Retrieves all instructors currently stored in the Instructor table."
+        inputs={[
+          ["None", "This endpoint does not require query parameters."]
+        ]}
+        routes={[
+          ["GET /apis/getAllInstructors", "Returns existing instructor records."]
+        ]}
+        output="JSON array containing instructor IDs, names, ranks, departments, and email addresses."
+      />
+
+      <APICard
+        name="getAllCourses"
+        description="GET request. Retrieves all courses currently stored in the Course table."
+        inputs={[
+          ["None", "This endpoint does not require query parameters."]
+        ]}
+        routes={[
+          ["GET /apis/getAllCourses", "Returns existing course records."]
+        ]}
+        output="JSON array containing course information. Used by Register Course and View Students."
+      />
+
+      <APICard
+        name="getStudentCourses"
+        description="GET request. Retrieves courses for which a selected student is registered by joining the Enrollment and Course tables."
+        inputs={[
+          ["studentID", "Required. Number. Student's database ID."]
+        ]}
+        routes={[
+          ["GET /apis/getStudentCourses?studentID=1", "Example request retrieving courses associated with student ID 1."]
+        ]}
+        output="JSON array containing the student's registered courses. Used by Drop Course and View Courses."
+      />
+
+      <APICard
+        name="getInstructorCourses"
+        description="GET request. Retrieves courses associated with a selected instructor."
+        inputs={[
+          ["instructorID", "Required. Number. Instructor's database ID."]
+        ]}
+        routes={[
+          ["GET /apis/getInstructorCourses?instructorID=1", "Example request retrieving courses associated with instructor ID 1."]
+        ]}
+        output="JSON array containing the courses taught by the selected instructor."
+      />
+
+      <APICard
+        name="getCourseStudents"
+        description="GET request. Retrieves students registered for a selected course by joining the Student and Enrollment tables."
+        inputs={[
+          ["courseID", "Required. Number. Course's database ID."]
+        ]}
+        routes={[
+          ["GET /apis/getCourseStudents?courseID=1", "Example request retrieving students registered for course ID 1."]
+        ]}
+        output="JSON array containing student records associated with the selected course."
+      />
+
+      <APICard
+        name="getSemesterStudents"
+        description="GET request. Retrieves students registered for courses associated with a selected semester and year."
+        inputs={[
+          ["semester", "Required. String. Spring, Summer, or Fall."],
+          ["year", "Required. Number. Selected course year."]
+        ]}
+        routes={[
+          ["GET /apis/getSemesterStudents?semester=Fall&year=2027", "Example request retrieving student enrollments for Fall 2027."]
+        ]}
+        output="JSON array containing student information and the associated course prefix, number, and section. Students may appear multiple times when registered for multiple courses."
+      />
+
+      <Typography variant="h4" sx={headingStyle}>
+        Back End Routes
+      </Typography>
+
+      <Typography variant="body2" sx={paragraphStyle}>
+        Backend routes are established within serverDev.ts.
+        Route names and request parameters must match
+        the frontend implementation.
+      </Typography>
+
+      <DocumentationAccordion title="Student Routes">
+
+        <DocumentationList
+          items={[
+            ["POST /apis/insertStudentwMajor", "Inserts a student with a major."],
+            ["POST /apis/insertStudentwoMajor", "Inserts a student without a major."],
+            ["GET /apis/selectStudentIDByDetailswMajor", "Retrieves a student's ID using details including major."],
+            ["GET /apis/selectStudentIDByDetails", "Retrieves a student's ID using details without major."],
+            ["POST /apis/deleteFromStudentByDetails", "Deletes a student matching the supplied details."],
+            ["POST /apis/deleteFromStudentbyStudentID", "Deletes a student using studentID."],
+            ["GET /apis/selectFromStudentByDetailswMajor", "Retrieves students matching complete details including major."],
+            ["GET /apis/selectFromStudentByDetails", "Retrieves students matching required details."],
+            ["GET /apis/selectFromStudentByFirstName", "Retrieves students matching firstName."],
+            ["GET /apis/selectFromStudentByLastName", "Retrieves students matching lastName."],
+            ["GET /apis/selectStudentByName", "Retrieves students matching firstName and lastName."],
+            ["GET /apis/selectFromStudentByClassYear", "Retrieves students matching classYear."],
+            ["GET /apis/selectFromStudentByEmail", "Retrieves students matching email."],
+            ["GET /apis/selectFromStudentByMajor", "Retrieves students matching major."],
+            ["GET /apis/selectFromStudentByID", "Retrieves a student matching studentID."],
+            ["GET /apis/getAllStudents", "Retrieves all student records."]
+          ]}
+        />
+
+      </DocumentationAccordion>
+
+      <DocumentationAccordion title="Instructor Routes">
+
+        <DocumentationList
+          items={[
+            ["POST /apis/insertIntoInstructorwDepartment", "Inserts an instructor with a department."],
+            ["POST /apis/insertIntoInstructorwoDepartment", "Inserts an instructor without a department."],
+            ["POST /apis/deleteFromInstructorByDetails", "Deletes an instructor matching the supplied details."],
+            ["POST /apis/deleteFromInstructorByInstructorID", "Deletes an instructor using instructorID."],
+            ["GET /apis/selectFromInstructorByDetailswDepartment", "Retrieves instructors using details including department."],
+            ["GET /apis/selectFromInstructorByDetailswoDepartment", "Retrieves instructors using required details."],
+            ["GET /apis/selectInstructorIDByDetailswDepartment", "Retrieves instructorID using details including department."],
+            ["GET /apis/selectInstructorIDByDetailswoDepartment", "Retrieves instructorID using details without department."],
+            ["GET /apis/selectFromInstructorByFirstName", "Retrieves instructors matching firstName."],
+            ["GET /apis/selectFromInstructorByLastName", "Retrieves instructors matching lastName."],
+            ["GET /apis/selectInstructorByName", "Retrieves instructors matching firstName and lastName."],
+            ["GET /apis/selectFromInstructorByInstructorRank", "Retrieves instructors matching rank."],
+            ["GET /apis/selectInstructorByEmail", "Retrieves instructors matching email."],
+            ["GET /apis/selectInstructorByDepartment", "Retrieves instructors matching department."],
+            ["GET /apis/selectFromInstructorByID", "Retrieves an instructor matching instructorID."],
+            ["GET /apis/getAllInstructors", "Retrieves all instructor records."]
+          ]}
+        />
+
+      </DocumentationAccordion>
+
+      <DocumentationAccordion title="Course Routes">
+
+        <DocumentationList
+          items={[
+            ["POST /apis/insertIntoCoursewRoom&Name", "Inserts a course with both a room and course name."],
+            ["POST /apis/insertIntoCoursewName", "Inserts a course with a course name."],
+            ["POST /apis/insertIntoCoursewRoom", "Inserts a course with a room."],
+            ["POST /apis/insertIntoCoursewoRoom&Name", "Inserts a course without a room or course name."],
+            ["GET /apis/selectCourseIDByDetails", "Retrieves course identification using supplied course details."],
+            ["/apis/deleteCourseByID", "Existing course deletion endpoint. Request method and parameter handling require verification."],
+            ["GET /apis/selectCourseByID", "Retrieves a course using courseID."],
+            ["GET /apis/selectCourseByYear", "Retrieves courses using semester and year."],
+            ["GET /apis/selectCourseByPrefix", "Retrieves courses using coursePrefix."],
+            ["GET /apis/selectCourseByNumber", "Retrieves courses using courseNumber and courseSection."],
+            ["GET /apis/selectCourseByTime", "Retrieves courses using daysOffered and timeOffered."],
+            ["GET /apis/selectCourseByInstructor", "Retrieves courses using instructorID."],
+            ["GET /apis/selectCourseByName", "Retrieves courses using courseName."],
+            ["GET /apis/getCourseEnrollmentCap", "Retrieves the enrollment capacity associated with courseID."],
+            ["GET /apis/getAllCourses", "Retrieves all course records."],
+            ["GET /apis/getStudentCourses", "Retrieves courses associated with studentID."],
+            ["GET /apis/getInstructorCourses", "Retrieves courses associated with instructorID."]
+          ]}
+        />
+
+      </DocumentationAccordion>
+
+      <DocumentationAccordion title="Enrollment Routes">
+
+        <DocumentationList
+          items={[
+            [
+              "POST /apis/enrollStudent",
+              "Creates an Enrollment record using studentID and courseID."
+            ],
+            [
+              "GET /apis/getEnrollments",
+              "Counts the number of enrollment records associated with the selected courseID."
+            ],
+            [
+              "GET /apis/checkEnrollment",
+              "Retrieves enrollment records matching studentID and courseID."
+            ],
+            [
+              "POST /apis/dropCourse",
+              "Removes the enrollment matching studentID and courseID."
+            ],
+            [
+              "GET /apis/getCourseStudents",
+              "Retrieves students registered for a selected courseID."
+            ],
+            [
+              "GET /apis/getSemesterStudents",
+              "Retrieves student enrollments associated with a selected semester and year."
+            ]
+          ]}
+        />
+
+      </DocumentationAccordion>
+
+    </>
+  );
+}
+
+// ======================================================
+// DEVELOPMENT & TROUBLESHOOTING
+// ======================================================
+
+function Development() {
+  return (
+    <>
+      <SectionHeading title="Development & Troubleshooting" />
+
+      <DocumentationAccordion title="Installing Dependencies">
+
+        <Typography variant="body2" sx={paragraphStyle}>
+          Open a terminal within the main project directory
+          and execute the following command to install
+          the required dependencies.
+        </Typography>
+
+        <Box
+          component="pre"
+          sx={{
+            p: 2,
+            backgroundColor: "background.default",
+            border: "1px solid",
+            borderColor: "divider",
+            borderRadius: 1,
+            textAlign: "left",
+            overflowX: "auto"
+          }}
+        >
+          npm install
+        </Box>
+
+        <Typography variant="body2" sx={paragraphStyle}>
+          Dependencies are installed into node_modules
+          according to package.json and package-lock.json.
+          The API functions are contained in api.ts and
+          do not require a separate API package.
+        </Typography>
+
+      </DocumentationAccordion>
+
+      <DocumentationAccordion title="Running the Development Server">
+
+        <Typography variant="body2" sx={paragraphStyle}>
+          Execute the following command from the main
+          project directory to start the development server.
+        </Typography>
+
+        <Box
+          component="pre"
+          sx={{
+            p: 2,
+            backgroundColor: "background.default",
+            border: "1px solid",
+            borderColor: "divider",
+            borderRadius: 1,
+            textAlign: "left",
+            overflowX: "auto"
+          }}
+        >
+          npm run dev
+        </Box>
+
+        <Typography variant="body2" sx={paragraphStyle}>
+          The Express development server is configured
+          to serve the application at:
+        </Typography>
+
+        <Typography
+          component="a"
+          href="http://localhost:4173"
+          sx={{
+            display: "block",
+            textAlign: "left",
+            color: "primary.main",
+            mb: 2
+          }}
+        >
+          http://localhost:4173
+        </Typography>
+
+        <Typography variant="body2" sx={paragraphStyle}>
+          Changes to backend routes may require restarting
+          the development server. Stop the server using
+          Control + C and execute npm run dev again.
+        </Typography>
+
+      </DocumentationAccordion>
+
+      <DocumentationAccordion title="Testing TypeScript">
+
+        <Typography variant="body2" sx={paragraphStyle}>
+          The following command can be used to check
+          TypeScript for compilation errors without
+          generating output files.
+        </Typography>
+
+        <Box
+          component="pre"
+          sx={{
+            p: 2,
+            backgroundColor: "background.default",
+            border: "1px solid",
+            borderColor: "divider",
+            borderRadius: 1,
+            textAlign: "left",
+            overflowX: "auto"
+          }}
+        >
+          npx tsc --noEmit -p tsconfig.app.json
+        </Box>
+
+        <Typography variant="body2" sx={paragraphStyle}>
+          TypeScript errors should be resolved before
+          creating a production build. Successful
+          compilation does not guarantee that all
+          database operations function correctly.
+        </Typography>
+
+      </DocumentationAccordion>
+
+      <DocumentationAccordion title="Testing Database Endpoints">
+
+        <Typography variant="body2" sx={paragraphStyle}>
+          GET endpoints can be tested directly through
+          the browser while the development server is
+          running.
+        </Typography>
+
+        <DocumentationList
+          items={[
+            [
+              "http://localhost:4173/apis/getAllStudents",
+              "Should return a JSON array containing student records."
+            ],
+            [
+              "http://localhost:4173/apis/getAllInstructors",
+              "Should return a JSON array containing instructor records."
+            ],
+            [
+              "http://localhost:4173/apis/getAllCourses",
+              "Should return a JSON array containing course records."
+            ],
+            [
+              "http://localhost:4173/apis/checkEnrollment?studentID=1&courseID=1",
+              "Should return matching enrollment records or an empty JSON array."
+            ],
+            [
+              "http://localhost:4173/apis/getStudentCourses?studentID=1",
+              "Should return courses associated with the selected student."
+            ],
+            [
+              "http://localhost:4173/apis/getCourseStudents?courseID=1",
+              "Should return students registered for the selected course."
+            ]
+          ]}
+        />
+
+        <Typography variant="body2" sx={paragraphStyle}>
+          The IDs used in these examples should be
+          replaced with IDs that exist in the database.
+          An empty JSON array is a valid response when
+          no records match the request.
+        </Typography>
+
+      </DocumentationAccordion>
+
+      <DocumentationAccordion title="HTTP Response Codes">
+
+        <DocumentationList
+          items={[
+            [
+              "200 — OK",
+              "The backend successfully processed the request."
+            ],
+            [
+              "201 — Created",
+              "Indicates successful creation when an endpoint is configured to use this response code."
+            ],
+            [
+              "400 — Bad Request",
+              "The request contains missing or invalid information."
+            ],
+            [
+              "404 — Not Found",
+              "The requested endpoint or resource could not be found."
+            ],
+            [
+              "409 — Conflict",
+              "May be used to indicate a conflicting operation such as a duplicate enrollment."
+            ],
+            [
+              "500 — Internal Server Error",
+              "The backend encountered an error while processing the request."
+            ]
+          ]}
+        />
+
+        <Typography variant="body2" sx={paragraphStyle}>
+          The specific status codes returned depend on
+          the implementation of each backend endpoint.
+          Frontend API functions must handle the status
+          codes and response formats used by the server.
+        </Typography>
+
+      </DocumentationAccordion>
+
+      <DocumentationAccordion title="Common Errors">
+
+        <DocumentationList
+          items={[
+            [
+              "404 Not Found",
+              "Verify that the requested endpoint exists in serverDev.ts and that the frontend uses the exact endpoint name."
+            ],
+            [
+              "Incorrect API Prefix",
+              "The application uses /apis/ rather than /api/. An incorrect prefix can cause database requests to fail."
+            ],
+            [
+              "Unexpected Token '<'",
+              "Usually indicates that the frontend received an HTML page instead of JSON. Verify that the requested backend endpoint exists and returns JSON."
+            ],
+            [
+              "Unable to Verify Existing Course Registrations",
+              "Verify that selectEnrollment() calls /apis/checkEnrollment and that the backend returns an array of matching enrollment records."
+            ],
+            [
+              "Request Remains Pending",
+              "Verify that the Express route sends an HTTP response after completing the database operation. Returning a value from a SQLite callback does not send an HTTP response."
+            ],
+            [
+              "Cannot Find Package 'express'",
+              "Run npm install from the main project directory and verify that Express is included in package.json."
+            ],
+            [
+              "WebSocket Server Port Already in Use",
+              "Another development server may already be running. Stop existing development server processes before starting a new instance."
+            ],
+            [
+              "Empty Student or Course Dropdown",
+              "Verify that the appropriate database records exist and that the corresponding retrieval endpoint returns a valid JSON array."
+            ],
+            [
+              "Duplicate Registration",
+              "The selected student is already registered for the selected course. The registration operation should not insert a duplicate record."
+            ],
+            [
+              "Course Enrollment Capacity Reached",
+              "The current enrollment count is equal to or greater than the course enrollment cap."
+            ],
+            [
+              "Undefined Database Fields",
+              "Verify that the frontend field names match the database response. StudentFirstName and FirstName, for example, may require normalization."
+            ],
+            [
+              "SQL Insertion Error",
+              "Verify that the number of SQL placeholders matches the number of database columns and supplied parameter values."
+            ],
+            [
+              "Outdated API Function",
+              "Verify that the frontend imports the intended api.ts file and does not contain an older locally defined API function or duplicate JavaScript file."
+            ]
+          ]}
+        />
+
+      </DocumentationAccordion>
+
+      <DocumentationAccordion title="Refreshing the Development Environment">
+
+        <Typography variant="body2" sx={paragraphStyle}>
+          If the browser continues to display an outdated
+          version of the application, save all modified
+          files and restart the development server.
+          If necessary, clear Vite's development cache.
+        </Typography>
+
+        <Box
+          component="pre"
+          sx={{
+            p: 2,
+            backgroundColor: "background.default",
+            border: "1px solid",
+            borderColor: "divider",
+            borderRadius: 1,
+            textAlign: "left",
+            overflowX: "auto"
+          }}
+        >
+          {"rm -rf node_modules/.vite\nnpm run dev"}
+        </Box>
+
+        <Typography variant="body2" sx={paragraphStyle}>
+          On macOS, Command + Shift + R performs a hard
+          refresh of the browser. On Windows, Control +
+          Shift + R performs a hard refresh.
+        </Typography>
+
+      </DocumentationAccordion>
+
+      <DocumentationAccordion title="Frontend Testing Procedures">
+
+        <Typography variant="body2" sx={paragraphStyle}>
+          The following procedures should be completed
+          when modifying the frontend or backend to
+          verify that application functionality remains
+          operational.
+        </Typography>
+
+        <DocumentationList
+          items={[
+            [
+              "Test 1 — Enroll Student",
+              "Submit valid student information and verify that the student is stored in the database and appears in student dropdowns."
+            ],
+            [
+              "Test 2 — Student Validation",
+              "Submit missing fields or an incorrectly formatted email address and verify that validation errors appear."
+            ],
+            [
+              "Test 3 — Add Instructor",
+              "Submit valid instructor information and verify that the instructor is stored in the database."
+            ],
+            [
+              "Test 4 — Add Course",
+              "Create a course using an existing instructor and verify that the course appears in course dropdowns."
+            ],
+            [
+              "Test 5 — Register Course",
+              "Select an existing student and course. Submit the registration and verify that the enrollment is stored in the database."
+            ],
+            [
+              "Test 6 — Duplicate Registration",
+              "Attempt to register the same student for the same course again. Verify that the duplicate registration is rejected."
+            ],
+            [
+              "Test 7 — Enrollment Capacity",
+              "Attempt to register a student for a course that has reached its enrollment capacity. Verify that the registration is rejected."
+            ],
+            [
+              "Test 8 — View Courses by Student",
+              "Select a student and verify that the displayed courses match the student's enrollment records."
+            ],
+            [
+              "Test 9 — View Courses by Instructor",
+              "Select an instructor and verify that the displayed courses are associated with that instructor."
+            ],
+            [
+              "Test 10 — View Students by Course",
+              "Select a course and verify that the displayed students are registered for that course."
+            ],
+            [
+              "Test 11 — View Students by Semester",
+              "Select a semester and year and verify that the displayed enrollment records correspond to that semester."
+            ],
+            [
+              "Test 12 — Drop Course",
+              "Select a student and one of their registered courses. Drop the course and verify that the enrollment is removed and the course list is refreshed."
+            ],
+            [
+              "Test 13 — Empty Database Results",
+              "Select an individual or course without associated records and verify that an appropriate empty-results message appears."
+            ],
+            [
+              "Test 14 — Persistent Storage",
+              "Restart the development server and verify that previously stored database records remain available."
+            ],
+            [
+              "Test 15 — Navigation",
+              "Verify that all navigation links and the Help button display the correct pages."
+            ],
+            [
+              "Test 16 — Responsive Layout",
+              "Resize the browser and verify that the navigation menu, forms, and tables remain accessible."
+            ]
+          ]}
+        />
+
+      </DocumentationAccordion>
+
+      <DocumentationAccordion title="Implementation and Integration Notes">
+
+        <Typography variant="body2" sx={paragraphStyle}>
+          The frontend is designed to communicate with
+          the Express backend through the established
+          API endpoints. Successful integration requires
+          that the backend implements the corresponding
+          endpoints and returns the expected JSON
+          response formats.
+        </Typography>
+
+        <Typography variant="body2" sx={paragraphStyle}>
+          Enrollment verification, course capacity checks,
+          and database insertions must be tested together
+          before the registration functionality is
+          considered complete.
+        </Typography>
+
+        <Typography variant="body2" sx={paragraphStyle}>
+          The backend should also enforce database
+          integrity, duplicate enrollment restrictions,
+          and enrollment capacity requirements. Frontend
+          validation alone is not sufficient to guarantee
+          database integrity.
+        </Typography>
+
+        <Typography variant="body2" sx={paragraphStyle}>
+          Any changes to database fields, API endpoint
+          names, request parameters, or response formats
+          should be reflected in both the frontend
+          implementation and this documentation.
+        </Typography>
+
+      </DocumentationAccordion>
+
+    </>
+  );
 }
